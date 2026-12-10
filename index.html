@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xuan Chen — Marketing, Growth &amp; Brand Portfolio</title>
+  <meta
+    name="description"
+    content="Personal portfolio and CV of Xuan Chen — MSc in Marketing at HKU, BBA at University of Macau, with growth and marketing experience at Xiaohongshu (RED), China Mobile, and Industrial Futures."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Print Registration Top Bar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark" aria-label="Xuan Chen Home">
+        <span class="riso-dots-logo" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+        <span>ISSUE 01 · XUAN CHEN</span>
+      </a>
+
+      <button id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="siteNav">
+        MENU
+      </button>
+
+      <nav id="siteNav" class="site-nav" aria-label="Primary navigation">
+        <a href="#highlights">Highlights</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills &amp; Honors</a>
+        <a href="#contact">Contact</a>
+        <button id="printCvBtn" class="btn-print" type="button">Print / PDF ↗</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero — Risograph Art Collage Spread -->
+    <section class="hero">
+      <!-- Ambient Risograph Ink Blobs -->
+      <svg class="hero-blob-left" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+        <circle cx="120" cy="120" r="105" fill="#2452B8" style="mix-blend-mode: multiply" />
+        <circle cx="195" cy="170" r="78" fill="#FF5A5F" style="mix-blend-mode: multiply" />
+      </svg>
+      <svg class="hero-blob-right" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+        <circle cx="200" cy="190" r="95" fill="#F4B942" />
+        <path
+          d="M40 165 Q120 45 255 110"
+          stroke="#2452B8"
+          stroke-width="3"
+          stroke-dasharray="7 7"
+          stroke-linecap="round"
+        />
+      </svg>
+
+      <div class="container hero-grid">
+        <!-- Left Editorial Copy -->
+        <div>
+          <div class="issue-tag">
+            <span class="dot" aria-hidden="true"></span>
+            <span>MSc in Marketing @ HKU · Growth &amp; Brand Artistry</span>
+          </div>
+
+          <h1 class="hero-title">
+            Where <span class="ink-highlight">analytics</span> meets playful
+            <span class="coral-word">brand</span> storytelling.
+          </h1>
+
+          <p class="hero-bio">
+            Hi, I’m <strong>Xuan Chen</strong> — an MSc in Marketing candidate at
+            <strong>The University of Hong Kong</strong> and Marketing BBA graduate from the
+            <strong>University of Macau</strong> (GPA 3.7/4.0). I combine consumer psychology,
+            KOC growth ecosystems, and Power BI funnel diagnostics to turn campaigns into measurable impact.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#experience" class="btn-primary">Explore Experience ↓</a>
+            <a href="#contact" class="btn-secondary">Get in Touch</a>
+          </div>
+
+          <div class="hero-meta-strip">
+            <span class="meta-pill">+ Hong Kong &amp; Mainland China</span>
+            <span class="meta-pill">English (IELTS 7.5) · Mandarin</span>
+            <span class="meta-pill">Power BI · SQL · CRM · KOC</span>
+          </div>
+        </div>
+
+        <!-- Right Portrait Risograph Collage -->
+        <div class="portrait-stage">
+          <div class="portrait-collage">
+            <!-- Risograph Duotone Offset Layers -->
+            <div class="collage-blob-coral" aria-hidden="true"></div>
+            <div class="collage-blob-mustard" aria-hidden="true"></div>
+            <div class="collage-halftone-ring halftone-dots" aria-hidden="true"></div>
+            <div class="collage-outline" aria-hidden="true"></div>
+
+            <!-- Rotating Circular Riso Stamp -->
+            <svg class="riso-stamp-badge" viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <path
+                  id="stampCircle"
+                  d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"
+                />
+              </defs>
+              <circle cx="60" cy="60" r="54" fill="#F5EFE6" stroke="#2452B8" stroke-width="1.5" stroke-dasharray="4 3" />
+              <text fill="#2452B8" font-family="Space Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="2.3">
+                <textPath href="#stampCircle">XUAN CHEN • MARKETING &amp; GROWTH • HKU •</textPath>
+              </text>
+              <path d="M60 44 L63.5 56.5 L76 60 L63.5 63.5 L60 76 L56.5 63.5 L44 60 L56.5 56.5 Z" fill="#FF5A5F" />
+            </svg>
+
+            <!-- User's Actual Portrait Photo -->
+            <div class="portrait-medallion">
+              <img src="assets/portrait.jpg" alt="Portrait of Xuan Chen" />
+            </div>
+
+            <!-- Pinned Risograph Label Chip -->
+            <div class="portrait-chip bottom-right">
+              <span class="chip-dot" aria-hidden="true"></span>
+              <span>RED · China Mobile · HKU</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact Highlights Strip -->
+    <section id="highlights" class="metrics-section">
+      <div class="container">
+        <div class="metrics-grid">
+          <article class="metric-stamp" data-ink="coral">
+            <div class="metric-num">+38%</div>
+            <div class="metric-label">Median Views / Note</div>
+            <div class="metric-sub">Xiaohongshu title &amp; cover A/B tests (+32% saves)</div>
+          </article>
+
+          <article class="metric-stamp" data-ink="cobalt">
+            <div class="metric-num">¥180k</div>
+            <div class="metric-label">KOC Seeding GMV</div>
+            <div class="metric-sub">30-creator SOP lifting campaign conversion +24%</div>
+          </article>
+
+          <article class="metric-stamp" data-ink="mustard">
+            <div class="metric-num">-22%</div>
+            <div class="metric-label">Lower Campus CAC</div>
+            <div class="metric-sub">China Mobile 5G GTM · 15k reach &amp; 620 sign-ups</div>
+          </article>
+
+          <article class="metric-stamp" data-ink="teal">
+            <div class="metric-num">120k+</div>
+            <div class="metric-label">Publicity Impressions</div>
+            <div class="metric-sub">Cross-channel ops (+18% followers, 2 flagship campaigns)</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Case Studies -->
+    <section id="experience" class="section-block">
+      <div class="container">
+        <div class="section-header-illustrated">
+          <div>
+            <div class="section-eyebrow">
+              <span>01 / PRINTED ARCHIVE</span>
+              <span class="reg-mark">⊕ REG. MARK</span>
+            </div>
+            <h2 class="section-title">Experience &amp; Growth Case Studies</h2>
+            <p class="section-desc">
+              Hands-on internships spanning consumer-internet growth, telecom CRM &amp; go-to-market operations,
+              financial research, and campus brand publicity.
+            </p>
+          </div>
+          <!-- Bespoke Risograph Editorial Spot Illustration (Multiplied onto Cream Paper) -->
+          <img
+            src="assets/riso-growth.jpg"
+            alt="Risograph illustration of marketing megaphone, growth charts, and social cards"
+            class="riso-spot-art"
+          />
+        </div>
+
+        <!-- Category Filter Bar -->
+        <div class="filter-bar" role="group" aria-label="Filter experience by focus">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
+            All (4)
+          </button>
+          <button type="button" class="filter-btn" data-filter="growth" aria-pressed="false">
+            Growth &amp; Content
+          </button>
+          <button type="button" class="filter-btn" data-filter="crm" aria-pressed="false">
+            CRM &amp; GTM
+          </button>
+          <button type="button" class="filter-btn" data-filter="finance" aria-pressed="false">
+            Research &amp; Finance
+          </button>
+          <button type="button" class="filter-btn" data-filter="leadership" aria-pressed="false">
+            Leadership
+          </button>
+        </div>
+
+        <div class="experience-list">
+          <!-- 1. Xiaohongshu (RED) -->
+          <article class="exp-card reveal" data-category="growth">
+            <div class="exp-band coral"></div>
+            <div class="exp-body">
+              <div class="exp-top">
+                <div>
+                  <h3 class="exp-org">Xiaohongshu (RED)</h3>
+                  <p class="exp-role">Marketing &amp; Growth Intern</p>
+                </div>
+                <span class="exp-date">Aug 1 – Aug 30, 2025</span>
+              </div>
+
+              <div class="exp-kpi-row">
+                <span class="kpi-chip coral">+38% Median Views</span>
+                <span class="kpi-chip coral">+32% Saves / Note</span>
+                <span class="kpi-chip cobalt">¥180k KOC GMV</span>
+                <span class="kpi-chip mustard">+0.6pp CTR Lift</span>
+                <span class="kpi-chip teal">-25% Production Cycle</span>
+              </div>
+
+              <ul class="exp-bullets">
+                <li>
+                  Owned weekly content calendar for the lifestyle &amp; consumer category (~10 notes/week);
+                  via title/cover A/B tests and topic/hashtag optimization, raised median views/note by
+                  <strong>~38%</strong> and saves/note by <strong>~32%</strong>.
+                </li>
+                <li>
+                  Built an end-to-end <strong>KOC seeding SOP</strong> with <strong>30 creators</strong>,
+                  delivering <strong>GMV ≈ ¥180k</strong> and lifting campaign conversion by <strong>~24%</strong>.
+                </li>
+                <li>
+                  Created a <strong>Power BI dashboard</strong> tracking the full RED funnel; flagged low-CTR
+                  creative assets and lifted overall CTR by <strong>~0.6pp</strong>.
+                </li>
+                <li>
+                  Partnered with design to templatize 'how-to / playbook' notes, cutting production turnaround
+                  by <strong>~25%</strong> while maintaining save and conversion rates.
+                </li>
+              </ul>
+
+              <div class="process-strip" aria-label="Xiaohongshu KOC and Funnel Workflows">
+                <span class="process-label">KOC SOP:</span>
+                <span class="process-step">Brief</span>
+                <span class="process-arrow">→</span>
+                <span class="process-step">Posting</span>
+                <span class="process-arrow">→</span>
+                <span class="process-step">Comment Guidance</span>
+                <span class="process-arrow">→</span>
+                <span class="process-step">Re-share</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. China Mobile -->
+          <article class="exp-card reveal" data-category="crm growth">
+            <div class="exp-band cobalt"></div>
+            <div class="exp-body">
+              <div class="exp-top">
+                <div>
+                  <h3 class="exp-org">China Mobile</h3>
+                  <p class="exp-role">Marketing Operations Intern</p>
+                </div>
+                <span class="exp-date">Jul 1 – Jul 30, 2025</span>
+              </div>
+
+              <div class="exp-kpi-row">
+                <span class="kpi-chip cobalt">~15k Campus Reach</span>
+                <span class="kpi-chip coral">620 New Sign-ups</span>
+                <span class="kpi-chip mustard">-22% CAC</span>
+                <span class="kpi-chip teal">-12% Churn · +18% Repurchase</span>
+              </div>
+
+              <ul class="exp-bullets">
+                <li>
+                  Co-led campus GTM for 5G and plan upgrades (offline roadshows + WeChat/Douyin viral tasks):
+                  reached <strong>~15k students</strong>, added <strong>620 new plan sign-ups</strong>, and
+                  reduced <strong>CAC by ~22%</strong> vs. the prior campaign.
+                </li>
+                <li>
+                  Segmented CRM cohorts by tenure, spend, and region to optimize SMS &amp; WeChat cadence,
+                  reducing churn by <strong>~12%</strong> and lifting package repurchase by <strong>~18%</strong>.
+                </li>
+                <li>
+                  Connected offline store posters with QR attribution tracking for <code>lead → contract</code>,
+                  improving store lead-to-sign conversion by <strong>+1.4pp</strong>.
+                </li>
+                <li>
+                  Prepared B2B mini-event collateral (posters, flyers, landing pages) alongside the enterprise
+                  team and led weekly performance reviews across impressions, clicks, store visits, and sign-ups.
+                </li>
+              </ul>
+
+              <div class="process-strip" aria-label="China Mobile Offline to Online Attribution">
+                <span class="process-label">O2O Tracking:</span>
+                <span class="process-step">Store QR Poster</span>
+                <span class="process-arrow">→</span>
+                <span class="process-step">Lead Capture</span>
+                <span class="process-arrow">→</span>
+                <span class="process-step">Contract (+1.4pp)</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Industrial Futures Co., Ltd. -->
+          <article class="exp-card reveal" data-category="finance">
+            <div class="exp-band mustard"></div>
+            <div class="exp-body">
+              <div class="exp-top">
+                <div>
+                  <h3 class="exp-org">Industrial Futures Co., Ltd.</h3>
+                  <p class="exp-role">Research &amp; Operations Intern</p>
+                </div>
+                <span class="exp-date">Dec 26, 2024 – Jan 24, 2025</span>
+              </div>
+
+              <div class="exp-kpi-row">
+                <span class="kpi-chip mustard">5-/20-Day CTA Backtests</span>
+                <span class="kpi-chip cobalt">2 FoF Screenings</span>
+                <span class="kpi-chip coral">~80 OTC Subs / Redemptions</span>
+                <span class="kpi-chip teal">30 Advisors Supported</span>
+              </div>
+
+              <ul class="exp-bullets">
+                <li>
+                  Surveyed CTA strategies (trend, arbitrage, quant, discretionary, alternative) and tested
+                  <strong>5- / 20-day trend rules</strong> with stop-loss logic and drawdown diagnostics.
+                </li>
+                <li>
+                  Screened two Fund-of-Funds (FoF) products, evaluating managers on capability, compliance,
+                  and historical performance while comparing index-enhancement vs. market-neutral approaches.
+                </li>
+                <li>
+                  Drafted three asset-management contracts, maintained a 30-day OTC ledger
+                  (<strong>~80 subscriptions &amp; redemptions</strong>), and prepared quarterly supervision packs
+                  for <strong>30 advisors &amp; distributors</strong>.
+                </li>
+                <li>
+                  Reviewed private-fund operation guidelines covering suitability, leverage, diversification,
+                  derivatives limits, nested structures, and disclosure requirements.
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 4. Head of Publicity & Communications -->
+          <article class="exp-card reveal" data-category="leadership growth">
+            <div class="exp-band teal"></div>
+            <div class="exp-body">
+              <div class="exp-top">
+                <div>
+                  <h3 class="exp-org">Campus Publicity &amp; Brand Ops</h3>
+                  <p class="exp-role">Head of Publicity &amp; Communications</p>
+                </div>
+                <span class="exp-date">Jul 2023 – Jul 2024</span>
+              </div>
+
+              <div class="exp-kpi-row">
+                <span class="kpi-chip teal">~120k Impressions</span>
+                <span class="kpi-chip coral">+18% Follower Growth</span>
+                <span class="kpi-chip cobalt">~3.2k Avg Video Views</span>
+                <span class="kpi-chip mustard">200+ On-Site Participants</span>
+              </div>
+
+              <ul class="exp-bullets">
+                <li>
+                  Led multi-platform publicity operations (posters, short videos, animations) across
+                  <strong>WeChat Official Account, Xiaohongshu, and Douyin</strong>, achieving
+                  <strong>~120k cumulative impressions</strong> and growing the follower base by <strong>+18%</strong>.
+                </li>
+                <li>
+                  Planned and delivered two flagship campaigns (mascot emoji pack &amp; campus photo contest),
+                  coordinating cross-team timelines and external vendors to drive <strong>~3.2k average video views</strong>
+                  and <strong>200+ on-site participants</strong>.
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education — 3-City Academic Route -->
+    <section id="education" class="section-block">
+      <div class="container">
+        <div class="reveal" style="margin-bottom: 2.2rem">
+          <div class="section-eyebrow">
+            <span>02 / CROSS-BORDER JOURNEY</span>
+            <span class="reg-mark">HK → MO → SG</span>
+          </div>
+          <h2 class="section-title">Education &amp; Academic Foundation</h2>
+          <p class="section-desc">
+            Training in marketing strategy, quantitative analysis, and behavioral psychology across Hong Kong,
+            Macau, and Singapore.
+          </p>
+        </div>
+
+        <div class="edu-grid reveal">
+          <!-- HKU -->
+          <article class="edu-card featured">
+            <div class="edu-city-badge">
+              <span class="city-pill hk">Hong Kong</span>
+              <span>2026 – Present</span>
+            </div>
+            <h3 class="edu-school">The University of Hong Kong (HKU)</h3>
+            <p class="edu-degree">Master of Science in Marketing</p>
+            <p class="edu-note">
+              Advancing consumer insights, digital marketing strategy, and data-driven brand management in Hong Kong.
+            </p>
+            <div class="course-tags">
+              <span>MSc Marketing</span>
+              <span>Digital Strategy</span>
+              <span>Consumer Insights</span>
+            </div>
+          </article>
+
+          <!-- UM -->
+          <article class="edu-card">
+            <div class="edu-city-badge">
+              <span class="city-pill mo">Macau</span>
+              <span>Expected Jun 2026</span>
+            </div>
+            <h3 class="edu-school">University of Macau</h3>
+            <p class="edu-degree">BBA in Marketing · GPA 3.7 / 4.0</p>
+            <p class="edu-note">
+              Strong quantitative and business foundation spanning economics, statistics, accounting, and marketing.
+            </p>
+            <div class="course-tags">
+              <span>Macroeconomics</span>
+              <span>Microeconomics</span>
+              <span>Statistics</span>
+              <span>Accounting</span>
+              <span>Org Behavior</span>
+              <span>Marketing</span>
+            </div>
+          </article>
+
+          <!-- NUS -->
+          <article class="edu-card">
+            <div class="edu-city-badge">
+              <span class="city-pill sg">Singapore</span>
+              <span>Jun – Jul 2023</span>
+            </div>
+            <h3 class="edu-school">National University of Singapore (NUS)</h3>
+            <p class="edu-degree">Summer School in Psychology · Grade: A-</p>
+            <p class="edu-note">
+              Covered social, cognitive, behavioral, and biological psychology — sharpening research rigor and rapid
+              knowledge integration.
+            </p>
+            <div class="course-tags">
+              <span>Social Psych</span>
+              <span>Cognitive</span>
+              <span>Behavioral</span>
+              <span>Research Thinking</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills, Languages & Honors -->
+    <section id="skills" class="section-block">
+      <div class="container">
+        <div class="section-header-illustrated">
+          <div>
+            <div class="section-eyebrow">
+              <span>03 / STUDIO TOOLKIT</span>
+              <span class="reg-mark">✦ AWARDS &amp; CRAFT</span>
+            </div>
+            <h2 class="section-title">Skills, Languages &amp; Honors</h2>
+            <p class="section-desc">
+              Analytical dashboards, bilingual communication, and scholarship recognition across academic and
+              sustainability initiatives.
+            </p>
+          </div>
+
+          <!-- Hand-crafted 3-Ink Risograph SVG Illustration (Notebook, Globe, Leaf, Ribbon Star) -->
+          <svg
+            class="riso-spot-art"
+            viewBox="0 0 220 190"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Risograph illustration of open sketchbook, globe, botanical leaf, and honor ribbon"
+          >
+            <defs>
+              <pattern id="risoDotsBlue" width="6" height="6" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="1.2" fill="#2452B8" opacity="0.45" />
+              </pattern>
+              <pattern id="risoDotsCoral" width="6" height="6" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="1.2" fill="#FF5A5F" opacity="0.45" />
+              </pattern>
+            </defs>
+            <!-- Background mustard ink circle (overprint) -->
+            <circle cx="114" cy="94" r="64" fill="#F4B942" opacity="0.42" />
+            <circle cx="136" cy="78" r="38" fill="url(#risoDotsCoral)" />
+
+            <!-- Open Sketchbook (offset misprint + cobalt outline) -->
+            <path d="M36 126 C64 114 90 116 108 128 L108 164 C88 153 62 152 36 162 Z" fill="#FF5A5F" opacity="0.24" transform="translate(4 4)" />
+            <path d="M108 128 C126 116 152 114 180 126 L180 162 C154 152 128 153 108 164 Z" fill="url(#risoDotsBlue)" transform="translate(4 4)" />
+            <path d="M36 126 C64 114 90 116 108 128 L108 164 C88 153 62 152 36 162 Z" fill="#FBF8F2" stroke="#2452B8" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M108 128 C126 116 152 114 180 126 L180 162 C154 152 128 153 108 164 Z" fill="#FBF8F2" stroke="#2452B8" stroke-width="2.5" stroke-linejoin="round" />
+            <line x1="50" y1="136" x2="94" y2="138" stroke="#FF5A5F" stroke-width="2" stroke-linecap="round" />
+            <line x1="50" y1="146" x2="88" y2="148" stroke="#2452B8" stroke-width="1.8" stroke-linecap="round" opacity="0.6" />
+            <line x1="122" y1="138" x2="164" y2="136" stroke="#2452B8" stroke-width="1.8" stroke-linecap="round" opacity="0.6" />
+
+            <!-- Stylized Globe -->
+            <circle cx="80" cy="76" r="30" fill="#2452B8" opacity="0.14" transform="translate(5 4)" />
+            <circle cx="80" cy="76" r="30" fill="#FBF8F2" stroke="#2452B8" stroke-width="2.6" />
+            <ellipse cx="80" cy="76" rx="14" ry="30" stroke="#2452B8" stroke-width="2" />
+            <line x1="50" y1="76" x2="110" y2="76" stroke="#2452B8" stroke-width="2" />
+            <path d="M56 60 Q80 68 104 60" stroke="#FF5A5F" stroke-width="2" fill="none" />
+            <path d="M56 92 Q80 84 104 92" stroke="#FF5A5F" stroke-width="2" fill="none" />
+
+            <!-- Award Star Medallion Ribbon -->
+            <path d="M142 92 L134 122 L147 115 L155 123 L158 94" fill="#FF5A5F" opacity="0.88" />
+            <circle cx="152" cy="74" r="22" fill="#F4B942" stroke="#2452B8" stroke-width="2.5" />
+            <path d="M152 60 L155.5 70 L166 70.5 L157.8 76.8 L160.8 87 L152 81 L143.2 87 L146.2 76.8 L138 70.5 L148.5 70 Z" fill="#FF5A5F" stroke="#2452B8" stroke-width="1.6" stroke-linejoin="round" />
+
+            <!-- Botanical Sprig & Riso Sparkles -->
+            <path d="M34 94 C28 70 36 52 50 40" stroke="#2452B8" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M35 76 C22 72 18 62 24 56 C32 60 36 68 35 76 Z" fill="#FF5A5F" opacity="0.8" />
+            <path d="M40 58 C48 48 56 46 60 52 C52 58 46 60 40 58 Z" fill="#F4B942" />
+            <path d="M188 42 L191 50 L199 53 L191 56 L188 64 L185 56 L177 53 L185 50 Z" fill="#2452B8" />
+            <circle cx="122" cy="34" r="4" fill="#FF5A5F" />
+            <circle cx="192" cy="108" r="3.5" fill="#2452B8" />
+          </svg>
+        </div>
+
+        <div class="skills-honors-grid reveal">
+          <!-- Left: Analytics & Languages -->
+          <div class="studio-panel">
+            <h3 class="panel-heading">Analytics, Tools &amp; Languages</h3>
+
+            <div class="skill-group">
+              <p class="skill-group-title">Analytics &amp; Productivity Stack</p>
+              <div class="tool-pills">
+                <span class="tool-pill accent">Power BI</span>
+                <span class="tool-pill">Excel</span>
+                <span class="tool-pill">PowerPoint</span>
+                <span class="tool-pill">Word</span>
+                <span class="tool-pill accent">SQL (Basic)</span>
+              </div>
+            </div>
+
+            <div class="skill-group">
+              <p class="skill-group-title">Domain Focus</p>
+              <div class="tool-pills">
+                <span class="tool-pill">Content A/B Testing</span>
+                <span class="tool-pill">KOC Seeding SOP</span>
+                <span class="tool-pill">Funnel Diagnostics</span>
+                <span class="tool-pill">CRM Segmentation</span>
+              </div>
+            </div>
+
+            <div class="skill-group">
+              <p class="skill-group-title">Languages</p>
+              <div class="lang-list">
+                <div class="lang-item">
+                  <div class="lang-row">
+                    <span>Mandarin</span>
+                    <span class="lang-level">Native</span>
+                  </div>
+                  <div class="lang-bar">
+                    <div class="lang-fill mandarin"></div>
+                  </div>
+                </div>
+
+                <div class="lang-item">
+                  <div class="lang-row">
+                    <span>English</span>
+                    <span class="lang-level">IELTS 7.5</span>
+                  </div>
+                  <div class="lang-bar">
+                    <div class="lang-fill english"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Honors & Scholarships -->
+          <div class="studio-panel honors-panel">
+            <h3 class="panel-heading">Honors &amp; Scholarships</h3>
+
+            <div class="honor-list">
+              <div class="honor-item">
+                <div class="honor-icon gold" aria-hidden="true">★</div>
+                <div>
+                  <h4 class="honor-title">Sustainability Day — First Prize</h4>
+                  <p class="honor-year">2024 – 2025</p>
+                </div>
+              </div>
+
+              <div class="honor-item">
+                <div class="honor-icon coral" aria-hidden="true">✦</div>
+                <div>
+                  <h4 class="honor-title">Wynn Macau Scholarship</h4>
+                  <p class="honor-year">2023 – 2024</p>
+                </div>
+              </div>
+
+              <div class="honor-item">
+                <div class="honor-icon cobalt" aria-hidden="true">◈</div>
+                <div>
+                  <h4 class="honor-title">College Excellence Contribution Scholarship</h4>
+                  <p class="honor-year">2022 – 2023</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Postcard Footer -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="postcard reveal">
+          <div class="postage-stamp" aria-hidden="true">
+            <span>RISO</span>
+            <span>HK·MO</span>
+            <span>2026</span>
+          </div>
+
+          <div>
+            <div class="section-eyebrow">
+              <span>04 / POSTCARD</span>
+            </div>
+            <h2 class="section-title">Let’s build something memorable.</h2>
+            <p class="section-desc">
+              Open to marketing, growth, brand strategy, and analytics opportunities in Hong Kong,
+              Mainland China, and beyond. Feel free to reach out directly.
+            </p>
+          </div>
+
+          <div class="postcard-divider">
+            <div class="contact-row">
+              <div class="contact-info">
+                <span class="contact-label">Email</span>
+                <a class="contact-value" href="mailto:chenxuan647@gmail.com">chenxuan647@gmail.com</a>
+              </div>
+              <button class="copy-btn" type="button" data-copy="chenxuan647@gmail.com">Copy</button>
+            </div>
+
+            <div class="contact-row">
+              <div class="contact-info">
+                <span class="contact-label">Phone · Hong Kong</span>
+                <a class="contact-value" href="tel:+85259075703">+852 5907-5703</a>
+              </div>
+              <button class="copy-btn" type="button" data-copy="+852 5907-5703">Copy</button>
+            </div>
+
+            <div class="contact-row">
+              <div class="contact-info">
+                <span class="contact-label">Phone · Mainland China</span>
+                <a class="contact-value" href="tel:+8615205054653">+86 152-0505-4653</a>
+              </div>
+              <button class="copy-btn" type="button" data-copy="+86 152-0505-4653">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <footer class="colophon">
+          <span>© 2026 Xuan Chen · Printed in Cobalt, Coral &amp; Mustard</span>
+          <span>HKU MSc Marketing · Portfolio Edition 01</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
