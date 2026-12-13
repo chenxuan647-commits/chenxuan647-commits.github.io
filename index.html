@@ -32,6 +32,10 @@ button:hover:not(:disabled){background:#3c6272}button:active:not(:disabled){tran
 @media(max-width:900px){#leftHUD{left:8px;top:8px;width:195px}#rightHUD{right:8px;top:8px;padding:10px;width:190px}#temperature{font-size:27px}#zoneName{font-size:12px}#rightHUD .row,#objective{font-size:11px}#taskBox{padding:9px}#timer{font-size:24px}#mapBox{padding:7px}.mapLegend{font-size:9px}#buffText,#temperatureStatus{font-size:10px}.slot{width:72px;height:65px}#notebookBtn{min-width:86px}#prompt{bottom:112px}#alertHUD{font-size:13px;top:10px}}
 @media(max-height:620px){#leftHUD{width:175px}#rightHUD{width:173px}#mapBox{padding:6px}#taskBox{padding:8px}#rightHUD .row{margin:4px 0}#temperatureStatus{margin-top:4px}#bottomHUD{bottom:6px}.slot{height:56px;width:65px}#prompt{bottom:92px}#modal{padding:16px}#modalBody{font-size:14px}#portrait{width:76px;height:76px;flex-basis:76px}#overlay.dialogue{padding-bottom:10px}}
 @media(max-width:540px){#leftHUD{width:153px}#rightHUD{width:151px}.mapLegend{display:none}#rightHUD .row{gap:3px}#temperature{font-size:23px}#zoneName{font-size:10px}.eyebrow{font-size:9px}#objective{font-size:10px}#rightHUD{padding:7px}#bottomHUD{gap:5px}#inventory{gap:3px;padding:5px}.slot{width:61px}#notebookBtn{min-width:75px;padding:5px}.slot .itemName{font-size:10px}.guideGrid{gap:9px;font-size:11px}#modal{padding:14px}#portrait{width:65px;height:65px;flex-basis:65px}.dialogueLayout{gap:10px}.speech{font-size:14px}.balanceGrid{grid-template-columns:repeat(2,1fr)}}
+#guideBtn{padding:6px 12px;min-width:84px;font-size:13px;color:#ffe4a0;border-color:#998356;background:#253443}#guideBtn:hover{background:#394a52}.hintMark{display:block;font-size:25px;line-height:29px;font-weight:900;margin:0 auto 6px;width:30px;border:2px solid #ebcc83;border-radius:50%}
+#guideBtn:disabled{opacity:.52;cursor:default}.hintRow{margin:10px 0;background:#142d39;border:1px solid #466170;border-radius:5px;padding:11px 14px}.hintRow summary{cursor:pointer;font-weight:bold;color:#f6dd9f}.hintRow p{color:#e5eeef}.hintRow details{padding:8px 4px 0;border-top:1px dashed #496a76}.hintRow details summary{font-size:13px;color:#95d8c4}.hintRow details p{font-size:14px}.hintRow[open]{border-color:#83adab}
+@media(min-width:901px){#leftHUD{width:clamp(195px,16vw,242px)}#mapBox{padding:8px}#taskBox{padding:10px}#objective{line-height:1.5;margin-top:7px}#timer{font-size:23px}#leftHUD .eyebrow{font-size:10px}}
+@media(max-width:620px){#bottomHUD{gap:4px}#guideBtn{min-width:56px;padding:4px;font-size:11px}#notebookBtn{padding:4px;font-size:11px;min-width:64px}.slot{width:clamp(47px,16vw,62px)}#inventory{padding:3px;gap:3px}.hintMark{font-size:19px;line-height:23px;width:25px}}
 </style></head>
 <body>
 <canvas id="game" aria-label="港大金钟空调大作战游戏地图"></canvas>
@@ -42,7 +46,7 @@ button:hover:not(:disabled){background:#3c6272}button:active:not(:disabled){tran
 <div id="rightHUD" class="pixelPanel"><div class="eyebrow">THERMAL MONITOR</div><div class="row"><span id="temperature">20°C</span><span id="zoneName">B 区</span></div><div class="row"><span>❤️ 舒适度</span><strong id="hpValue">100 / 100</strong></div><div class="bar"><div id="hpBar"></div></div>
 <div class="row"><span>⚡ 冲刺耐力</span><strong id="staminaValue">100%</strong></div><div class="bar"><div id="staminaBar"></div></div><div id="buffText"></div><div id="temperatureStatus"></div></div>
 <div id="alertHUD" hidden></div><div id="bottomHUD"><div id="inventory" class="pixelPanel"><button class="slot" id="slot0"></button><button class="slot" id="slot1"></button><button class="slot" id="slot2"></button></div>
-<button id="notebookBtn" class="pixelPanel"><span class="bookIcon">📒</span>笔记本 N<span id="noteCount">0</span></button></div></div>
+<button id="notebookBtn" class="pixelPanel"><span class="bookIcon">📒</span>笔记本 N<span id="noteCount">0</span></button><button id="guideBtn" class="pixelPanel" aria-label="行动指南 H"><span class="hintMark">?</span>指南 H</button></div></div>
 <div id="prompt" hidden></div><div id="toast" role="status" hidden></div>
 <div id="searchBox" class="pixelPanel" hidden>🔍 正在搜查教授办公桌…<div class="bar"><div id="searchBar"></div></div></div>
 <div id="breathPanel" class="pixelPanel" hidden><div class="eyebrow">STEALTH / BREATH CONTROL</div><h2>🤫 老师正在倾听！</h2>
@@ -132,6 +136,10 @@ const classmates=[
  [3,2,'乐文','别踩到我的耳机。刚刚滚到过道了。','哦，在我耳朵上。谢谢你陪我找。']
 ];
 classmates.forEach(([col,row,name,first,again],i)=>NPCS.push({id:'peer'+i,name,x:seats[col],y:rows[row]+83,first,again,variant:i%5,shirt:['#517690','#b66651','#59826e','#b79759','#866992','#567590'][i%6],hair:['#3f3543','#775143','#493c36','#252c39'][i%4],skin:['#efbf9f','#d6a178','#f3cfae'][i%3],accent:'#efdfba',direction:['up','left','right','up'][i%4]}));
+// 每个学生的课间动作、相位与桌面物件保持一致。
+const studyModes=['write','type','phone','read','sketch','read','water','write','phone','type','water'];
+NPCS.forEach((n,i)=>{n.activity=n.first?studyModes[Number(n.id.slice(4))]:n.id;n.phase=(i*1.73)%6.28});
+const deskOwners=new Map(NPCS.map(n=>[(n.x-76)+','+(n.y-83),n]));
 // 两人独立计时。外圈经过上下两端，内圈从中间两条过道切入。
 const routes=[
  [[1403,235],[1944,235],[1944,542],[1944,1060],[1403,1060],[1403,781],[1403,542]],
@@ -165,12 +173,12 @@ function standardClose(label='继续探索'){return action(label,()=>closeModal(
 function simpleMessage(title,text){showModal('message',title,'<div class="box">'+text+'</div>',[standardClose()])}
 function showIntro(){
  showModal('intro','HKU ADMIRALTY CAMPUS',
- '<div class="titleArt"><div class="eyebrow" style="color:#daf4e7">PERIOD 02　/　课间暗流</div><h1>OPERATION:<br>SAVE THE CLASSROOM</h1><div style="color:#f8e7b5">港大金钟空调大作战</div></div>'+
+ '<div class="titleArt"><div class="eyebrow" style="color:#daf4e7">PERIOD 03　/　教室观察记</div><h1>OPERATION:<br>SAVE THE CLASSROOM</h1><div style="color:#f8e7b5">港大金钟空调大作战</div></div>'+
 
- '<p>投影仪嗡嗡响，前排在揉手，后排拿讲义扇风。离下课还有 <strong class="gold">8 分钟</strong>。能让大家安安静静上完这节课吗？</p>'+
+ '<p>空调被锁了，有人冻得写不了字，有人热得坐不住。你有 <strong class="gold">8 分钟</strong>，要在下课前<strong class="green">解锁空调，把四区都调到 21～24°C</strong>。</p>'+
  '<div class="guideGrid"><div><kbd>WASD</kbd> / <kbd>方向键</kbd> 移动</div><div><kbd>Shift</kbd> 冲刺</div><div><kbd>E</kbd> 互动 / 躲藏</div><div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 背包</div><div><kbd>N</kbd> 线索笔记本</div><div><kbd>Space</kbd> 屏住呼吸</div></div>'+
- '<div class="box note">走近人物或物件，看到虚线就按 E。<br>背包只有三格。读对话时，下课倒计时也会继续。</div>',
- [action('▶ 开始上课',()=>{state.started=true;closeModal(true);toast('上课铃响了。有人把窗帘拉开了一点。',3400)},'primary')],{fixed:true,wide:true});
+ '<div class="box note"><strong class="gold">第一步</strong>　看看自己桌上有什么，再观察同学们的动作。帮上忙，或许就能打听到密码和控制卡的线索。<br>看到虚线按 <kbd>E</kbd>。卡住了按 <kbd>H</kbd> 看提示，想多知道一点再展开。读对话时计时继续。</div>',
+ [action('▶ 开始上课',()=>{state.started=true;closeModal(true)},'primary')],{fixed:true,wide:true});
 }
 // 三格背包与临时置物台
 const hasItem=id=>state.bag.includes(id),freeSlot=()=>state.bag.indexOf(null);
@@ -246,14 +254,15 @@ function objective(){
  if(chasing())return '🚨 按 Shift 冲刺！绕桌摆脱视线 3 秒，或趁死角躲藏。';
  if(state.hidden)return '你已藏好。注意老师的脚步，按 E 可以离开。';
  if(state.passwordOK&&state.cardSwiped)return '完成四区温度平衡，让每个区域都达到 21～24°C。';
- if(state.storage.includes('pass'))return '那张卡还放在走廊。';
- if(hasItem('pass'))return '卡片背面印着一个小小的风扇。';
- if(currentZone().id==='office')return '两串脚步声。留意它们交错的时机。';
- if(!c.cold&&!c.hot&&!c.coffee)return '同一间教室，大家的感受怎么差这么多？';
- if(!c.cold||!c.hot)return '有人似乎听过另一半的故事。';
- if(!c.windows||!c.timetable)return '核对听来的说法。';
- if(!state.doorUnlocked)return '谁能替你开门呢？';
- return '赶在下课前让空调恢复正常。';
+ if(state.storage.includes('pass'))return '先从走廊拿回控制卡。';
+ if(currentZone().id==='office')return hasItem('pass')&&!(c.cold&&c.hot&&c.windows&&c.timetable)?'控制卡到手了。按 N 检查密码线索。':hasItem('pass')?'找亮着绿灯的总控，刷卡并输入密码。':'避开两位老师，在办公室寻找控制卡。';
+ if(!c.cold&&!c.hot&&!c.coffee&&state.jacketAvailable&&state.elapsed<26)return distanceToBox(state.player,furniture.find(f=>f.type==='ownDesk'))<=48?'解锁空调 · 按 E 查看桌上的东西。':'解锁空调 · 先观察同学们的动作。';
+ if(!c.cold&&!c.hot)return '打听空调密码 · 观察谁正被温差困扰。';
+ if(!c.cold||!c.hot)return '还差半段密码，看看教室另一边。';
+ if(!c.coffee&&!hasItem('pass'))return '谁见过维修师傅？留意前排打瞌睡的同学。';
+ if(!c.windows||!c.timetable)return '按 N 回看线索，核对两处实物。';
+ if(!state.doorUnlocked)return '找助教核对温差，取得办公室门禁。';
+ return hasItem('pass')?'前往办公室，解锁空调总控。':'进入办公室，找一找那张控制卡。';
 
 
 
@@ -270,7 +279,7 @@ function updateHUD(){
  $('staminaValue').textContent=Math.ceil(state.stamina)+'%';$('staminaBar').style.width=state.stamina+'%';$('staminaBar').style.background=state.exhausted?'#d88b6d':'#e6c169';
  const buffs=[];if(hasItem('jacket'))buffs.push('🧥 外套抗寒');if(hasItem('ice'))buffs.push('🧊 携带冰饮防暑');if(state.coldBuff>0)buffs.push('🔥 抗寒 '+Math.ceil(state.coldBuff)+'s');if(state.heatBuff>0)buffs.push('❄ 散热 '+Math.ceil(state.heatBuff)+'s');
  $('buffText').textContent=buffs.join(' · ')||'✨ 暂无温度保护';$('temperatureStatus').textContent=r==='cold'?'❄ 正在受冻！HP 持续下降':r==='hot'?'☀ 正在过热！HP 持续下降':z.id==='B'?'舒适环境 · 恢复 HP':'✓ 当前体感安全';$('temperatureStatus').style.color=colors[r]||colors.normal;
- $('timer').textContent=formatTime(state.timeLeft);$('timer').classList.toggle('urgent',state.timeLeft<=60&&!state.ended);$('objective').textContent='🎯 '+objective();$('noteCount').textContent=Object.values(state.clues).filter(Boolean).length;updateInventory();
+ $('timer').textContent=formatTime(state.timeLeft);$('timer').classList.toggle('urgent',state.timeLeft<=60&&!state.ended);$('objective').textContent='🎯 '+objective();$('noteCount').textContent=Object.values(state.clues).filter(Boolean).length;updateInventory();$('guideBtn').disabled=!inventoryAllowed();
  const alert=$('alertHUD'),active=teachers.filter(t=>t.mode==='chase'),lost=Math.min(...active.map(t=>t.lostTime));alert.hidden=state.ended||!(active.length||state.hidden&&!state.breathActive);alert.textContent=active.length?(lost>0?'🚨 脱离视线 '+lost.toFixed(1)+' / 3 秒':'🚨 '+active.length+' 人追赶 · SHIFT 冲刺'):'🤫 已隐藏 · E 离开';
 }
 // 平滑移动与圆形碰撞
@@ -340,9 +349,26 @@ function showNotebook(){
  [c.door,'TA 已授予教师办公室门禁权限。'],
  [c.pass,'已在教授办公桌发现空调控制卡。']];
  showModal('notebook','📒 调查笔记本','<div class="row"><strong class="gold">已发现线索</strong><span>'+Object.values(c).filter(Boolean).length+' / 9</span></div>'+(entries.filter(([done])=>done).map(([,a])=>'<div class="clue done">✓ '+a+'</div>').join('')||'<p class="note">这一页还是空白。听来的消息和现场发现会记在这里。</p>')+
- '<div class="box" style="text-align:center"><div class="eyebrow">PASSWORD INFERENCE</div><div style="font-size:35px;color:#ffdf87;letter-spacing:9px;margin:8px 0">'+first+last+'</div><div class="note">完成对应 NPC 线索和环境调查后自动填入。</div></div><div class="box">办公室权限：'+(state.doorUnlocked?'✅ 已取得':'🔒 未取得')+'<br>'+(state.favorite?'🌟 教授记住了你的咖啡。<br>':'')+'被抓次数：'+state.catches+'<br>置物台寄存：'+state.storage.length+' 件</div><p class="note">快捷键：WASD / 方向键移动，Shift 冲刺，E 互动，1 / 2 / 3 选择道具，N 关闭笔记本，Space 屏息。</p>',[standardClose('关闭笔记本 [N]')],{wide:true});
+ '<div class="box" style="text-align:center"><div class="eyebrow">PASSWORD INFERENCE</div><div style="font-size:35px;color:#ffdf87;letter-spacing:9px;margin:8px 0">'+first+last+'</div><div class="note">完成对应 NPC 线索和环境调查后自动填入。</div></div><div class="box">办公室权限：'+(state.doorUnlocked?'✅ 已取得':'🔒 未取得')+'<br>'+(state.favorite?'🌟 教授记住了你的咖啡。<br>':'')+'被抓次数：'+state.catches+'<br>置物台寄存：'+state.storage.length+' 件</div><p class="note">快捷键：WASD / 方向键移动，Shift 冲刺，E 互动，1 / 2 / 3 选择道具，N 关闭笔记本，H 查看指南，Space 屏息。</p>',[standardClose('关闭笔记本 [N]')],{wide:true});
 }
 $('notebookBtn').onclick=showNotebook;
+// 自选提示分两层。第一次只说观察方向，展开第二层才补充位置或操作。
+function guide(){
+ if(modal==='guide')return closeModal();
+ if(modal||!inventoryAllowed())return;
+ const c=state.clues,inOffice=currentZone().id==='office',tips=[];
+ const hint=(title,soft,clear)=>tips.push('<details class="hintRow"><summary>'+title+'</summary><p>'+soft+'</p><details><summary>再具体一点</summary><p>'+clear+'</p></details></details>');
+ const itemHelp=(id,where)=>hasItem(id)?'你已经带着合适的东西。走近后按 E，在对话里选择递给对方。':state.storage.includes(id)?'你要找的东西寄存在走廊右边那张有三个格子的桌上。':where;
+ if(!c.coffee&&!hasItem('pass'))hint('谁可能见过控制设备？','前排有人每隔几秒就低头，猛地一抬头，又打个哈欠。他桌边的杯子已经空了。','前排从右数第二位，穿紫色上衣。'+itemHelp('hot','后门外左边的机器有热咖啡。选装入背包，给他留一杯。'));
+ if(!c.cold)hint('怎么打听密码的开头？','往冷风吹来的那边走。有人抱着胳膊，连肩膀都在抖。','第二排最左边的同学有点冷。'+itemHelp('jacket','第二排正中间的桌上有件深色外套，靠近按 E 拿起。'));
+ if(!c.hot)hint('怎么打听密码的后半段？','有人把讲义当成了扇子。看看谁不停地扇风、擦汗。','最后一排最右边的同学晒得够呛。'+itemHelp('ice','穿过教室后门，走廊左边的机器有冻柠茶。选装入背包，自己先别喝。'));
+ if(c.cold&&!c.windows||c.hot&&!c.timetable)hint('如何核对听来的说法？','听到的线索要和教室里的实物对上。按 N 可以回顾记录。',[(c.cold&&!c.windows)?'走到讲台后方，按 E 查看墙上的窗户。':'',(c.hot&&!c.timetable)?'讲台右边有一张纸，最后一堂课几点结束？':''].join(' '));
+ if(!state.doorUnlocked)hint('怎么进隔壁办公室？','有位戴眼镜、挂着工作证的人，正为两张互相矛盾的报修单犯愁。','亲自走一遍教室左右两侧，记下温度，再跟后门旁穿绿色衣服的助教聊聊。');
+ if(state.doorUnlocked&&!hasItem('pass'))hint('控制卡可能在哪儿？','看清两位老师的朝向，等他们交错离开再从掩体后面出来。',itemHelp('pass','办公室最下方有一张放着卡片的桌子。留一个背包格，靠近按 E，搜查时站定 1.5 秒。'));
+ if(hasItem('pass')||inOffice)hint('怎样恢复空调？','那台还通着电的设备上有一排绿色指示灯。','到办公室右上方，等追赶结束再按 E。对照笔记本的密码刷卡解锁。调温时先考虑最冷和最热的两处。');
+ showModal('guide','行动指南','<div class="eyebrow">MISSION　/　下课前恢复空调</div><p>找出四位密码和教授控制卡，在总控台将四区调到 <strong class="gold">21～24°C</strong>。</p><div class="box"><strong class="green">当前进展</strong><br>'+objective()+'</div><div class="note">只展开你想看的问题。也可以和同学再聊一次，听听更具体的说法。阅读指南时暂停计时。</div>'+tips.join(''),[standardClose('继续探索 [H]')],{wide:true});
+}
+$('guideBtn').onclick=guide;
 // 交谈与物品交换。普通同学再聊时会接着上一次的话题。
 function dialogue(id,text,actions=[]){
  const npc=NPCS.find(n=>n.id===id);
@@ -352,35 +378,35 @@ function dialogue(id,text,actions=[]){
 function talk(id){
  const n=NPCS.find(o=>o.id===id),repeat=state.met.has(id);state.met.add(id);
  if(n.first)return dialogue(id,repeat?n.again:n.first);
- ({cold:talkCold,hot:talkHot,coffee:talkCoffee,ta:talkTA,prof:talkProfessor})[id]()
+ ({cold:talkCold,hot:talkHot,coffee:talkCoffee,ta:talkTA,prof:talkProfessor})[id](repeat)
 }
 function record(id,text,msg){state.clues[id]=true;dialogue(id,text,[action('记入笔记本',()=>{closeModal();toast('📒 新线索：'+msg)},'primary')])}
-function talkCold(){
+function talkCold(repeat=false){
  if(state.clues.cold)return dialogue('cold','这下笔画总算不抖了。对了，开头那一对数，记得给每一扇窗都留个位置。');
- if(!hasItem('jacket'))return dialogue('cold','你看我这行字，像不像心电图？刚才把两只手都缩进袖口里，笔就掉了。');
+ if(!hasItem('jacket'))return dialogue('cold',repeat?'这风直往领口灌。你座位上那件厚外套，要是暂时不穿……能借我披一会儿吗？':'阿嚏……我的手一直在抖，连字都写不直。早知道就带件能挡风的衣服了。');
  dialogue('cold','我刚还想，谁会在香港这种天气带两层衣服出门。现在有点羡慕了。',[
  action('🧥 把外套借给她',()=>{if(!removeItem('jacket'))return;state.coldBuff=Math.max(state.coldBuff,60);record('cold','借我披一节课就好。这片暖宝宝给你。上次师傅改密码，抬头把墙上那一排窗逐扇点过去，说开头得占两格，空着的那格补个零。','窗户与开头两格 · 暖宝宝生效 60 秒')},'primary'),action('先留着',()=>closeModal())]);
 }
-function talkHot(){
+function talkHot(repeat=false){
  if(state.clues.hot)return dialogue('hot','最后一堂课结束，保安就会来催人。每次都是那个钟点。');
- if(!hasItem('ice'))return dialogue('hot','我把这张讲义折了又折，扇出来的风还是烫的。隔壁杯子里叮叮当当的声音，听着倒是很凉快。');
+ if(!hasItem('ice'))return dialogue('hot',repeat?'走廊那台机器里有冻柠茶吧？我想喝一口带冰的，哪怕只剩冰块也行。':'扇到手都酸了，吹过来的风还是烫的。真想把一大杯冰块贴在脸上。');
  dialogue('hot','你杯子底下那一圈水，刚好够我在桌上画个游泳池。',[
  action('🧊 递给他冰饮',()=>{if(!removeItem('ice'))return;state.heatBuff=Math.max(state.heatBuff,12);record('hot','哈，冰块还没化。上次我在这儿自习，听师傅念叨过密码的尾数。他指着课程表说，每天最后一拨人离开的那个钟点，照二十四小时制写。','最后离场的钟点')},'primary'),action('我也很热，先留着',()=>closeModal())]);
 }
-function talkCoffee(){
+function talkCoffee(repeat=false){
  if(state.clues.coffee)return dialogue('coffee','上星期维修师傅在隔壁忙了一下午，回来连这边的开关都没碰。');
- if(!hasItem('hot'))return dialogue('coffee','刚才一闭眼，笔就从第一行一直划到了页脚。楼下那家烘豆铺今天怎么没飘香上来……');
- dialogue('coffee','嗯？这股焦糖味……我还以为自己已经睡到楼下那家店了。',[
- action('☕ 递给他热饮',()=>{if(removeItem('hot'))record('coffee','想起来了。那天师傅拔了这边的线，说从此只认隔壁那台亮绿灯的。教授拿着一张印着风扇的卡跟了进去。','隔壁的绿灯和控制卡')},'primary'),action('还是算了',()=>closeModal())]);
+ if(!hasItem('hot'))return dialogue('coffee',repeat?'我平常都在后门外那台机器接一杯热咖啡。今天没喝，连师傅把空调接到哪儿都差点忘了。':'我没睡！我只是……在听维修师傅说空调的事。唉，杯子早空了，闻到点咖啡香说不定能清醒些。');
+ dialogue('coffee','这个香味……热咖啡？正好，我刚刚梦见自己在帮师傅修空调。',[
+ action('☕ 递给他热咖啡',()=>{if(removeItem('hot'))record('coffee','想起来了。那天师傅拔了这边的线，说从此只认隔壁那台亮绿灯的。教授拿着一张印着风扇的卡跟了进去。','隔壁的绿灯和控制卡')},'primary'),action('还是算了',()=>closeModal())]);
 }
-function talkTA(){
+function talkTA(repeat=false){
  if(state.doorUnlocked)return dialogue('ta','已经登记过了。里面那两位，一位习惯绕外圈，一位老在桌子中间穿。');
- if(!state.visitedA||!state.visitedC)return dialogue('ta','这份报修单可真难填。两边交上来的意见刚好相反，我总不能只坐在中间替他们写吧？');
+ if(!state.visitedA||!state.visitedC)return dialogue('ta',repeat?'麻烦你亲自去教室左右两边各走一趟，记下哪边冷、哪边热。我核对完就能替你开隔壁的门。':'这份报修单可真难填。两边交上来的意见刚好相反，我总不能只坐在中间替他们写吧？');
  dialogue('ta','你刚才从两边都走过来了吧？报修单上那句「手指僵得写不了字」，你觉得是哪边交的？',[action('后门附近',quizWrong),action('面向讲台的左手边',quizSecond),action('面向讲台的右手边',quizWrong)]);
 }
 function quizWrong(){dialogue('ta','奇怪，和我手里的记录对不上。要再想一想吗？',[action('再核对一次',talkTA),standardClose('我再走一圈')])}
 function quizSecond(){dialogue('ta','还有一张背面全是折痕，像是拿来扇过风。哪边最可能用得上？',[action('中间几排',quizWrong),action('左边那列',quizWrong),action('右边那列',grantAccess)])}
-function grantAccess(){state.doorUnlocked=state.clues.door=true;dialogue('ta','这就对上了。替我把报修单送进去吧，我把你的名字加到访客名单上。里面两位老师在轮班，听到一点动静就会停下来。',[action('收好报修单',()=>{closeModal();toast('门边的小灯变绿了。')},'primary')])}
+function grantAccess(){state.doorUnlocked=state.clues.door=true;dialogue('ta','这就对上了。我这就把报修单交上去，也把你的名字加到办公室访客名单上。里面两位老师在轮班，听到一点动静就会停下来。',[action('谢谢助教',()=>{closeModal();toast('门边的小灯变绿了。')},'primary')])}
 
 
 
@@ -582,10 +608,10 @@ function restartGame(){closeModal(true);state=makeState();teachers=makeTeachers(
 const movementCodes=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight','Space']);
 window.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;const code=e.code;
- if(movementCodes.has(code)||code==='KeyE'||code==='KeyN')e.preventDefault();
+ if(movementCodes.has(code)||code==='KeyE'||code==='KeyN'||code==='KeyH')e.preventDefault();
  if(modal){
  if(code==='Escape'&&!e.repeat){e.preventDefault();return closeModal()}
- if(modal==='notebook'&&code==='KeyN'&&!e.repeat)return closeModal();
+ if(modal==='notebook'&&code==='KeyN'&&!e.repeat)return closeModal();if(modal==='guide'&&code==='KeyH'&&!e.repeat)return closeModal();
  if(modal==='auth'){
  if(e.repeat)return;if(/^[0-9]$/.test(e.key)){e.preventDefault();inputDigit(e.key)}else if(code==='Backspace'){e.preventDefault();deleteDigit()}else if(code==='Enter'||code==='NumpadEnter'){e.preventDefault();verifyPassword()}return;
  }
@@ -593,7 +619,7 @@ window.addEventListener('keydown',e=>{
  }
  if(!state.started||state.ended)return;
  if(state.breathActive){if(code==='Space')keys.add('Space');if(code==='KeyE'&&!e.repeat)exitHiding();return}
- if(movementCodes.has(code))keys.add(code);if(e.repeat)return;if(code==='KeyE')return interact();if(code==='KeyN')return showNotebook();if(/^(Digit|Numpad)[123]$/.test(code))selectSlot(Number(code.slice(-1))-1);
+ if(movementCodes.has(code))keys.add(code);if(e.repeat)return;if(code==='KeyE')return interact();if(code==='KeyH')return guide();if(code==='KeyN')return showNotebook();if(/^(Digit|Numpad)[123]$/.test(code))selectSlot(Number(code.slice(-1))-1);
 });
 window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>keys.clear());document.addEventListener('visibilitychange',()=>{keys.clear();lastFrame=performance.now();accumulator=0});
 // 像素占位美术。更换正式贴图时可独立替换以下绘制函数。
@@ -682,10 +708,7 @@ function drawFurniture(o){
  case 'partition':pixelShadow(x,y,w,h);F(x,y,w,h,'#344951');F(x+4,y+5,w-8,h-12,'#578184');F(x+6,y+5,5,h-10,'#a6ccbf');for(let j=12;j<h-8;j+=16)F(x+12,y+j,w-18,2,'#426867');break;
  case 'copier':pixelShadow(x,y,w,h);F(x,y,w,h,'#34465a');F(x+5,y+3,w-10,h-12,'#94a8ac');F(x+6,y+3,63,32,'#edf1eb');F(x+72,y+9,19,11,'#28404c');F(x+74,y+11,15,6,'#6ad4c1');F(x+14,y+42,w-28,18,'#273d48');F(x+28,y+45,43,20,'#fcf9e9');break;
  case 'shelf':pixelShadow(x,y,w,h);F(x,y,w,h,'#705443');for(let r=6;r<h-22;r+=28){F(x+5,y+r,w-10,24,'#463f3d');for(let j=7;j<w-13;j+=10){let k=(j+r)%5;F(x+j,y+r+3+k,8,21-k,['#568084','#bb7458','#d0b778','#7d909f','#6f997c'][k]);F(x+j+1,y+r+14,6,3,'#f0e7c9')}}break;
- case 'desk':drawWoodDesk(o);
- if(x%3===0||y===456&&x<400){F(x+54,y+6,48,27,'#334654');F(x+57,y+9,42,20,'#8eb7c0');F(x+51,y+33,54,5,'#788087')}
- else{F(x+58,y+11,34,23,y===300?'#557e9a':'#ae6658');F(x+61,y+12,3,21,'#e3d0a3');F(x+71,y+16,16,4,'#f3e6ca')}
- if((x+y)%5<2){F(x+98,y+15,10,17,'#e8eddc');F(x+99,y+12,8,5,'#4c7983')}break;
+ case 'desk':drawWoodDesk(o);drawStudyDesk(deskOwners.get(x+','+y));break;
  case 'ownDesk':drawWoodDesk(o);if(state.jacketAvailable){const cx=x+82,cy=y+8;F(cx-23,cy+6,46,38,'#264a5b');F(cx-34,cy+9,13,30,'#326577');F(cx+21,cy+9,13,30,'#326577');F(cx-11,cy,22,11,'#173d4c');F(cx-1,cy+10,3,32,'#efda94');}break;
  case 'lectern':drawWoodDesk(o);F(x+47,y+10,86,29,'#256754');F(x+60,y+15,37,19,'#fff9d9');F(x+103,y+15,5,21,'#d6a454');F(x+146,y+10,11,10,'#273f49');F(x+150,y+1,3,13,'#253440');break;
  case 'timetable':pixelShadow(x,y,w,h);F(x,y,w,h,'#f3efde');O(x,y,w,h,'#705f4c',3);F(x+6,y+6,w-12,17,'#477791');for(let i=0;i<4;i++)F(x+8,y+30+i*11,w-16,3,'#9eada4');F(x+39,y+27,2,48,'#a7b1ac');break;
@@ -705,17 +728,20 @@ function drawCharacter(c,x,y,config,direction,moving,cycle,scale=1){
  const f=(...a)=>fill(c,...a),{shirt:body,hair,skin,id}=config,foot=moving?Math.round(Math.sin(cycle)*3):0,bounce=moving?Math.abs(Math.round(Math.sin(cycle)*2)):0;
  f(-15,12,30,6,'#243a4550');c.translate(0,-bounce);
  f(-10,5+foot,8,11,'#263945');f(2,5-foot,8,11,'#263945');f(-12,12+foot,10,5,'#384552');f(2,12-foot,10,5,'#384552');
- f(-13,-13,26,23,'#263c47');f(-11,-12,22,20,body);f(-17,-10+foot,6,15,body);f(11,-10-foot,6,15,body);f(-17,2+foot,6,6,skin);f(11,2-foot,6,6,skin);
+ f(-13,-13,26,23,'#263c47');f(-11,-12,22,20,body);if(!config.seated){f(-17,-10+foot,6,15,body);f(11,-10-foot,6,15,body);f(-17,2+foot,6,6,skin);f(11,2-foot,6,6,skin);}
+ c.save();c.translate(config.headX||0,config.headY||0);
  f(-13,-35,26,24,'#283b43');f(-11,-33,22,21,skin);f(-14,-37,28,8,hair);f(-11,-40,20,5,hair);f(-14,-30,5,9,hair);f(9,-30,5,9,hair);
  if(id==='cold'){f(-15,-29,5,23,hair);f(10,-29,5,23,hair);f(-12,-14,24,5,'#91c9e6');f(-7,-10,5,13,'#91c9e6')}
  if(direction==='up'){f(-11,-32,22,17,hair);f(-10,-15,20,3,skin)}else{
  const offset=direction==='left'?-4:direction==='right'?4:0,glasses=['prof','ta','guard'].includes(id)||config.variant===2;
- for(const eye of [-6+offset,3+offset]){f(eye,-25,4,5,'#23333d');f(eye,-25,2,2,'#fff');if(glasses)outline(c,eye-2,-27,8,8,'#324652',1.5)}
+ for(const eye of [-6+offset,3+offset]){if(config.closed)f(eye-1,-23,6,2,'#453b39');else{f(eye,-25,4,5,'#23333d');f(eye,-25,2,2,'#fff')}if(glasses)outline(c,eye-2,-27,8,8,'#324652',1.5)}
  f(-2+offset,-17,5,2,'#a96051');if(glasses)f(-1+offset,-24,3,2,'#324652')}
  if(config.variant===0){f(-15,-31,5,26,hair);f(10,-31,5,26,hair);f(8,-42,9,9,hair)}
  if(config.variant===1){f(-14,-39,28,7,body);f(-17,-34,26,4,body)}
  if(config.variant===3){f(-13,-15,26,5,'#f6e7c9');f(-2,-12,4,12,'#eddeb7')}
  if(config.variant===4){f(-16,-35,32,4,'#e7b282');f(-17,-31,5,12,'#485268');f(12,-31,5,12,'#485268')}
+ if(config.yawn)f(-3,-18,6,5,'#7b443a');
+ c.restore();
  if(id==='ta'){f(-6,-11,3,9,'#d5e1cd');f(4,-11,3,9,'#d5e1cd');f(-5,-4,11,9,'#f7ead0')}
  if(id==='prof'){f(-5,-11,10,14,'#f6eee0');f(-2,-10,4,15,'#aa4a52')}
  if(id==='guard'){f(-11,-10,22,4,'#e5c479');f(3,-5,7,7,'#fff2c0')}
@@ -723,11 +749,98 @@ function drawCharacter(c,x,y,config,direction,moving,cycle,scale=1){
 }
 function drawPortrait(npc){const c=$('portrait').getContext('2d');c.imageSmoothingEnabled=false;fill(c,0,0,108,108,'#2c4657');for(let y=0;y<108;y+=12)for(let x=0;x<108;x+=12)if((x/12+y/12)%2===0)fill(c,x,y,12,12,'#355467');drawCharacter(c,54,83,npc,'down',false,0,1.85)}
 function facing(dx,dy){return Math.abs(dx)>Math.abs(dy)?dx>0?'right':'left':dy>0?'down':'up'}
+// 桌上物品与手部合用座位局部坐标。屏幕和笔迹随动作推进。
+function studyMode(n){
+ if(n.id==='cold'&&state.clues.cold)return 'write';
+ if(n.id==='hot'&&state.clues.hot)return 'ice';
+ if(n.id==='coffee'&&state.clues.coffee)return 'type';
+ return n.activity;
+}
+function studyCup(x,y,full){
+ F(x-8,y-10,16,20,'#513c34');F(x-6,y-9,12,17,'#fff2d1');F(x-9,y-11,18,5,'#673f31');F(x-6,y-10,12,2,full?'#482a26':'#e9cfaa');F(x-6,y-3,12,7,'#a95731');F(x-1,y-2,3,5,'#ffe3b1');
+ if(full)for(let j=0;j<3;j++){let k=(elapsedAnimation*10+j*6)%18;F(x-2+Math.sin(k*.4)*3,y-13-k,3,4,'#fff9edbb')}
+}
+function drawStudyDesk(n){
+ if(!n)return;const m=studyMode(n),t=elapsedAnimation+n.phase;
+ ctx.save();ctx.translate(n.x,n.y);
+ if(m==='type'){
+  F(-26,-78,52,29,'#384453');F(-23,-75,46,22,'#75a8be');F(-21,-73,42,4,'#dceef0');
+  for(let i=0;i<3;i++)F(-20,-66+i*4,i===2?6+(t*13)%30:30-i*7,2,'#e6f6eb');
+  F(-28,-50,56,14,'#646e78');F(-26,-49,52,10,'#b4bec7');for(let i=-24;i<24;i+=5)F(i,-47,3,5,'#46596a');
+ }else if(['write','sketch','read'].includes(m)){
+  F(-23,-71,60,35,'#596f70');F(-21,-70,56,31,'#f9f3da');F(4,-69,2,30,'#dacea8');
+  for(let i=0;i<4;i++){F(-17,-65+i*6,17-i%2*6,2,'#abbbb7');if(m!=='sketch')F(10,-65+i*6,i<3?19:5+(t*14)%16,2,'#899ca5')}
+  if(m==='sketch'){F(11,-61,16,13,'#d59d55');F(11,-65,5,6,'#d59d55');F(22,-65,5,6,'#d59d55');F(14,-57,3,3,'#563f39');F(22,-57,3,3,'#563f39')}
+ }else{F(-16,-71,35,26,'#925c50');F(-13,-70,3,24,'#f1c283');F(-6,-65,21,6,'#f8e5bb')}
+ if(n.id==='coffee')studyCup(39,-52,!!state.clues.coffee);
+ if(m==='hot'||m==='ice'){F(-17,-67,41,22,'#faf1d5');for(let j=0;j<3;j++)F(-12,-63+5*j,30,2,'#ba9980')}
+ ctx.restore();
+}
+// 方形笔触绘制手臂和道具，端点随手腕、脸和肩膀移动。
+function stitch(x,y,u,v,s,col){
+ const steps=Math.max(1,Math.ceil(Math.max(Math.abs(x-u),Math.abs(y-v))/2));
+ for(let i=0;i<=steps;i++)F(x+(u-x)*i/steps-s/2,y+(v-y)*i/steps-s/2,s,s,col);
+}
+function drawStudent(n,near,look){
+ const t=elapsedAnimation+n.phase,m=studyMode(n),sin=Math.sin,round=Math.round;
+ const cold=m==='cold',hot=m==='hot',sleep=m==='coffee',active=cold||hot||sleep;
+ const shiver=cold?round((sin(t*3)>.1?3:1)*sin(t*30)):0;
+ const drift=t%3.6,nod=sleep?clamp((drift-0.5)/1.65,0,1)*clamp((2.8-drift)/.24,0,1):0;
+ const blink=(t%4.6)<.14,writing=m==='write'||m==='sketch';
+ const headX=round(sleep?-6*nod:writing?2*sin(t*3):cold?shiver:hot?2*sin(9*t):0);
+ const headY=round(sleep?10*nod:cold?2*sin(37*t):sin(2.5*t));
+ const dir=active?(hot?'left':'down'):near?look:(m==='water'||m==='ice'||m==='phone')?'right':m==='read'?'left':'up';
+ const shirt=n.id==='cold'&&!cold?'#28516a':n.shirt;
+ ctx.save();ctx.translate(n.x+shiver,n.y);
+ drawCharacter(ctx,0,0,{...n,shirt,seated:true,headX,headY,closed:blink||nod>.4||cold&&sin(t*3)>0,yawn:sleep&&drift<1.1},dir,false,t);
+ function arm(side,x,y,ex=side*17,ey=-3){
+  stitch(side*12,-9,ex,ey,8,'#293a43');stitch(ex,ey,x,y,8,'#293a43');
+  stitch(side*12,-9,ex,ey,6,shirt);stitch(ex,ey,x,y,6,shirt);F(x-3,y-3,7,7,n.skin);
+ }
+ if(cold){
+  arm(1,-9,-9+shiver,14,-1);arm(-1,9,-7-shiver,-14,1);
+  for(const d of [-1,1])for(let j=0;j<2;j++){
+   const x=d*(22+6*j),y=-17+3*sin(t*21+2*j);
+   stitch(x,y-6,x+3*d,y,3,'#477294');stitch(x+3*d,y,x,y+7,3,'#477294');F(x,y-4,2,8,'#e1f8ff');
+  }
+  const breath=(t%2)/2;if(breath<.7){ctx.globalAlpha=.8-breath;F(-22-breath*27,-19-breath*15,10+breath*8,6,'#effcff');F(-24-breath*30,-21-breath*15,7,5,'#d6f1ff');ctx.globalAlpha=1}
+ }else if(hot){
+  const sweep=sin(t*11),wipe=clamp((sin(t*2.1)-.45)*2,0,1),fx=24+4*sweep;
+  arm(1,fx,-11,17,-1);arm(-1,-15+10*wipe,-5-25*wipe,-21,-5-10*wipe);
+  F(-12+headX,-20+headY,5,3,'#e37c5e');F(4+headX,-20+headY,6,3,'#e37c5e');
+  // 折起的讲义绕手腕扇动，几道短风线指向脸颊。
+  ctx.save();ctx.translate(round(fx),-12);ctx.rotate(.32+.68*sweep);F(-2,-10,5,12,'#925338');F(-10,-34,22,26,'#705848');F(-8,-32,18,22,'#fff5d9');F(-8,-29,18,4,'#e8a75d');for(let j=0;j<3;j++)F(-5,-22+4*j,12-2*j,2,'#bca997');ctx.restore();
+  const drop=(t*1.4)%1;F(-20,-32+drop*21,5,8,'#378fb4');F(-19,-34+drop*21,3,7,'#aff5ff');
+  if(sweep>0)for(let j=0;j<3;j++)F(16+j,-35+j*6,6+sweep*5,2,'#fff9df');
+ }else if(sleep){
+  arm(-1,-15,-17+nod*6,-18,-4);arm(1,drift<1.1?4:16,drift<1.1?-15:0,17,-2);
+  // 困意符号以像素笔画逐个升起，并在得到热饮后消失。
+  for(let j=0;j<2;j++){
+   const f=(t*.6+j*.5)%1,x=round(-25-f*16),y=round(-35-f*38),s=f>.48?3:2;
+   ctx.globalAlpha=Math.min(1,(1-f)*5,f*7);
+   for(const [pad,col] of [[1,'#fff2cf'],[0,'#463458']]){F(x-pad,y-pad,5*s+2*pad,s+2*pad,col);F(x-pad,y+4*s-pad,5*s+2*pad,s+2*pad,col);for(let k=1;k<4;k++)F(x+(4-k)*s-pad,y+k*s-pad,s+2*pad,s+2*pad,col)}
+  }ctx.globalAlpha=1;
+ }else if(m==='type'){
+  for(const d of [-1,1]){const tap=sin(t*12+d*2);arm(d,d*(18+sin(t*5)*3),-39+3*tap,d*20,-19+tap*3)}
+ }else if(writing){
+  const x=22+sin(5*t)*6,y=-41+sin(11*t)*2;
+  arm(-1,-19,-35,-19,-18);arm(1,x,y,22,-18);stitch(x-3,y-5,x+7,y+5,4,'#714331');stitch(x-3,y-5,x+6,y+4,2,'#ffbf42');F(x-6,y-8,3,3,'#354550');
+ }else if(m==='water'||m==='ice'){
+  const lift=clamp(sin(t*1.65)*1.5+.25,0,1),x=24-lift*11,y=-3-lift*13;
+  arm(-1,-13,3);arm(1,x,y,19,2-lift*7);
+  ctx.save();ctx.translate(round(x),round(y));ctx.rotate(-1.3*lift);F(-5,-10,12,21,'#396179');F(-3,-8,8,16,m==='ice'?'#e7ab57':'#68c3e4');F(-3,-12,8,4,'#f4eee1');F(-2,-6,2,10,'#dcfcff');ctx.restore();
+ }else if(m==='phone'){
+  const y=-16+sin(t*2)*2;arm(-1,-12,2);arm(1,18,y+5,21,1);F(13,y-9,13,21,'#283444');F(15,y-7,9,15,'#99dddf');F(16,y+sin(t*4)*4,7,3,'#f8fff9');F(17,y+6,5,4,n.skin);
+ }else{
+  const turn=clamp(sin(t*1.8)*4-3,0,1);arm(-1,-21,-5);arm(1,20,-4,20,-3);F(-23,-16,46,21,'#654133');F(-21,-14,20,17,'#f1dfb5');F(1,-14,20,17,'#fff1cc');for(let j=0;j<3;j++)for(let d of [-19,4])F(d,-11+j*4,13,2,'#aaafa8');F(-2,-14,turn*19,17,'#fff9dd');F(-25,-8,6,7,n.skin);F(19,-8,6,7,n.skin);
+ }
+ ctx.restore();
+}
 function drawNPCs(){
  for(const n of NPCS){
  const d=distance(state.player,n),dir=d<126?facing(state.player.x-n.x,state.player.y-n.y):n.direction;
- const x=n.x+(n.id==='cold'&&!state.clues.cold?Math.sin(elapsedAnimation*17)*1.5:0);
-  drawCharacter(ctx,x,n.y,n,dir,false,elapsedAnimation);
+ if(n.id!=='ta'&&n.id!=='prof'){drawStudent(n,d<85,dir);continue}
+ drawCharacter(ctx,n.x,n.y,n,dir,false,elapsedAnimation);
 
 
 
@@ -799,7 +912,7 @@ function render(){
 // 固定步长更新，限制每帧补算次数。离开页面暂停计时。
 function update(dt){
  elapsedAnimation+=dt;if(!state.started||state.ended){updateCamera(dt);return}
- updateSurvival(dt);if(state.ended)return;
+ if(modal==='guide')return;updateSurvival(dt);if(state.ended)return;
  if(!modal){updateMovement(dt);for(const t of teachers){updateTeacher(t,dt);if(modal||state.ended)break}if(!modal&&!state.ended)updateSearch(dt)}else{state.player.moving=state.player.running=false;state.stamina=Math.min(100,state.stamina+12*dt)}
  updateCamera(dt);hudAccumulator+=dt;if(hudAccumulator>=.08){updateHUD();hudAccumulator=0}
 }
