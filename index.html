@@ -805,11 +805,17 @@ function drawStudent(n,near,look){
   }
   const breath=(t%2)/2;if(breath<.7){ctx.globalAlpha=.8-breath;F(-22-breath*27,-19-breath*15,10+breath*8,6,'#effcff');F(-24-breath*30,-21-breath*15,7,5,'#d6f1ff');ctx.globalAlpha=1}
  }else if(hot){
-  const sweep=sin(t*11),wipe=clamp((sin(t*2.1)-.45)*2,0,1),fx=24+4*sweep;
-  arm(1,fx,-11,17,-1);arm(-1,-15+10*wipe,-5-25*wipe,-21,-5-10*wipe);
+  const sweep=sin(t*11),wipe=clamp((sin(t*2.1)-.45)*2,0,1);
+  const fx=round(26+3*sweep),fy=round(-14+2*sin(t*11-.7));
+  arm(1,fx,fy,17,-1);arm(-1,-15+10*wipe,-5-25*wipe,-21,-5-10*wipe);
   F(-12+headX,-20+headY,5,3,'#e37c5e');F(4+headX,-20+headY,6,3,'#e37c5e');
-  // 折起的讲义绕手腕扇动，几道短风线指向脸颊。
-  ctx.save();ctx.translate(round(fx),-12);ctx.rotate(.32+.68*sweep);F(-2,-10,5,12,'#925338');F(-10,-34,22,26,'#705848');F(-8,-32,18,22,'#fff5d9');F(-8,-29,18,4,'#e8a75d');for(let j=0;j<3;j++)F(-5,-22+4*j,12-2*j,2,'#bca997');ctx.restore();
+  // 手腕是讲义左下角的握点，拇指盖在纸面上，四指托住纸背。
+  ctx.save();ctx.translate(fx,fy);ctx.rotate(.15+.59*sweep);
+  F(-5,-26,23,28,'#675447');F(-3,-24,19,24,'#fff7db');
+  F(-1,-21,14,3,'#d79550');for(let j=0;j<3;j++)F(-1,-15+4*j,13-2*j,2,'#a9ab9f');
+  F(12,-24,4,4,'#e1d6b5');F(12,-22,2,2,'#bbac91');
+  F(-5,-5,7,10,'#684739');F(-3,-6,7,5,'#684739');
+  F(-4,-4,5,8,n.skin);F(-2,-5,5,4,n.skin);F(-2,-5,3,1,'#ffdbaf');ctx.restore();
   const drop=(t*1.4)%1;F(-20,-32+drop*21,5,8,'#378fb4');F(-19,-34+drop*21,3,7,'#aff5ff');
   if(sweep>0)for(let j=0;j<3;j++)F(16+j,-35+j*6,6+sweep*5,2,'#fff9df');
  }else if(sleep){
