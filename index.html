@@ -38,6 +38,7 @@ button:hover:not(:disabled){background:#3c6272}button:active:not(:disabled){tran
 
 #progress5{margin-top:7px;border-top:1px solid #49606e;padding-top:6px;display:flex;align-items:center;justify-content:space-between;color:#b3c9ce;font-size:11px}#progress5 b{font-size:13px;color:#9eeacc}#progress5 span{white-space:nowrap}@media(max-height:620px),(max-width:540px){#progress5{font-size:10px}#progress5 b{font-size:11px}}
 .soundRack{display:flex;justify-content:center;gap:6px;margin-top:12px;pointer-events:auto}.soundRack button{flex:1;min-width:0;padding:6px 0;font-size:12px;line-height:1.3;white-space:nowrap;border:2px solid #527382;color:#bbcfda;border-radius:4px;background:#1a3040;box-shadow:0 2px #0c1924}.soundRack button[aria-pressed=true]{color:#b4ffd3;border-color:#588f87;background:#204348}.soundRack button:hover{border-color:#ffe497}.soundRack button:disabled{opacity:.6}.soundRack button:focus-visible{outline:2px solid #fff8b9}#modal .soundRack{max-width:318px;margin:16px auto 0}#rightHUD.lowHP #hpValue{color:#ff9886}#rightHUD.lowHP #hpBar{animation:lowBeat .78s steps(2) infinite}@keyframes lowBeat{50%{filter:brightness(1.53)}}#sparkLayer{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:35;image-rendering:pixelated}@media(max-width:640px),(max-height:620px){.soundRack{gap:3px;margin-top:5px}.soundRack button{font-size:10px;padding:4px 0}}@media(prefers-reduced-motion:reduce){#rightHUD.lowHP #hpBar,.rewardPulse{animation:none}}
+.leds{display:inline-flex;gap:1px;height:11px;vertical-align:middle;margin:0 5px 1px 0;align-items:flex-end}.leds i{display:block;width:2px;height:3px;background:#507477}.leds i:nth-child(2){height:5px}.leds i:nth-child(3){height:8px}.leds i:nth-child(4){height:11px}.leds[data-level="1"] i:first-child,.leds[data-level="2"] i:nth-child(-n+2),.leds[data-level="3"] i:nth-child(-n+3),.leds[data-level="4"] i{background:#94f8c5}.leds[data-level="4"] i:last-child{background:#ffe07b}@media(max-width:900px),(max-height:620px),(prefers-reduced-motion:reduce){.leds{display:none}}
 </style></head>
 <body>
 <canvas id="game" aria-label="港大金钟空调大作战游戏地图"></canvas>
@@ -165,13 +166,34 @@ let state=makeState(),teachers=makeTeachers();
 const AC=window.AudioContext||window.webkitAudioContext;
 let audio=null,musicBus,fxBus,noiseClip,nextTick=0,beatIndex=0;
 const audioOn={music:!!AC,fx:!!AC};
+// 小电平表读取各自音量控制后的实际波形，静音时熄灭。
+const meters={};
+function monitorChannel(k,source){
+ const meter=audio.createAnalyser();meter.fftSize=1024;source.connect(meter);meter.connect(audio.destination);
+ meters[k]={meter,values:new Float32Array(meter.fftSize)};
+}
+function meterFrame(){
+ if(!audio||!state.started||document.hidden)return;
+ for(const button of $('soundHUD').children){
+  const k=button.dataset.channel,data=meters[k];if(!data)continue;
+  let peak=0;
+  if(audioOn[k]&&audio.state==='running'){
+   data.meter.getFloatTimeDomainData(data.values);
+   for(const v of data.values)peak=Math.max(peak,Math.abs(v));
+  }
+  const level=Math.min(4,Math.ceil(Math.sqrt(Math.max(0,peak-.0005))*10));
+  const bars=button.firstElementChild;
+  if(bars&&bars.dataset.level!==String(level))bars.dataset.level=String(level);
+ }
+}
 function refreshAudio(){
  for(const box of document.querySelectorAll('.soundRack')){
   if(!box.children.length)for(const channel of ['music','fx']){
    const b=document.createElement('button');b.type='button';b.dataset.channel=channel;box.appendChild(b);
    b.onclick=()=>{audioOn[channel]=!audioOn[channel];b.blur();refreshAudio();if(state.started){wakeAudio();if(channel==='fx'&&audioOn.fx)chime('pick')}};
   }
-  for(const b of box.children){const k=b.dataset.channel;b.disabled=!AC;b.setAttribute('aria-pressed',String(audioOn[k]));b.textContent=(k==='music'?'♫ 音乐':'✦ 音效')+(audioOn[k]?' 开':' 关')}
+  for(const b of box.children){const k=b.dataset.channel;b.disabled=!AC;b.setAttribute('aria-pressed',String(audioOn[k]));const label=(k==='music'?'♫ 音乐':'✦ 音效')+(audioOn[k]?' 开':' 关');b.setAttribute('aria-label',label);b.textContent=label;
+   if(box.id==='soundHUD'){const bars=document.createElement('span');bars.className='leds';bars.setAttribute('aria-hidden','true');bars.innerHTML='<i></i><i></i><i></i><i></i>';b.prepend(bars)}}
  }
  mixAudio();
 }
@@ -188,7 +210,7 @@ function wakeAudio(){
   if(!audio){
    audio=new AC();musicBus=audio.createGain();fxBus=audio.createGain();
    const filter=audio.createBiquadFilter();filter.type='lowpass';filter.frequency.value=2700;filter.Q.value=.3;
-   musicBus.connect(filter);filter.connect(audio.destination);fxBus.connect(audio.destination);
+   musicBus.connect(filter);monitorChannel('music',filter);monitorChannel('fx',fxBus);
    noiseClip=audio.createBuffer(1,Math.ceil(audio.sampleRate*.13),audio.sampleRate);
    const a=noiseClip.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;
    setInterval(scheduleMusic,75);
@@ -364,6 +386,7 @@ function updateSurvival(dt){
 
 
 function updateHUD(){
+ meterFrame();
  const z=currentZone(),r=dangerType();$('temperature').textContent=z.temp+'°C';$('temperature').style.color=$('zoneName').style.color=z.color;$('zoneName').textContent=z.name;
  $('hpValue').textContent=Math.ceil(state.hp)+' / 100';$('hpBar').style.width=state.hp+'%';$('hpBar').style.background=state.hp>55?'#80e8ae':state.hp>25?'#ffd276':'#ff7771';
  $('staminaValue').textContent=Math.ceil(state.stamina)+'%';$('staminaBar').style.width=state.stamina+'%';$('staminaBar').style.background=state.exhausted?'#d88b6d':'#e6c169';
@@ -1084,8 +1107,9 @@ function drawSparkles(){
  const count=quietMotion.matches?6:win?40:16;
  for(let i=0;i<count;i++){
   const q=(t-(i%4)*duration*.07)/(duration*.78);if(q<0||q>1)continue;
-  const a=TAU*(i*.618034+.08),step=quietMotion.matches?0:Math.round((1-(1-q)**3)*(win?120:43));
+  const a=TAU*(i*.618034+.08),step=quietMotion.matches?0:Math.round((1-(1-q)**3)*(win?120:modal==='dialogue'?22:43));
   const px=Math.round(x+Math.cos(a)*(w+step+6)),py=Math.round(y+Math.sin(a)*(h+step+8)+(quietMotion.matches?0:24*q*q-11*q));
+  if(modal==='dialogue'&&(px>x+w+7||py<y-h-6||py>y+h+7))continue;
   const s=Math.max(1,Math.round((i%3===0?4:2)*Math.sin(Math.PI*q))),col=palette[i%3];
   glint.globalAlpha=Math.min(1,q*9,(1-q)*5);
   for(const [pad,ink] of [[1,'#563845aa'],[0,col]]){
