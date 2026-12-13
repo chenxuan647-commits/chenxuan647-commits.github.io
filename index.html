@@ -37,6 +37,7 @@ button:hover:not(:disabled){background:#3c6272}button:active:not(:disabled){tran
 .rewardPulse{animation:reward .75s ease-out 2}@keyframes reward{30%{border-color:#83ffc5;box-shadow:0 0 22px #68f7b599;transform:translateY(-4px)}}
 
 #progress5{margin-top:7px;border-top:1px solid #49606e;padding-top:6px;display:flex;align-items:center;justify-content:space-between;color:#b3c9ce;font-size:11px}#progress5 b{font-size:13px;color:#9eeacc}#progress5 span{white-space:nowrap}@media(max-height:620px),(max-width:540px){#progress5{font-size:10px}#progress5 b{font-size:11px}}
+.soundRack{display:flex;justify-content:center;gap:6px;margin-top:12px;pointer-events:auto}.soundRack button{flex:1;min-width:0;padding:6px 0;font-size:12px;line-height:1.3;white-space:nowrap;border:2px solid #527382;color:#bbcfda;border-radius:4px;background:#1a3040;box-shadow:0 2px #0c1924}.soundRack button[aria-pressed=true]{color:#b4ffd3;border-color:#588f87;background:#204348}.soundRack button:hover{border-color:#ffe497}.soundRack button:disabled{opacity:.6}.soundRack button:focus-visible{outline:2px solid #fff8b9}#modal .soundRack{max-width:318px;margin:16px auto 0}#rightHUD.lowHP #hpValue{color:#ff9886}#rightHUD.lowHP #hpBar{animation:lowBeat .78s steps(2) infinite}@keyframes lowBeat{50%{filter:brightness(1.53)}}#sparkLayer{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:35;image-rendering:pixelated}@media(max-width:640px),(max-height:620px){.soundRack{gap:3px;margin-top:5px}.soundRack button{font-size:10px;padding:4px 0}}@media(prefers-reduced-motion:reduce){#rightHUD.lowHP #hpBar,.rewardPulse{animation:none}}
 </style></head>
 <body>
 <canvas id="game" aria-label="港大金钟空调大作战游戏地图"></canvas>
@@ -45,7 +46,7 @@ button:hover:not(:disabled){background:#3c6272}button:active:not(:disabled){tran
 <div class="mapLegend"><span style="color:#fff28c">● 玩家</span><span style="color:#eae9db">● 人物</span><span style="color:#ff877c">● 老师</span></div></div>
 <div id="taskBox" class="pixelPanel"><div class="row" style="margin:0"><span class="eyebrow">⏱ 下课倒计时</span><span id="timer">08:00</span></div><div id="objective" hidden>先和后门旁的助教聊聊。</div><div id="progress5" hidden><span>密码线索 <b id="halves">◇ ◇</b></span><span>控制卡 <b id="card5">◇</b></span></div></div></div>
 <div id="rightHUD" class="pixelPanel"><div class="eyebrow">THERMAL MONITOR</div><div class="row"><span id="temperature">20°C</span><span id="zoneName">B 区</span></div><div class="row"><span>❤️ 舒适度</span><strong id="hpValue">100 / 100</strong></div><div class="bar"><div id="hpBar"></div></div>
-<div class="row"><span>⚡ 冲刺耐力</span><strong id="staminaValue">100%</strong></div><div class="bar"><div id="staminaBar"></div></div><div id="buffText"></div><div id="temperatureStatus"></div></div>
+<div class="row"><span>⚡ 冲刺耐力</span><strong id="staminaValue">100%</strong></div><div class="bar"><div id="staminaBar"></div></div><div id="buffText"></div><div id="temperatureStatus"></div><div class="soundRack" id="soundHUD"></div></div>
 <div id="alertHUD" hidden></div><div id="bottomHUD"><div id="inventory" class="pixelPanel"><button class="slot" id="slot0"></button><button class="slot" id="slot1"></button><button class="slot" id="slot2"></button></div>
 <button id="notebookBtn" class="pixelPanel"><span class="bookIcon">📒</span>笔记本 N<span id="noteCount">0</span></button></div></div>
 <div id="prompt" hidden></div><div id="toast" role="status" hidden></div>
@@ -54,6 +55,7 @@ button:hover:not(:disabled){background:#3c6272}button:active:not(:disabled){tran
 <div class="row"><span>氧气 O₂</span><strong id="oxygenValue">100%</strong></div><div class="bar"><div id="oxygenBar"></div></div>
 <div class="row"><span>呼吸噪音</span><strong id="noiseValue">0%</strong></div><div class="bar"><div id="noiseBar"></div></div><canvas id="wave" width="360" height="56"></canvas><div id="breathStatus"></div><div class="note">按住 SPACE 屏息 · 松开恢复氧气</div></div>
 <div id="overlay" hidden><section id="modal" class="pixelPanel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div id="modalHeader"><h2 id="modalTitle"></h2><button id="closeBtn" aria-label="关闭">×</button></div><div id="modalBody"></div><div id="modalActions"></div></section></div>
+<canvas id="sparkLayer" aria-hidden="true" hidden></canvas>
 <script>
 'use strict';
 (()=>{
@@ -66,7 +68,8 @@ const colors={cold:'#78d6ff',normal:'#7ee9ad',warm:'#ffca77',hot:'#ff8376',ink:'
 const items={
  jacket:{name:'外套',icon:'🧥',full:'Jacket · HKU 厚外套',description:'携带后自动穿戴，可抵御 A 区的寒冷。'},
  ice:{name:'冰饮',icon:'🧊',full:'冻柠茶 · Ice Drink',description:'携带时抵御 C 区酷热。喝下后恢复 30 HP，并获得 30 秒散热效果。'},
- hot:{name:'热饮',icon:'☕',full:'热咖啡 · Hot Drink',description:'喝下后恢复 30 HP，并获得 30 秒抗寒效果。也可以送给需要咖啡的人。'},
+ hot:{name:'热咖啡',icon:'☕',full:'热咖啡 · Hot Drink',description:'喝下后恢复 30 HP，并获得 30 秒抗寒效果。也可以送给需要咖啡的人。'},
+ tea:{name:'热奶茶',icon:'🫖',full:'热港式奶茶 · Milk Tea',description:'趁热喝下，恢复 30 HP，并获得 30 秒抗寒效果。'},
  pass:{name:'控制卡',icon:'💳',full:"Professor's Pass · 教授空调控制卡",description:'真正的空调总控面板需要这张控制卡进行身份验证。'}
 };
 const arrival={x:814,y:808,direction:'right'},keys=new Set(),camera={x:arrival.x,y:arrival.y};
@@ -151,35 +154,116 @@ const chasing=()=>teachers.some(t=>t.mode==='chase');
 const listener=()=>teachers.find(t=>t.mode==='listen');
 
 function makeState(){return {
- player:{...arrival,moving:false,running:false,walkCycle:0},hp:100,stamina:100,exhausted:false,coldBuff:0,heatBuff:0,
+ player:{...arrival,moving:false,running:false,walkCycle:0},exposure:0,hp:100,stamina:100,exhausted:false,coldBuff:0,heatBuff:0,
  celebration:null,met:new Set(),bag:[null,null,null],selected:0,storage:[],jacketAvailable:true,passAvailable:true,visitedA:false,visitedC:false,
  clues:{cold:false,hot:false,coffee:false,professor:false,oldPanel:false,windows:false,timetable:false,door:false,pass:false},
  favorite:false,doorUnlocked:false,timeLeft:480,elapsed:0,catches:0,collapses:0,hidden:null,hideEntry:null,oxygen:100,noise:0,breathActive:false,hasExperiencedBreath:false,
  searchProgress:0,searching:false,wrongAttempts:0,passwordOK:false,cardSwiped:false,pin:'',balance:[16,19,29,27],balanceSteps:0,started:false,ended:false,endingName:''
 }}
 let state=makeState(),teachers=makeTeachers();
+// 原创循环《后排的午后》 · 92 BPM，轻摆八分音符。音乐和提示音独立混音。
+const AC=window.AudioContext||window.webkitAudioContext;
+let audio=null,musicBus,fxBus,noiseClip,nextTick=0,beatIndex=0;
+const audioOn={music:!!AC,fx:!!AC};
+function refreshAudio(){
+ for(const box of document.querySelectorAll('.soundRack')){
+  if(!box.children.length)for(const channel of ['music','fx']){
+   const b=document.createElement('button');b.type='button';b.dataset.channel=channel;box.appendChild(b);
+   b.onclick=()=>{audioOn[channel]=!audioOn[channel];b.blur();refreshAudio();if(state.started){wakeAudio();if(channel==='fx'&&audioOn.fx)chime('pick')}};
+  }
+  for(const b of box.children){const k=b.dataset.channel;b.disabled=!AC;b.setAttribute('aria-pressed',String(audioOn[k]));b.textContent=(k==='music'?'♫ 音乐':'✦ 音效')+(audioOn[k]?' 开':' 关')}
+ }
+ mixAudio();
+}
+function mixAudio(){
+ if(!audio)return;
+ const now=audio.currentTime;
+ const volume=modal==='dialogue'||state.breathActive ? .28:modal ? .46:.74;
+ musicBus.gain.setTargetAtTime(audioOn.music&&state.started&&!state.ended?volume:0,now,.055);
+ fxBus.gain.setTargetAtTime(audioOn.fx?1:0,now,.016);
+}
+function wakeAudio(){
+ if(!AC||document.hidden||!state.started||(!audio&&!audioOn.music&&!audioOn.fx))return;
+ try{
+  if(!audio){
+   audio=new AC();musicBus=audio.createGain();fxBus=audio.createGain();
+   const filter=audio.createBiquadFilter();filter.type='lowpass';filter.frequency.value=2700;filter.Q.value=.3;
+   musicBus.connect(filter);filter.connect(audio.destination);fxBus.connect(audio.destination);
+   noiseClip=audio.createBuffer(1,Math.ceil(audio.sampleRate*.13),audio.sampleRate);
+   const a=noiseClip.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;
+   setInterval(scheduleMusic,75);
+  }
+  if(audio.state!=='running')audio.resume().catch(()=>{});
+  mixAudio();scheduleMusic();
+ }catch(e){audioOn.music=audioOn.fx=false;audio=null;refreshAudio()}
+}
+function note(bus,n,t,len,level,shape='triangle',slide=0,attack=.008){
+ const s=audio.createOscillator(),g=audio.createGain(),hz=440*2**((n-69)/12);s.type=shape;
+ s.frequency.setValueAtTime(hz,t);if(slide)s.frequency.exponentialRampToValueAtTime(hz*2**(slide/12),t+len*.74);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(level,t+attack);g.gain.exponentialRampToValueAtTime(.00008,t+len);
+ s.connect(g);g.connect(bus);s.start(t);s.stop(t+len+.012);
+}
+function brush(t,soft){
+ const s=audio.createBufferSource(),f=audio.createBiquadFilter(),g=audio.createGain();s.buffer=noiseClip;f.type='highpass';f.frequency.value=soft?4600:1300;
+ g.gain.setValueAtTime(soft ? .038:.049,t);g.gain.exponentialRampToValueAtTime(.0001,t+(soft ? .052:.114));s.connect(f);f.connect(g);g.connect(musicBus);s.start(t);s.stop(t+.13);
+}
+// 低音与和弦的排列，四段旋律交替。留白给互动音效。
+const harmony=[[38,54,57,61,64],[35,54,57,62,66],[31,55,59,62,66],[33,55,59,61,64],[42,57,61,64,69],[40,55,59,62,66],[38,57,62,66,71],[33,55,57,62,64]];
+const measures=[0,1,2,3,4,1,5,7, 0,1,2,3,4,5,7,3, 2,3,4,1,2,0,5,3, 6,1,2,3,5,7,0,3];
+const phrases=[
+ [0,73,76,0,78,0,76,73],[71,0,0,69,66,0,0,0],[0,71,74,78,0,76,0,74],[73,0,69,0,0,0,0,0],
+ [0,69,73,76,0,81,0,76],[78,0,0,74,0,71,0,0],[0,67,71,0,74,0,76,0],[74,0,0,0,0,69,0,71],
+ [74,0,0,78,0,81,78,0],[76,0,73,0,69,0,0,0],[0,73,0,76,78,0,81,0],[83,0,0,81,78,0,0,0],
+ [79,0,78,74,0,71,0,0],[0,69,0,74,0,78,0,76],[74,0,71,0,69,0,0,0],[0,0,0,0,0,0,0,0]
+];
+function playTick(i,t){
+ const bar=Math.floor(i/8)%32,k=i%8,c=harmony[measures[bar]],v=bar>=16&&bar<24;
+ const p=bar<8?bar:bar<16?[0,1,2,9,4,6,7,15][bar-8]:v?bar-8:[8,1,2,9,6,7,13,15][bar-24];
+ const m=phrases[p][k],tone=(...args)=>note(musicBus,...args);
+ if(k===0||k===4){tone(c[0]+(k===4&&bar%2?7:0),t,.76,.114,'triangle');if(k===0||bar%2===0)tone(45,t,.19,.082,'sine',-15)}
+ if(k===0||k===5)for(let j=1;j<5;j++)tone(c[j],t+.018*j,k===0?1.8:.84,.031,'sine',0,.044);
+ if(k===2||k===6)brush(t,false);else if(k%2&&bar%4!==3)brush(t,true);
+ if(k===3||k===7||!m&&k===1)tone(c[1+(k+bar)%4]+12,t,.36,.029,'triangle');
+ if(m){tone(m,t,.61,.075,'triangle');tone(m,t,.27,.011,'square');tone(m+12,t+.008,.18,.012,'sine');tone(m,t+.489,.32,.015,'sine')}
+}
+function scheduleMusic(){
+ if(!audio||audio.state!=='running'||document.hidden||!audioOn.music||!state.started||state.ended)return;
+ const now=audio.currentTime;if(nextTick<now)nextTick=now+.03;
+ for(let n=0;nextTick<now+.24&&n<3;n++){
+  playTick(beatIndex,nextTick);nextTick+=(beatIndex%2 ? .91:1.09)*30/92;beatIndex=(beatIndex+1)%256;
+ }
+}
+const cues={pick:[74,81],drink:[67,71,76],clue:[74,78,81,88],friend:[71,74,78,83],unlock:[69,73,76,81,85],low:[51,46],safe:[76,81],win:[62,69,74,78,81,86,90],miss:[57,54,50]};
+function chime(key){
+ if(!audio||!audioOn.fx||document.hidden)return;
+ const seq=cues[key],now=audio.currentTime+.008;
+ seq.forEach((n,i)=>{const t=now+i*(key==='win' ? .124:key==='low' ? .2:.081);note(fxBus,n,t,i===seq.length-1 ? .54:.28,.113,'triangle',key==='drink'?3:0);note(fxBus,n+12,t,.19,.039,'sine')});
+}
+document.addEventListener('visibilitychange',()=>{if(!audio)return;if(document.hidden)audio.suspend().catch(()=>{});else wakeAudio()});
+for(const event of ['pointerdown','keydown'])document.addEventListener(event,()=>{if(audio&&audio.state!=='running')wakeAudio()},{capture:true});
 // 通用弹窗与操作
 function toast(message,duration=2800){clearTimeout(toastTimer);$('toast').textContent=message;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,duration)}
 function action(label,handler,style='',disabled=false){return {label,handler,style,disabled}}
 function showModal(type,title,html,actions=[],options={}){
- keys.clear();state.player.moving=state.player.running=false;modal=type;
+ keys.clear();state.player.moving=state.player.running=false;modal=type;mixAudio();
  $('overlay').hidden=false;$('overlay').classList.toggle('dialogue',type==='dialogue');$('modal').classList.toggle('wide',!!options.wide);
  $('modalTitle').style.color='';$('modalTitle').textContent=title;$('modalBody').innerHTML=html;$('modalActions').replaceChildren();$('closeBtn').hidden=!!options.fixed;
  for(const item of actions){const b=document.createElement('button');b.textContent=item.label;b.className=item.style||'';b.disabled=!!item.disabled;b.onclick=item.handler;$('modalActions').appendChild(b)}
  $('modalActions').hidden=!actions.length;$('modal').scrollTop=0;$('prompt').hidden=$('searchBox').hidden=true;document.activeElement?.blur();
 }
-function closeModal(force=false){if(!force&&['intro','ending'].includes(modal))return;keys.clear();modal=null;$('overlay').hidden=true;$('overlay').classList.remove('dialogue');document.activeElement?.blur();updateHUD()}
+function closeModal(force=false){if(!force&&['intro','ending'].includes(modal))return;keys.clear();modal=null;mixAudio();$('overlay').hidden=true;$('overlay').classList.remove('dialogue');document.activeElement?.blur();updateHUD()}
 $('closeBtn').onclick=()=>closeModal();
 function standardClose(label='继续探索'){return action(label,()=>closeModal(),'primary')}
 function simpleMessage(title,text){showModal('message',title,'<div class="box">'+text+'</div>',[standardClose()])}
 function showIntro(){
  showModal('intro','HKU ADMIRALTY CAMPUS',
- '<div class="titleArt"><div class="eyebrow" style="color:#daf4e7">PERIOD 06　/　两张报修单</div><h1>OPERATION:<br>SAVE THE CLASSROOM</h1><div style="color:#f8e7b5">港大金钟空调大作战</div></div>'+
+ '<div class="titleArt"><div class="eyebrow" style="color:#daf4e7">PERIOD 07　/　两张报修单</div><h1>OPERATION:<br>SAVE THE CLASSROOM</h1><div style="color:#f8e7b5">港大金钟空调大作战</div></div>'+
 
  '<p>下课前还有 <strong class="gold">8 分钟</strong>。空调锁住了，教室里却有人嫌冷，有人嫌热。</p>'+
- '<div class="guideGrid"><div><kbd>WASD</kbd> / <kbd>方向键</kbd> 移动</div><div><kbd>Shift</kbd> 冲刺</div><div><kbd>E</kbd> 互动 / 躲藏</div><div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 背包</div><div><kbd>N</kbd> 线索笔记本</div><div><kbd>Space</kbd> 屏住呼吸</div></div>',
+ '<div class="guideGrid"><div><kbd>WASD</kbd> / <kbd>方向键</kbd> 移动</div><div><kbd>Shift</kbd> 冲刺</div><div><kbd>E</kbd> 互动 / 躲藏</div><div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 背包</div><div><kbd>N</kbd> 线索笔记本</div><div><kbd>Space</kbd> 屏住呼吸</div></div><div class="soundRack" id="soundIntro"></div>',
 
- [action('▶ 开始上课',()=>{state.started=true;closeModal(true)},'primary')],{fixed:true,wide:true});
+ [action('▶ 开始上课',()=>{state.started=true;wakeAudio();closeModal(true)},'primary')],{fixed:true,wide:true});
+ refreshAudio();
 }
 // 三格背包与临时置物台
 const hasItem=id=>state.bag.includes(id),freeSlot=()=>state.bag.indexOf(null);
@@ -196,7 +280,7 @@ function selectSlot(i){if(modal||!inventoryAllowed())return;if(state.selected===
 for(let i=0;i<3;i++)$('slot'+i).onclick=()=>selectSlot(i);
 function openItemMenu(i){
  const id=state.bag[i],item=items[id],actions=[];if(!item)return;
- if(id==='ice'||id==='hot')actions.push(action('喝下饮料',()=>{state.bag[i]=null;consumeDrink(id);closeModal()},'primary'));
+ if(id==='ice'||id==='hot'||id==='tea')actions.push(action('喝下饮料',()=>{state.bag[i]=null;consumeDrink(id);closeModal()},'primary'));
  actions.push(action('丢弃 / 移出背包',()=>{
  state.bag[i]=null;
  if(id==='jacket'){state.jacketAvailable=true;toast('外套已送回自己的座位。')}
@@ -206,19 +290,24 @@ function openItemMenu(i){
  showModal('item',item.icon+' '+item.full,'<div class="box">'+item.description+'</div><p class="note">不想丢弃道具？可以前往走廊临时置物台寄存。外套与控制卡丢弃后会回到原来的拾取地点。</p>',actions);
 }
 function pickupJacket(){if(state.jacketAvailable&&addItem('jacket')){state.jacketAvailable=false;reward('ownDesk');toast('🧥 拾取了 HKU 厚外套！在背包中时自动提供抗寒保护。')}}
-function consumeDrink(id){state.hp=Math.min(100,state.hp+30);if(id==='ice'){state.heatBuff=30;toast('🧊 恢复 30 HP，获得 30 秒散热效果！')}else{state.coldBuff=30;toast('☕ 恢复 30 HP，获得 30 秒抗寒效果！')}updateHUD()}
+function consumeDrink(id){
+ const restored=Math.min(30,100-Math.ceil(state.hp)),cold=id!=='ice';
+ state.hp=Math.min(100,state.hp+30);if(cold)state.coldBuff=Math.max(30,state.coldBuff);else state.heatBuff=Math.max(30,state.heatBuff);
+ if(!dangerType())state.exposure=0;
+ sparkle('drink');toast(items[id].icon+' '+(restored?'HP +'+restored+' · ':'')+(cold?'抗寒 ':'散热 ')+Math.ceil(cold?state.coldBuff:state.heatBuff)+' 秒');updateHUD();
+}
 function showMachine(){
- const types=['ice','hot'];
- showModal('machine','🥤 HKU 港大免费饮料机','<p class="green">学生福利 · 每杯 $0 · 免费无限续杯</p>'+types.map(id=>'<div class="box"><div class="drinkRow"><div class="drinkIcon">'+items[id].icon+'</div><div>'+(id==='ice'?'<h3 class="blue">冰饮 · 冻柠茶</h3>携带防暑，饮用后恢复 HP 并散热。':'<h3 class="orange">热饮 · 热咖啡</h3>饮用后恢复 HP 并抗寒。')+'</div></div><div class="actionRow"><button id="take'+id+'">装入背包（占 1 格）</button><button id="drink'+id+'">现场喝一口</button></div></div>').join('')+
+ const types=['ice','hot','tea'];
+ showModal('machine','🥤 HKU 港大免费饮料机','<p class="green">学生福利 · 每杯 $0 · 免费无限续杯</p>'+types.map(id=>'<div class="box"><div class="drinkRow"><div class="drinkIcon">'+items[id].icon+'</div><div>'+(id==='ice'?'<h3 class="blue">冰饮 · 冻柠茶</h3>携带防暑，饮用后恢复 HP 并散热。':id==='tea'?'<h3 class="orange">热饮 · 港式奶茶</h3>喝下后恢复 HP 并抗寒。':'<h3 class="orange">热饮 · 热咖啡</h3>饮用后恢复 HP 并抗寒。')+'</div></div><div class="actionRow"><button id="take'+id+'">装入背包（占 1 格）</button><button id="drink'+id+'">现场喝一口</button></div></div>').join('')+
  '<p class="note">带走的饮品可以留给自己或分享给别人。喝下后恢复 30 HP，获得 30 秒温度保护。</p><p class="gold">当前背包：'+state.bag.filter(Boolean).length+' / 3</p>',[action('离开饮料机',()=>closeModal())]);
- for(const id of types){$('take'+id).onclick=()=>{if(addItem(id)){reward('machine');toast('已领取一杯'+(id==='ice'?'冻柠茶':'热咖啡')+'。');showMachine()}};$('drink'+id).onclick=()=>consumeDrink(id)}
+ for(const id of types){$('take'+id).onclick=()=>{if(addItem(id)){reward('machine');toast('已领取一杯'+(id==='ice'?'冻柠茶':id==='tea'?'热港式奶茶':'热咖啡')+'。');showMachine()}};$('drink'+id).onclick=()=>consumeDrink(id)}
 }
 function showStorage(){
  const bag=state.bag.map((id,i)=>'<div class="row"><span>'+(i+1)+'. '+(id?items[id].icon+' '+items[id].name:'空格')+(state.selected===i?' ◀':'')+'</span><button id="store'+i+'" '+(id?'':'disabled')+'>暂存</button></div>').join('');
  const saved=state.storage.map((id,i)=>'<div class="row"><span>'+items[id].icon+' '+items[id].full+'</span><button id="retrieve'+i+'">取回</button></div>').join('');
  showModal('storage','📦 走廊临时置物台','<div class="box"><h3>🎒 我的背包</h3>'+bag+'</div><div class="box"><h3>📦 已寄存道具</h3>'+(saved||'<p class="note">置物台目前是空的。</p>')+'</div><p class="note">寄存道具不会消失，取回时需要空余的背包格。</p>',[standardClose()]);
  state.bag.forEach((id,i)=>$('store'+i).onclick=()=>{if(id){state.storage.push(id);state.bag[i]=null;updateInventory();showStorage()}});
- state.storage.forEach((id,i)=>$('retrieve'+i).onclick=()=>{if(addItem(id)){state.storage.splice(i,1);showStorage()}});
+ state.storage.forEach((id,i)=>$('retrieve'+i).onclick=()=>{if(addItem(id)){state.storage.splice(i,1);showStorage();sparkle('pick')}});
 }
 // 温度、HP 和下课倒计时
 function getZone(x,y){
@@ -235,18 +324,26 @@ function getZone(x,y){
 const currentZone=()=>getZone(state.player.x,state.player.y);
 function dangerType(){const z=currentZone().id;if(z==='A'&&!hasItem('jacket')&&state.coldBuff<=0)return 'cold';if(z==='C'&&!hasItem('ice')&&state.heatBuff<=0)return 'hot';return ''}
 function formatTime(seconds){const t=Math.max(0,Math.ceil(seconds));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
-function clearStealth(){Object.assign(state,{hidden:null,hideEntry:null,breathActive:false,noise:0,oxygen:100,searching:false,searchProgress:0});$('breathPanel').hidden=$('searchBox').hidden=true}
+function clearStealth(){Object.assign(state,{hidden:null,hideEntry:null,breathActive:false,noise:0,oxygen:100,searching:false,searchProgress:0});mixAudio();$('breathPanel').hidden=$('searchBox').hidden=true}
 function teleport(x,y){Object.assign(state.player,{x,y,moving:false,running:false,direction:'up'});camera.x=x;camera.y=y;keys.clear()}
 function subtractTime(seconds){state.timeLeft=Math.max(0,state.timeLeft-seconds);if(state.timeLeft<=0){finishGame('chaos','下课铃响了，你还没能拯救教室。');return true}return false}
 function collapse(){
- if(state.ended)return;const reason=dangerType();state.collapses++;state.hp=100;closeModal(true);clearStealth();teachers=makeTeachers();teleport(614,539);
+ if(state.ended)return;const reason=dangerType();state.collapses++;state.hp=100;state.exposure=0;closeModal(true);clearStealth();teachers=makeTeachers();teleport(614,539);
  if(!subtractTime(20))toast((reason==='hot'?'🥵 你在窗边热晕了！':'🥶 你在风口冻僵了！')+'同学把你扶回中央区。时间 -20 秒。',4200);
 }
+function thermalLoss(){return state.exposure<2?5:state.exposure<7?8:12}
 function updateSurvival(dt){
  state.elapsed+=dt;state.timeLeft=Math.max(0,state.timeLeft-dt);if(state.timeLeft<=0)return finishGame('chaos','下课铃响了，物业已经下班。');
+ // 阅读时保留下课计时，冻结体感和防护时间。
+ if(modal)return;
  state.coldBuff=Math.max(0,state.coldBuff-dt);state.heatBuff=Math.max(0,state.heatBuff-dt);
  const z=currentZone().id,r=dangerType();if(z==='A')state.visitedA=true;if(z==='C')state.visitedC=true;
- state.hp=clamp(state.hp+dt*(r==='cold'?-4.2:r==='hot'?-4.6:z==='B'?4.5:z==='office'||z==='hall'?1.5:0),0,100);
+ // 无防护时先轻后重，短暂跨过边界不会清空累积暴露。
+ const before=state.hp;
+ state.exposure=r?Math.min(8,state.exposure+dt):Math.max(0,state.exposure-2*dt);
+ const loss=thermalLoss();
+ state.hp=clamp(state.hp+dt*(r?-loss:z==='B'?4.5:z==='office'||z==='hall'?1.5:0),0,100);
+ if(r&&before>30&&state.hp<=30)chime('low');
  if(state.hp<=0)collapse();
 }
 
@@ -272,6 +369,8 @@ function updateHUD(){
  $('staminaValue').textContent=Math.ceil(state.stamina)+'%';$('staminaBar').style.width=state.stamina+'%';$('staminaBar').style.background=state.exhausted?'#d88b6d':'#e6c169';
  const buffs=[];if(hasItem('jacket'))buffs.push('🧥 外套抗寒');if(hasItem('ice'))buffs.push('🧊 携带冰饮防暑');if(state.coldBuff>0)buffs.push('🔥 抗寒 '+Math.ceil(state.coldBuff)+'s');if(state.heatBuff>0)buffs.push('❄ 散热 '+Math.ceil(state.heatBuff)+'s');
  $('buffText').textContent=buffs.join(' · ')||'✨ 暂无温度保护';$('temperatureStatus').textContent=r==='cold'?'❄ 正在受冻！HP 持续下降':r==='hot'?'☀ 正在过热！HP 持续下降':z.id==='B'?'舒适环境 · 恢复 HP':'✓ 当前体感安全';$('temperatureStatus').style.color=colors[r]||colors.normal;
+ $('rightHUD').classList.toggle('lowHP',!!r&&state.hp<=30&&!modal);
+ if(r)$('temperatureStatus').textContent=(r==='cold'?'❄ 受冻':'☀ 过热')+(modal?' · 体感暂停':' · 每秒 −'+thermalLoss()+' HP');
  $('timer').textContent=formatTime(state.timeLeft);$('timer').classList.toggle('urgent',state.timeLeft<=60&&!state.ended);$('noteCount').textContent=Object.values(state.clues).filter(Boolean).length;updateInventory();$('progress5').hidden=!state.doorUnlocked&&!state.clues.cold&&!state.clues.hot&&!hasItem('pass');
  const {cold,hot}=state.clues;
  $('halves').textContent=(cold?'◆':'◇')+' '+(hot?'◆':'◇');
@@ -334,7 +433,7 @@ function interact(){
  case 'npc':talk(o.id);break;case 'ownDesk':pickupJacket();break;case 'machine':showMachine();break;case 'storage':showStorage();break;
  case 'window':inspectWindows();break;case 'timetable':inspectTimetable();break;
  case 'vent':simpleMessage('风声','把手掌凑过去，纸角立刻卷了起来。格栅的旋钮已经拧到底了。');break;
- case 'oldPanel':state.clues.oldPanel=true;simpleMessage('⚠ 旧温控面板','电线已经拔了。旁边的维修单上，留着一圈咖啡渍。');break;
+ case 'oldPanel':if(!state.clues.oldPanel)reward('oldPanel');state.clues.oldPanel=true;simpleMessage('⚠ 旧温控面板','电线已经拔了。旁边的维修单上，留着一圈咖啡渍。');break;
  case 'door':if(!state.doorUnlocked)simpleMessage('🔒 教师办公室','门禁亮起红灯。屏幕上写着「教职员专用 · 访客请由当堂助教登记」。');else simpleMessage('🔓 门禁已开启','助教授权有效。你可以直接穿过门洞进入教师办公室。');break;
  case 'locker':case 'hideDesk':enterHiding(o);break;case 'profDesk':startSearch();break;case 'mainPanel':openMainPanel();break;
  }updateHUD();
@@ -365,11 +464,37 @@ function showNotebook(){
  '<div class="box" style="text-align:center"><div class="eyebrow">PASSWORD INFERENCE</div><div style="font-size:35px;color:#ffdf87;letter-spacing:9px;margin:8px 0">'+first+last+'</div></div><div class="box">办公室权限：'+(state.doorUnlocked?'✅ 已取得':'🔒 未取得')+'<br>'+(state.favorite?'🌟 教授记住了你的咖啡。<br>':'')+'被抓次数：'+state.catches+'<br>置物台寄存：'+state.storage.length+' 件</div><p class="note">快捷键：WASD / 方向键移动，Shift 冲刺，E 互动，1 / 2 / 3 选择道具，N 关闭笔记本，Space 屏息。</p>',[standardClose('关闭笔记本 [N]')],{wide:true});
 }
 $('notebookBtn').onclick=showNotebook;
-
+// 台词按标点留出停顿，地图角色与头像共用同一节奏，全文始终可读。
+let speaker=null;
+function beginSpeech(n,text){
+ const frames=[];
+ for(const ch of text){if(/[\s，。！？、….：]/.test(ch)){frames.push(0,0,0);continue}
+  const i=ch.codePointAt(0);frames.push(i%2+1,i%3?0:1);
+ }
+ speaker={n,start:elapsedAnimation,frames};
+}
+function speechPose(n){
+ if(modal!=='dialogue'||speaker?.n.id!==n.id)return null;
+ const t=elapsedAnimation-speaker.start,j=Math.floor(t/.068),speaking=j<speaker.frames.length;
+ const mid=t%1.49,lift=speaking&&mid<.82?Math.round(9*Math.sin(mid*3.83)):0;
+ return {...n,mouth:speaker.frames[j]||0,closed:(t+.86)%3.36<.14,headX:speaking?Math.round(Math.sin(t*3.6)):0,headY:speaking?Math.round(Math.sin(t*8.4)*1.5):0,lift};
+}
+function paintTalking(n,x,y,dir,c,scale=1){
+ const pose=speechPose(n);if(!pose)return false;
+ const side=dir==='left'?-1:1;
+ c.save();c.translate(Math.round(x),Math.round(y));c.scale(scale,scale);
+ drawCharacter(c,0,0,{...pose,seated:true,shirt:n.id==='cold'&&state.clues.cold?'#28516a':n.shirt},dir==='up'?'down':dir,false,0);
+ for(const d of [-1,1]){
+  const h=d===side?pose.lift:0,body=n.id==='cold'&&state.clues.cold?'#28516a':n.shirt;
+  fill(c,d*14-4,-10,8,13,'#273c47');fill(c,d*14-3,-9,6,11,body);
+  const x0=d*(15+Math.round(h*.54));fill(c,d>0?10:x0-4,-2,Math.abs(x0)-6,7,'#273c47');fill(c,d>0?11:x0-3,-1,Math.abs(x0)-8,5,body);fill(c,x0-4,-1-h,8,h+6,'#273c47');fill(c,x0-3,-h,6,h+4,body);fill(c,x0-3,1-h,7,6,n.skin);
+ }
+ c.restore();return true;
+}
 function dialogue(id,text,actions=[]){
  const npc=NPCS.find(n=>n.id===id);
  showModal('dialogue',npc.name,'<div class="dialogueLayout"><canvas id="portrait" width="108" height="108"></canvas><div id="speechText" class="speech"></div></div>',actions.length?actions:[standardClose('知道了')],{wide:true});
- $('modalTitle').style.color=npc.accent;$('speechText').textContent=text;drawPortrait(npc);updateHUD();
+ $('modalTitle').style.color=npc.accent;$('speechText').textContent=text;beginSpeech(npc,text);drawPortrait(npc);updateHUD();
 }
 // 所有同学展示相同的背包操作，只有玩家提出分享时才判断物品。
 function talk(id){
@@ -392,7 +517,7 @@ function shareChoices(id,line){
  const options=[];
  for(const item of new Set(state.bag)){
   if(!item||item==='pass')continue;
-  const label={jacket:'🧥 借出外套',ice:'🧊 递冻柠茶',hot:'☕ 递热咖啡'}[item];
+  const label={jacket:'🧥 借出外套',ice:'🧊 递冻柠茶',hot:'☕ 递热咖啡',tea:'🫖 递热奶茶'}[item];
   options.push(action(label,()=>offer(id,item)));
  }
  options.push(standardClose('继续探索'));dialogue(id,line,options);
@@ -401,7 +526,7 @@ function offer(id,item){
  if(!hasItem(item)||state.clues[id])return closeModal();
  const match={cold:'jacket',hot:'ice',coffee:'hot'}[id];
  if(item!==match){
-  const reply={cold:item==='hot'?'谢谢，饮料我自己有。手一离开杯子，风又灌进袖子里了。':'我光看着杯子上的冰就打了个哆嗦……还是你留着吧。',hot:item==='jacket'?'再加一层，我就真要熟了。你自己留着吧。':'还冒着热气呢，我现在都快冒烟了，还是算啦。',coffee:item==='ice'?'上次喝冰的胃疼了一整天。没事，留给别人吧。':'披上它我肯定一觉睡到下课了。谢谢你，先不用啦。'}[id];
+  const reply={cold:(item==='hot'||item==='tea')?'谢谢，饮料我自己有。手一离开杯子，风又灌进袖子里了。':'我光看着杯子上的冰就打了个哆嗦……还是你留着吧。',hot:item==='jacket'?'再加一层，我就真要熟了。你自己留着吧。':'还冒着热气呢，我现在都快冒烟了，还是算啦。',coffee:item==='tea'?'上次喝完奶茶，我睡了整整两节课。今天就算啦。':item==='ice'?'上次喝冰的胃疼了一整天。没事，留给别人吧。':'披上它我肯定一觉睡到下课了。谢谢你，先不用啦。'}[id];
   const peerReplies=['谢谢，我这边还好。你留着吧。','我自己带了东西，心意领了。','先不用啦，留给更需要的人吧。'];
   return shareChoices(id,reply||peerReplies[NPCS.findIndex(n=>n.id===id)%peerReplies.length]);
  }
@@ -455,10 +580,10 @@ function grantAccess(){
 
 
 function talkProfessor(){
- state.clues.professor=true;
+ if(!state.clues.professor)reward('prof');state.clues.professor=true;
  if(state.favorite)return dialogue('prof','这杯咖啡很好喝。看来你不仅关心同学，也很关心教授的精神状态。\n\n不过，控制卡还是在隔壁办公室我的桌上。');
  const actions=[];
- if(hasItem('hot'))actions.push(action('☕ 请教授喝热咖啡',()=>{if(!removeItem('hot'))return;state.favorite=true;dialogue('prof','哦？居然还记得给我带咖啡。很有心嘛！我记住你了。\n\n至于空调的事情……希望你能找到一个让所有同学都满意的方案。',[action('谢谢教授！',()=>{closeModal();toast("教授在点名册上画了一颗星。")},'primary')])},'primary'));
+ if(hasItem('hot'))actions.push(action('☕ 请教授喝热咖啡',()=>{if(!removeItem('hot'))return;state.favorite=true;reward('prof',true);dialogue('prof','哦？居然还记得给我带咖啡。很有心嘛！我记住你了。\n\n至于空调的事情……希望你能找到一个让所有同学都满意的方案。',[action('谢谢教授！',()=>{closeModal();toast("教授在点名册上画了一颗星。")},'primary')])},'primary'));
  actions.push(standardClose('明白了'));dialogue('prof','空调的卡？上课前我把它和备用讲义一起放进办公室的抽屉了。咳，先听课。',actions);
 }
 // 办公室视野遮挡和路径规划。线段与扩展矩形求交。
@@ -529,12 +654,12 @@ function exitHiding(){
  if(listening){startChase(listener(),.35);toast('你在老师倾听时突然钻了出来！',2000)}else toast('已离开藏身处。',1200);
 }
 function beginListening(teacher){
- if(!state.hidden||state.breathActive)return;teacher.mode='listen';teacher.listenTime=0;teacher.moving=false;state.breathActive=true;state.oxygen=100;state.noise=0;
+ if(!state.hidden||state.breathActive)return;teacher.mode='listen';teacher.listenTime=0;teacher.moving=false;state.breathActive=true;state.oxygen=100;state.noise=0;mixAudio();
  const c=center(state.hidden);teacher.angle=Math.atan2(c.y-teacher.y,c.x-teacher.x);$('breathPanel').hidden=false;$('toast').hidden=true;updateBreathUI();
 }
 function failBreath(reason){startChase(listener(),.65);toast(reason,2400)}
 function succeedBreath(teacher){const patrolRoute=teacher.route;
- state.breathActive=false;state.noise=0;$('breathPanel').hidden=true;resumePatrol(teacher);teacher.angle+=Math.PI;teacher.cooldown=4.6;teacher.speech='难道听错了？';teacher.speechTime=2.8;teacher.listenChecked=true;
+ state.breathActive=false;state.noise=0;$('breathPanel').hidden=true;resumePatrol(teacher);teacher.angle+=Math.PI;teacher.cooldown=4.6;teacher.speech='难道听错了？';teacher.speechTime=2.8;teacher.listenChecked=true;mixAudio();sparkle('safe');
  const c=center(state.hidden);let best=-Infinity;patrolRoute.forEach((pt,i)=>{const score=distance(pt,c)-distance(pt,teacher)*.36;if(score>best){best=score;teacher.routeIndex=i}});
  for(const t of teachers)t.listenChecked=true;
  toast('屏息成功。先看清另一人的位置再出来。',2300);
@@ -594,14 +719,14 @@ function renderAuthentication(){
  showModal('auth','🔐 STEP 1 · 管理员认证','<div class="row"><span>四位管理员密码</span><strong class="'+(state.passwordOK?'green':'gold')+'">'+(state.passwordOK?'✓ 已通过':'等待验证')+'</strong></div><div id="pinDisplay"></div><div id="keypad">'+[1,2,3,4,5,6,7,8,9].map(n=>'<button data-digit="'+n+'">'+n+'</button>').join('')+'<button id="deleteDigit">←</button><button data-digit="0">0</button><button id="verifyPin" class="primary">确认</button></div><div id="pinFeedback" class="note" style="text-align:center"></div>'+
  '<div class="box"><div class="row"><span>💳 教授控制卡</span><strong class="'+(state.cardSwiped?'green':'gold')+'">'+(state.cardSwiped?'✓ 已刷卡':'待验证')+'</strong></div><button id="swipePass" style="width:100%" '+(state.cardSwiped?'disabled':'')+'>刷教授控制卡</button></div><p class="red">连续输错 '+state.wrongAttempts+' / 3 次</p><p class="note">点击数字键或使用键盘输入。连续输错三次将触发系统警报。</p>',[action('暂时离开',()=>closeModal())]);
  document.querySelectorAll('[data-digit]').forEach(b=>b.onclick=()=>inputDigit(b.dataset.digit));$('deleteDigit').onclick=deleteDigit;$('verifyPin').onclick=verifyPassword;
- $('swipePass').onclick=()=>{if(!hasItem('pass')||state.cardSwiped)return;state.cardSwiped=true;if(state.passwordOK)openBalance();else renderAuthentication()};updatePinDisplay();
+ $('swipePass').onclick=()=>{if(!hasItem('pass')||state.cardSwiped)return;state.cardSwiped=true;sparkle(state.passwordOK?'unlock':'clue');if(state.passwordOK)openBalance();else renderAuthentication()};updatePinDisplay();
 }
 function updatePinDisplay(){if(modal!=='auth')return;const value=state.passwordOK?'0618':state.pin;$('pinDisplay').innerHTML=Array.from({length:4},(_,i)=>'<div class="pinDigit">'+(value[i]??'·')+'</div>').join('');document.querySelectorAll('[data-digit],#verifyPin,#deleteDigit').forEach(b=>b.disabled=state.passwordOK)}
 function inputDigit(v){if(modal!=='auth'||state.passwordOK||state.pin.length>=4)return;state.pin+=String(v);$('pinFeedback').textContent='';updatePinDisplay()}
 function deleteDigit(){if(modal!=='auth'||state.passwordOK)return;state.pin=state.pin.slice(0,-1);updatePinDisplay()}
 function verifyPassword(){
  if(modal!=='auth'||state.passwordOK)return;if(state.pin.length!==4){$('pinFeedback').textContent='请输入完整的四位密码。';return}
- if(state.pin==='0618'){state.passwordOK=true;state.wrongAttempts=0;if(state.cardSwiped)return openBalance();renderAuthentication();$('pinFeedback').textContent='密码正确，请刷教授控制卡。';$('pinFeedback').style.color=colors.normal;return}
+ if(state.pin==='0618'){state.passwordOK=true;sparkle(state.cardSwiped?'unlock':'clue');state.wrongAttempts=0;if(state.cardSwiped)return openBalance();renderAuthentication();$('pinFeedback').textContent='密码正确，请刷教授控制卡。';$('pinFeedback').style.color=colors.normal;return}
  state.wrongAttempts++;state.pin='';if(state.wrongAttempts>=3)return finishGame('chaos','连续三次输入错误密码，物业系统自动触发警报！');renderAuthentication();$('pinFeedback').textContent='密码错误！还剩 '+(3-state.wrongAttempts)+' 次机会。';$('pinFeedback').style.color=colors.hot;
 }
 // 四区联动小游戏
@@ -619,7 +744,7 @@ function renderBalance(){
  feedback.textContent=isBalanced()?'✓ 四个区域均已达到舒适区间！可以确认应用。':avg<=18?'❄ 平均温度过低。继续应用将触发极寒结局。':avg>=26?'☀ 平均温度过高。继续应用将触发酷热结局。':!remaining?'六步已用完，仍有区域不舒适。可以重新校准并再次尝试。':'当前已有 '+count+' / 4 个区域达到舒适区间。';
  feedback.style.color=isBalanced()?colors.normal:avg<=18?colors.cold:avg>=26?colors.hot:!remaining?colors.warm:'#aec5cc';
 }
-function adjustTemperature(i,d){if(modal!=='balance'||state.balanceSteps>=6||i<0||i>3)return;state.balance[i]+=3*d;if(i>0)state.balance[i-1]+=d;if(i<3)state.balance[i+1]+=d;state.balanceSteps++;renderBalance()}
+function adjustTemperature(i,d){if(modal!=='balance'||state.balanceSteps>=6||i<0||i>3)return;const was=isBalanced();state.balance[i]+=3*d;if(i>0)state.balance[i-1]+=d;if(i<3)state.balance[i+1]+=d;state.balanceSteps++;renderBalance();if(!was&&isBalanced())sparkle('friend')}
 function resetBalance(){state.balance=[16,19,29,27];state.balanceSteps=0;renderBalance();toast('已恢复初始控制回路，重新获得 6 步操作机会。',1800)}
 function applyBalance(){
  if(modal!=='balance')return;const avg=averageTemperature();
@@ -641,9 +766,9 @@ function finishGame(id,reason){
  if(state.ended)return;state.ended=true;state.endingName=id;clearStealth();keys.clear();clearTimeout(toastTimer);$('toast').hidden=$('alertHUD').hidden=$('prompt').hidden=true;
  const [icon,title,subtitle,story,quote,col]=endings[id],temps=state.balance.map((t,i)=>'ABCD'[i]+' '+t+'°C').join('　');
  const stats=[['实际游戏耗时',formatTime(state.elapsed)],['剩余上课时间',formatTime(state.timeLeft)],['办公室被抓',state.catches+' 次'],['体力耗尽',state.collapses+' 次'],['教授好感',state.favorite?'🌟 已点亮':'未点亮'],['已发现线索',Object.values(state.clues).filter(Boolean).length+' / 9']];
- showModal('ending','MISSION REPORT / 结局报告','<div class="ending"><div class="endingIcon">'+icon+'</div><h1 style="color:'+col+'">'+title+'</h1><h3 style="color:'+col+'">'+subtitle+'</h3><p>'+reason+'</p><p>'+story+'</p><div class="box"><strong>'+quote+'</strong></div><div class="box">'+stats.map(([k,v])=>'<div class="row"><span>'+k+'</span><strong>'+v+'</strong></div>').join('')+(id!=='chaos'?'<div class="note">'+temps+'</div>':'')+'</div><p class="note">一间教室，四个气候带，五种不同的命运。</p></div>',[action('↻ 重新开始',restartGame,'primary')],{fixed:true,wide:true});updateHUD();
+ showModal('ending','MISSION REPORT / 结局报告','<div class="ending"><div class="endingIcon">'+icon+'</div><h1 style="color:'+col+'">'+title+'</h1><h3 style="color:'+col+'">'+subtitle+'</h3><p>'+reason+'</p><p>'+story+'</p><div class="box"><strong>'+quote+'</strong></div><div class="box">'+stats.map(([k,v])=>'<div class="row"><span>'+k+'</span><strong>'+v+'</strong></div>').join('')+(id!=='chaos'?'<div class="note">'+temps+'</div>':'')+'</div><p class="note">一间教室，四个气候带，五种不同的命运。</p></div>',[action('↻ 重新开始',restartGame,'primary')],{fixed:true,wide:true});updateHUD();if(id==='chaos')chime('miss');else sparkle(id==='perfect'||id==='favorite'?'win':'clue');
 }
-function restartGame(){closeModal(true);state=makeState();teachers=makeTeachers();keys.clear();camera.x=state.player.x;camera.y=state.player.y;accumulator=hudAccumulator=0;lastBagSignature='';$('breathPanel').hidden=$('searchBox').hidden=$('toast').hidden=$('alertHUD').hidden=true;updateHUD();showIntro()}
+function restartGame(){burst=null;beatIndex=nextTick=0;closeModal(true);state=makeState();teachers=makeTeachers();keys.clear();camera.x=state.player.x;camera.y=state.player.y;accumulator=hudAccumulator=0;lastBagSignature='';$('breathPanel').hidden=$('searchBox').hidden=$('toast').hidden=$('alertHUD').hidden=true;updateHUD();showIntro()}
 // 按键分发。密码输入、屏息、普通弹窗与世界操作互斥。
 const movementCodes=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight','Space']);
 window.addEventListener('keydown',e=>{
@@ -775,7 +900,7 @@ function drawCharacter(c,x,y,config,direction,moving,cycle,scale=1){
  if(direction==='up'){f(-11,-32,22,17,hair);f(-10,-15,20,3,skin)}else{
  const offset=direction==='left'?-4:direction==='right'?4:0,glasses=['prof','ta','guard'].includes(id)||config.variant===2;
  for(const eye of [-6+offset,3+offset]){if(config.closed)f(eye-1,-23,6,2,'#453b39');else{f(eye,-25,4,5,'#23333d');f(eye,-25,2,2,'#fff')}if(glasses)outline(c,eye-2,-27,8,8,'#324652',1.5)}
- f(-2+offset,-17,5,2,'#a96051');if(glasses)f(-1+offset,-24,3,2,'#324652')}
+ if(config.mouth){const w=config.mouth===2?7:5;f(offset-(w>>1),-18,w,config.mouth===2?5:3,'#673844');f(offset-1,-16,3,2,'#fc9381');if(config.mouth===2)f(offset-2,-18,5,1,'#ffe8cb')}else f(-2+offset,-17,5,2,'#a96051');if(glasses)f(-1+offset,-24,3,2,'#324652')}
  if(config.variant===0){f(-15,-31,5,26,hair);f(10,-31,5,26,hair);f(8,-42,9,9,hair)}
  if(config.variant===1){f(-14,-39,28,7,body);f(-17,-34,26,4,body)}
  if(config.variant===3){f(-13,-15,26,5,'#f6e7c9');f(-2,-12,4,12,'#eddeb7')}
@@ -787,7 +912,7 @@ function drawCharacter(c,x,y,config,direction,moving,cycle,scale=1){
  if(id==='guard'){f(-11,-10,22,4,'#e5c479');f(3,-5,7,7,'#fff2c0')}
  if(id==='player'){f(-9,-8,18,5,'#ffedb7');if(hasItem('jacket')){f(-11,-11,22,20,'#204e65');f(-1,-11,3,20,'#e1c58a');f(-13,-13,26,5,'#477b8c')}}c.restore();
 }
-function drawPortrait(npc){const c=$('portrait').getContext('2d');c.imageSmoothingEnabled=false;fill(c,0,0,108,108,'#2c4657');for(let y=0;y<108;y+=12)for(let x=0;x<108;x+=12)if((x/12+y/12)%2===0)fill(c,x,y,12,12,'#355467');drawCharacter(c,54,83,npc,'down',false,0,1.85)}
+function drawPortrait(npc){const c=$('portrait').getContext('2d');c.imageSmoothingEnabled=false;fill(c,0,0,108,108,'#2c4657');for(let y=0;y<108;y+=12)for(let x=0;x<108;x+=12)if((x/12+y/12)%2===0)fill(c,x,y,12,12,'#355467');paintTalking(npc,54,83,'down',c,1.85)}
 function facing(dx,dy){return Math.abs(dx)>Math.abs(dy)?dx>0?'right':'left':dy>0?'down':'up'}
 // 桌上物品与手部合用座位局部坐标。屏幕和笔迹随动作推进。
 function studyMode(n){
@@ -885,6 +1010,7 @@ function drawStudent(n,near,look){
 function drawNPCs(){
  for(const n of NPCS){
  const d=distance(state.player,n),dir=d<126?facing(state.player.x-n.x,state.player.y-n.y):n.direction;
+ if(paintTalking(n,n.x,n.y,dir,ctx))continue;
  if(n.id!=='ta'&&n.id!=='prof'){drawStudent(n,d<85,dir);continue}
  drawCharacter(ctx,n.x,n.y,n,dir,false,elapsedAnimation);
 
@@ -899,7 +1025,7 @@ function drawPlayer(){
  const p=state.player;
  if(state.hidden){const c=center(state.hidden);ctx.save();ctx.globalAlpha=.34;drawCharacter(ctx,c.x,c.y+13,playerStyle,'down',false,0);ctx.restore();return}
  drawCharacter(ctx,p.x,p.y,playerStyle,p.direction,p.moving,p.walkCycle);triangle(ctx,p.x,p.y-52+Math.sin(elapsedAnimation*4)*2,Math.PI/2,7,'#fff181');
- const held=state.bag[state.selected];if(held==='ice'||held==='hot'){F(p.x+15,p.y-12,8,12,held==='ice'?'#82dff4':'#b97143');F(p.x+14,p.y-14,10,3,'#f4edda')}
+ const held=state.bag[state.selected];if(held==='ice'||held==='hot'||held==='tea'){F(p.x+15,p.y-12,8,12,held==='ice'?'#82dff4':held==='tea'?'#e4b47c':'#b97143');F(p.x+14,p.y-14,10,3,'#f4edda')}
 }
 // 巡逻教师的可见扇形按办公桌和墙壁裁剪。
 const occluders=[...officeObstacles,...structuralWalls];
@@ -940,6 +1066,35 @@ function drawScreenEffects(){
  g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,chasing()?'rgba(230,35,35,.5)':r==='cold'?'rgba(96,186,255,'+a+')':'rgba(255,78,46,'+a+')');ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore()}
  if(r==='cold'){for(let i=0;i<65;i++){const x=i*137%screenW,y=i*83%screenH,len=8+i*19%43;ctx.globalAlpha=.25+.15*Math.sin(elapsedAnimation*2+i);F(x,0,5,len,'#dff7ff');F(x+6,0,3,len*.6,'#e7fbff');F(x,screenH-len,5,len,'#dff7ff');F(0,y,len,4,'#d1f2ff');F(screenW-len,y,len,4,'#d1f2ff')}ctx.globalAlpha=1}
 }
+// 交互成功瞬间的像素星芒。弹窗里也能看见，关闭后保留原有地图爱心。
+const layer=$('sparkLayer'),glint=layer.getContext('2d'),quietMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let burst=null;
+function sparkle(key){chime(key);burst={key,start:elapsedAnimation,anchor:null}}
+function drawSparkles(){
+ if(!burst){layer.hidden=true;return}
+ const {key,start}=burst,t=elapsedAnimation-start,win=key==='win',duration=win?2.25:1.18;
+ if(t>duration){burst=null;layer.hidden=true;return}
+ if(layer.width!==screenW||layer.height!==screenH){layer.width=screenW;layer.height=screenH}
+ layer.hidden=false;glint.clearRect(0,0,screenW,screenH);
+ if(!burst.anchor){
+  const el=modal==='dialogue'?$('portrait'):modal?$('modalHeader'):null;
+  const b=el?.getBoundingClientRect();burst.anchor=b?[b.x+b.width/2,b.y+b.height/2,b.width/2,b.height/2]:[screenW/2+(state.player.x-camera.x)*zoom,screenH/2+(state.player.y-camera.y-26)*zoom,25,31];
+ }
+ const [x,y,w,h]=burst.anchor,palette=key==='friend'?['#ff8fa8','#ffcea1','#fff4b4']:key==='drink'||key==='safe'?['#81f4ff','#94ffbb','#edfaff']:['#ffd45d','#fff5a6','#80ffda'];
+ const count=quietMotion.matches?6:win?40:16;
+ for(let i=0;i<count;i++){
+  const q=(t-(i%4)*duration*.07)/(duration*.78);if(q<0||q>1)continue;
+  const a=TAU*(i*.618034+.08),step=quietMotion.matches?0:Math.round((1-(1-q)**3)*(win?120:43));
+  const px=Math.round(x+Math.cos(a)*(w+step+6)),py=Math.round(y+Math.sin(a)*(h+step+8)+(quietMotion.matches?0:24*q*q-11*q));
+  const s=Math.max(1,Math.round((i%3===0?4:2)*Math.sin(Math.PI*q))),col=palette[i%3];
+  glint.globalAlpha=Math.min(1,q*9,(1-q)*5);
+  for(const [pad,ink] of [[1,'#563845aa'],[0,col]]){
+   glint.fillStyle=ink;glint.fillRect(px-s-pad,py-3*s-pad,2*s+pad*2,6*s+pad*2);glint.fillRect(px-3*s-pad,py-s-pad,6*s+pad*2,2*s+pad*2);glint.fillRect(px-2*s-pad,py-2*s-pad,4*s+pad*2,4*s+pad*2);
+  }
+  glint.fillStyle='#fffef2';glint.fillRect(px-s,py-s,2*s,2*s);
+ }
+ glint.globalAlpha=1;
+}
 function drawInteractionHighlight(){
  if(modal||!state.started||state.hidden||state.ended||state.searching)return;
  const o=nearestInteraction();if(!o||!o.w||chasing()&&!hideTarget(o))return;
@@ -954,10 +1109,11 @@ const student=id=>NPCS.find(n=>n.id===id),objectAt=id=>furniture.find(o=>o.id===
 function reward(id,heart=false){
  const at=id==='window'?{x:state.player.x,y:130}:student(id)||center(objectAt(id));
  state.celebration={at,heart,id,t:0};
+ sparkle(id==='ta'||id==='profDesk'?'unlock':heart?'friend':id==='ownDesk'||id==='machine'?'pick':'clue');
 }
 function advanceReward(dt){
  const r=state.celebration;if(!r||modal)return;
- if(!r.t){const b=r.heart||['window','timetable','profDesk'].includes(r.id)?$('notebookBtn'):$('slot'+state.selected);
+ if(!r.t){const b=r.heart||['window','timetable','profDesk','prof','oldPanel'].includes(r.id)?$('notebookBtn'):$('slot'+state.selected);
  b.classList.remove('rewardPulse');void b.offsetWidth;b.classList.add('rewardPulse')}
  r.t+=dt;if(r.t>1.55)state.celebration=null;
 }
@@ -989,6 +1145,8 @@ function render(){
  for(let x=0;x<screenW;x+=48)F(x,0,1,screenH,'#213846');for(let y=0;y<screenH;y+=48)F(0,y,screenW,1,'#213846');
  ctx.save();ctx.translate(screenW/2,screenH/2);ctx.scale(zoom,zoom);ctx.translate(-camera.x,-camera.y);
  ctx.drawImage(floorCache,0,0);drawWalls();drawWindows();drawChairs();drawVent();for(const t of teachers)drawVisionCone(t);for(const o of furniture)drawFurniture(o);drawNPCs();for(const t of teachers)drawTeacher(t);drawPlayer();drawInteractionHighlight();drawReward();ctx.restore();drawScreenEffects();drawMinimap();updateInteractionPrompt();
+ if(modal==='dialogue'&&speaker)drawPortrait(speaker.n);
+ drawSparkles();
 }
 // 固定步长更新，限制每帧补算次数。离开页面暂停计时。
 function update(dt){
