@@ -327,6 +327,16 @@ function nearestInteraction(){
  if(p.x<1220&&p.y<920){for(const n of NPCS)consider({id:n.id,type:'npc',x:n.x-19,y:n.y-43,w:38,h:63},distance(p,n)-16,62);for(const w of windows)consider(w,distanceToBox(p,w),57)}
  for(const o of furniture){if(!o.interactive||(o.x>=OFFICE_X)!==(p.x>=OFFICE_X))continue;if((o.type==='machine'||o.type==='storage')&&p.y<936)continue;if(o.type==='ownDesk'&&!state.jacketAvailable||o.type==='profDesk'&&!state.passAvailable)continue;consider(o,distanceToBox(p,o),o.type==='ownDesk'?48:58)}
  if(p.y>680&&p.y<920)consider({...officeDoor,id:'door',type:'door',label:state.doorUnlocked?'查看办公室门禁状态':'检查办公室门禁'},distanceToBox(p,officeDoor),53);
+ // 窗户与课表之间是窄走道，重叠时优先调查尚未记录的那一项。
+ if(best&&(best.type==='window'||best.type==='timetable')){
+  const c=state.clues;
+  if(c.windows&&!c.timetable&&best.type==='window'){
+   const sheet=objectAt('timetable');if(distanceToBox(p,sheet)<=58)return sheet;
+  }else if(c.timetable&&!c.windows&&best.type==='timetable'){
+   let nearest=windows[0];for(const w of windows)if(distanceToBox(p,w)<distanceToBox(p,nearest))nearest=w;
+   if(distanceToBox(p,nearest)<=57)return nearest;
+  }
+ }
  return best;
 }
 const hideTarget=o=>o.type==='locker'||o.type==='hideDesk';
