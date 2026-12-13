@@ -39,6 +39,21 @@ button:hover:not(:disabled){background:#3c6272}button:active:not(:disabled){tran
 #progress5{margin-top:7px;border-top:1px solid #49606e;padding-top:6px;display:flex;align-items:center;justify-content:space-between;color:#b3c9ce;font-size:11px}#progress5 b{font-size:13px;color:#9eeacc}#progress5 span{white-space:nowrap}@media(max-height:620px),(max-width:540px){#progress5{font-size:10px}#progress5 b{font-size:11px}}
 .soundRack{display:flex;justify-content:center;gap:6px;margin-top:12px;pointer-events:auto}.soundRack button{flex:1;min-width:0;padding:6px 0;font-size:12px;line-height:1.3;white-space:nowrap;border:2px solid #527382;color:#bbcfda;border-radius:4px;background:#1a3040;box-shadow:0 2px #0c1924}.soundRack button[aria-pressed=true]{color:#b4ffd3;border-color:#588f87;background:#204348}.soundRack button:hover{border-color:#ffe497}.soundRack button:disabled{opacity:.6}.soundRack button:focus-visible{outline:2px solid #fff8b9}#modal .soundRack{max-width:318px;margin:16px auto 0}#rightHUD.lowHP #hpValue{color:#ff9886}#rightHUD.lowHP #hpBar{animation:lowBeat .78s steps(2) infinite}@keyframes lowBeat{50%{filter:brightness(1.53)}}#sparkLayer{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:35;image-rendering:pixelated}@media(max-width:640px),(max-height:620px){.soundRack{gap:3px;margin-top:5px}.soundRack button{font-size:10px;padding:4px 0}}@media(prefers-reduced-motion:reduce){#rightHUD.lowHP #hpBar,.rewardPulse{animation:none}}
 .leds{display:inline-flex;gap:1px;height:11px;vertical-align:middle;margin:0 5px 1px 0;align-items:flex-end}.leds i{display:block;width:2px;height:3px;background:#507477}.leds i:nth-child(2){height:5px}.leds i:nth-child(3){height:8px}.leds i:nth-child(4){height:11px}.leds[data-level="1"] i:first-child,.leds[data-level="2"] i:nth-child(-n+2),.leds[data-level="3"] i:nth-child(-n+3),.leds[data-level="4"] i{background:#94f8c5}.leds[data-level="4"] i:last-child{background:#ffe07b}@media(max-width:900px),(max-height:620px),(prefers-reduced-motion:reduce){.leds{display:none}}
+/* 统一点阵字、切角、按键深度和底栏尺寸 */
+html,body,button,kbd,table{font-family:CampusBits,'PingFang SC','Microsoft YaHei',monospace;font-synthesis:none}body{font-size:16px}
+button,.pixelPanel,.box,.balanceZone,.titleArt,#prompt,#toast,kbd,.clue{border-radius:0}
+.pixelPanel,.titleArt,#prompt,#toast,.box{clip-path:polygon(0 5px,5px 5px,5px 0,calc(100% - 5px) 0,calc(100% - 5px) 5px,100% 5px,100% calc(100% - 5px),calc(100% - 5px) calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,5px calc(100% - 5px),0 calc(100% - 5px))}
+button{line-height:1.4;transition:none;box-shadow:inset 0 3px #ffffff12,inset 0 -3px #0b1c2a44,0 3px #08151f}button:hover:not(:disabled){border-color:#ffe698;filter:brightness(1.11)}button:active:not(:disabled){transform:translateY(3px) scale(.97);filter:brightness(1.28)}
+#modalBody,.speech,#modalActions button,.guideGrid,.actionRow button,#prompt,#toast,.clue,.timetable,.balanceZone button{font-size:16px}.speech{font-size:18px;line-height:1.85}.note{font-size:15px}.guideGrid{gap:12px}#modalHeader{border-bottom:2px dashed #497080;padding-bottom:10px}.eyebrow{letter-spacing:1px;font-size:12px}.titleArt{background:linear-gradient(0deg,#1c4752 0 9%,#23535d 9% 28%,#224e59 28% 56%,#204855 56% 83%,#1d404e 83%);box-shadow:inset 0 0 0 4px #102b38}.titleArt h1{font-size:clamp(21px,4vw,40px);line-height:1.36;letter-spacing:0;color:#ffefaf;text-shadow:0 3px #ba773f,3px 6px #102536;margin:8px 0 14px}.titleArt .eyebrow{font-size:14px;color:#8cedce!important}.titleArt h1::first-line{color:#edffeb;text-shadow:0 3px #649e99,3px 6px #102536}
+#modalActions button{flex:1 1 147px}#modalActions button:only-child{font-size:18px}#modalActions button.primary{box-shadow:inset 0 3px #ceffcc70,inset 0 -4px #24807566,0 3px #0c1d29}
+#bottomHUD{--slotw:clamp(104px,9vw,128px);--sloth:clamp(91px,12.7vh,106px);--tile:42px;bottom:16px;gap:12px;align-items:stretch}
+#inventory{gap:9px;padding:9px;background:#132735f7;border-color:#668490}.slot{width:var(--slotw);height:var(--sloth);gap:6px;padding:5px 3px;box-shadow:inset 0 3px #0c1e2a,inset 0 -3px #2b4758;background:#1d3544;border-color:#476375}.slot .number,.noteKey,#noteCount{background:#102632;border:2px solid #587a89;color:#cdedf2;line-height:1;font-size:13px;padding:3px 4px;border-radius:0}.slot .number{top:5px;left:5px}.slot .itemName{font-size:16px;color:#b2c9d3}.slot.selected{border-color:#ffd575;background:#41483a;box-shadow:inset 0 0 0 3px #795e38,inset 0 5px #594c30}.slot.selected .number,#noteCount{background:#ffda86;color:#442c1a;border-color:#f2ad55}.slot.selected .itemName{color:#ffeba3}.itemPixel,#bookPixel{display:block;width:var(--tile);height:var(--tile);pointer-events:none;image-rendering:pixelated}.slot:hover .itemPixel,#notebookBtn:hover #bookPixel{transform:translateY(-2px)}
+#notebookBtn{background:#213e4d;border-color:#7994a0;min-width:calc(var(--slotw) + 18px);font-size:16px;padding:6px 9px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;color:#fff0bc}#notebookBtn:hover{background:#305567}#bookPixel{width:calc(var(--tile) + 5px);height:calc(var(--tile) + 5px)}#noteCount{top:7px;right:7px;min-width:23px}.noteKey{font-size:12px}.slot .number,#noteCount{pointer-events:none}#prompt{bottom:calc(clamp(91px,12.7vh,106px) + 53px)}#searchBox{bottom:160px;width:324px}
+@media(min-width:901px) and (min-height:621px){#rightHUD{width:252px}#rightHUD .row,.soundRack button,#buffText,#temperatureStatus,#objective{font-size:14px}.mapLegend{font-size:12px}#leftHUD .eyebrow{font-size:12px}#timer{font-size:24px}#taskBox{min-width:203px}#progress5{font-size:12px}#leftHUD{width:clamp(211px,17vw,250px)}}
+@media(max-width:900px),(max-height:620px){#bottomHUD{--slotw:92px;--sloth:78px;--tile:36px;bottom:10px;gap:8px}#inventory{padding:6px;gap:6px}.slot{gap:4px}.slot .number,#noteCount,.noteKey{font-size:11px;padding:2px}.slot .number{top:3px;left:3px}#prompt{bottom:115px}#searchBox{bottom:120px}#temperature{letter-spacing:-1px}#modalActions button{flex-basis:125px}.guideGrid,.note,.actionRow button{font-size:14px}.speech{font-size:16px}}
+@media(max-width:540px),(max-height:480px){#bottomHUD{--slotw:min(21vw,82px);--sloth:70px;--tile:31px;bottom:6px;gap:5px}#inventory{gap:3px;padding:4px}.slot .number,#noteCount{font-size:10px;padding:2px;left:2px;top:2px;min-width:12px}#noteCount{right:2px;left:auto}.slot .itemName,#notebookBtn{font-size:14px}#notebookBtn{min-width:min(25vw,87px);padding:3px;gap:4px}.noteKey{display:none}#prompt{bottom:98px;font-size:14px}#searchBox{bottom:96px}.guideGrid{font-size:12px;gap:8px}#modalTitle{font-size:18px}.titleArt h1{font-size:clamp(17px,5.7vw,26px)}.titleArt{padding:14px 4px}.titleArt .eyebrow{font-size:12px}.mapLegend{display:none}#timer{font-size:18px}#taskBox{padding:6px}#modalActions button,.actionRow button,.timetable{font-size:14px}.timetable td,.timetable th{padding:5px}#modalBody{font-size:15px}.slot .itemName{letter-spacing:-1px}}
+@media(max-height:480px){#bottomHUD{--sloth:56px;--tile:22px}.itemPixel{margin-top:2px}#prompt,#searchBox{bottom:82px}#rightHUD{padding:5px}#buffText,#temperatureStatus{margin-top:3px}}
+@media(prefers-reduced-motion:reduce){button:active:not(:disabled),.slot:hover .itemPixel,#notebookBtn:hover #bookPixel{transform:none}}
 </style></head>
 <body>
 <canvas id="game" aria-label="港大金钟空调大作战游戏地图"></canvas>
@@ -49,7 +64,7 @@ button:hover:not(:disabled){background:#3c6272}button:active:not(:disabled){tran
 <div id="rightHUD" class="pixelPanel"><div class="eyebrow">THERMAL MONITOR</div><div class="row"><span id="temperature">20°C</span><span id="zoneName">B 区</span></div><div class="row"><span>❤️ 舒适度</span><strong id="hpValue">100 / 100</strong></div><div class="bar"><div id="hpBar"></div></div>
 <div class="row"><span>⚡ 冲刺耐力</span><strong id="staminaValue">100%</strong></div><div class="bar"><div id="staminaBar"></div></div><div id="buffText"></div><div id="temperatureStatus"></div><div class="soundRack" id="soundHUD"></div></div>
 <div id="alertHUD" hidden></div><div id="bottomHUD"><div id="inventory" class="pixelPanel"><button class="slot" id="slot0"></button><button class="slot" id="slot1"></button><button class="slot" id="slot2"></button></div>
-<button id="notebookBtn" class="pixelPanel"><span class="bookIcon">📒</span>笔记本 N<span id="noteCount">0</span></button></div></div>
+<button id="notebookBtn" class="pixelPanel"><canvas id="bookPixel" width="20" height="20" aria-hidden="true"></canvas><span>笔记本 <span class="noteKey">N</span></span><span id="noteCount">0</span></button></div></div>
 <div id="prompt" hidden></div><div id="toast" role="status" hidden></div>
 <div id="searchBox" class="pixelPanel" hidden>🔍 正在搜查教授办公桌…<div class="bar"><div id="searchBar"></div></div></div>
 <div id="breathPanel" class="pixelPanel" hidden><div class="eyebrow">STEALTH / BREATH CONTROL</div><h2>🤫 老师正在倾听！</h2>
@@ -62,6 +77,69 @@ button:hover:not(:disabled){background:#3c6272}button:active:not(:disabled){tran
 (()=>{
 // OPERATION: SAVE THE CLASSROOM — HTML5 Canvas 2D
 // 所有素材都由本页绘制。正式美术的替换入口见各 draw 函数。
+// 5×7 手绘英数与符号。中文在本机按 16×16 采样，合成仅供当前页使用的像素字体。
+async function campusFont(){
+ if(!window.FontFace)return;
+ const az='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!?+/-:.%';
+ const patterns=[
+ '0e11111f111111','1e11111e11111e','0f10101010100f','1e11111111111e','1f10101e10101f','1f10101e101010','0f10101711110f','1111111f111111','0e04040404040e','0702020212120c','11121418141211','1010101010101f','111b1515111111','11191513111111','0e11111111110e','1e11111e101010','0e11111115120d','1e11111e141211','0f10100e01011e','1f040404040404','1111111111110e','11111111110a04','1111111515150a','11110a040a1111','11110a04040404','1f01020408101f',
+ '0e11131519110e','040c040404040e','0e11010204081f','1e01010e01011e','02060a121f0202','1f10101e01011e','0e10101e11110e','1f010204080808','0e11110e11110e','0e11110f01010e',
+ '04040404040004','0e110102040004','0004041f040400','01010204081010','0000001f000000','00040000040000','00000000000606','19190204081313'];
+ const glyphs=[0,...new Set([...az+'abcdefghijklmnopqrstuvwxyz '+document.body.textContent].filter(ch=>/[a-zA-Z0-9!?+/:.% 　，。「」『』（）！？、，：；…㐀-鿿-]/.test(ch)).map(ch=>ch.charCodeAt(0)).sort((a,b)=>a-b))];
+ const tile=document.createElement('canvas');tile.width=tile.height=16;
+ const pen=tile.getContext('2d',{willReadFrequently:true});pen.textAlign='center';pen.textBaseline='middle';pen.font='500 15px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
+ function cells(code){
+  const ch=String.fromCharCode(code),idx=az.indexOf(ch.toUpperCase()),out=[];
+  if(!code||ch===' '||ch==='　')return out;
+  if(idx>=0){for(let y=0;y<7;y++){
+   const bits=parseInt(patterns[idx].slice(y*2,y*2+2),16);
+   for(let x=0;x<5;x++)if(bits&(16>>x))out.push([1+x*2,1+y*2,2,2]);
+  }return out}
+  pen.clearRect(0,0,16,16);pen.fillText(ch,8,8);const px=pen.getImageData(0,0,16,16).data;
+  for(let y=0;y<16;y++){let start=-1;
+   for(let x=0;x<=16;x++){
+    const ink=x<16&&px[(y*16+x)*4+3]>=110;
+    if(ink&&start<0)start=x;
+    if(!ink&&start>=0){out.push([start,y,x-start,1]);start=-1}
+   }
+  }return out;
+ }
+ // TrueType 简单轮廓，每段水平像素是一条闭合矩形路径。
+ const word=(...v)=>v.flatMap(n=>[n>>>8&255,n&255]),dword=(...v)=>v.flatMap(n=>word(n>>>16,n)),ascii=s=>Array.from(s,c=>c.charCodeAt(0));
+ const pad=b=>{while(b.length%4)b.push(0);return b},glyf=[],loca=[],hmtx=[];let max=0;
+ for(const code of glyphs){
+  const blocks=cells(code),n=blocks.length;max=Math.max(max,n);loca.push(...dword(glyf.length));
+  const width=code===32?6:code===58?8:code<128?12:16;
+  const xs=[],ys=[];for(const [x,y,w,h] of blocks){const l=(x-(code===58?2:0))*64,r=l+w*64,t=(14-y)*64,b=t-h*64;xs.push(l,l,r,r);ys.push(b,t,t,b)}
+  const left=n?Math.min(...xs):0;hmtx.push(...word(width*64,left));if(!n)continue;
+  glyf.push(...word(n,left,Math.min(...ys),Math.max(...xs),Math.max(...ys)));
+  for(let i=1;i<=n;i++)glyf.push(...word(4*i-1));glyf.push(0,0,...Array(n*4).fill(1));
+  for(const axis of [xs,ys]){let prev=0;for(const pos of axis){glyf.push(...word(pos-prev));prev=pos}}
+  pad(glyf);
+ }
+ loca.push(...dword(glyf.length));
+ const count=glyphs.length,one=65536,first=glyphs[1],last=glyphs[count-1],seg=count,pow=2**Math.floor(Math.log2(seg));
+ const ends=[...glyphs.slice(1),65535];
+ const cmap=[...word(0,1,3,1),...dword(12),...word(4,16+8*seg,0,seg*2,pow*2,Math.log2(pow),seg*2-pow*2),...word(...ends,0,...ends),...word(...ends.map((v,i)=>v===65535?1:i+1-v)),...Array(2*seg).fill(0)];
+ const names=['Campus Bits','Regular','CampusBits-Regular','Campus Bits','Version 1.00','CampusBits-Regular'];
+ const name=word(0,6,78),strings=[];names.forEach((s,i)=>{name.push(...word(3,1,1033,i+1,s.length*2,strings.length));strings.push(...word(...ascii(s)))});name.push(...strings);
+ const tables={cmap,glyf,loca,hmtx,name,
+  head:[...dword(one,one,0,0x5f0f3cf5),...word(3,1024),...dword(0,3860000000,0,3860000000),...word(0,-128,1024,896,0,8,2,1,0)],
+  hhea:[...dword(one),...word(896,-128,0,1024,0,0,1024,1,0,0,0,0,0,0,0,count)],
+  maxp:[...dword(one),...word(count,4*max,max,0,0,1,0,0,0,0,0,0,0,0)],
+  post:[...dword(3*one,0),...word(-80,48),...dword(0,0,0,0,0)],
+  'OS/2':[...word(0,896,400,5,0,650,600,0,75,650,600,0,350,45,350,0),...Array(10).fill(0),...dword(1,0x08000000,0,0),...ascii('CAMP'),...word(64,first,last,896,-128,0,896,128)]};
+ const checksum=bytes=>{let v=0;for(let i=0;i<bytes.length;i+=4)v=(v+((bytes[i]<<24)|(bytes[i+1]<<16)|(bytes[i+2]<<8)|bytes[i+3]))>>>0;return v};
+ const directory=[...dword(one),...word(10,128,3,32)];let offset=172,check=0;const chunks=[];
+ for(const tag of Object.keys(tables).sort()){
+  const data=tables[tag],size=data.length;pad(data);if(tag==='head')check=offset+8;
+  directory.push(...ascii(tag),...dword(checksum(data),offset,size));chunks.push(data);offset+=data.length;
+ }
+ const file=new Uint8Array(offset);file.set(directory);let cursor=172;for(const part of chunks){file.set(part,cursor);cursor+=part.length}
+ file.set(dword(0xb1b0afba-checksum(file)),check);
+ const face=await new FontFace('CampusBits',file.buffer).load();document.fonts.add(face);
+}
+campusFont().catch(()=>console.warn('像素字形暂不可用，已切换为本机字体。'));
 const $=id=>document.getElementById(id), canvas=$('game'),ctx=canvas.getContext('2d'),mini=$('minimap'),mc=mini.getContext('2d'),wave=$('wave'),wc=wave.getContext('2d');
 const WORLD_W=2160,WORLD_H=1280,OFFICE_X=1252,PLAYER_R=14,WALK_SPEED=166,RUN_SPEED=273,TEACHER_SPEED=213,PATROL_SPEED=132,FOV_RANGE=318,FOV_HALF=Math.PI*.228,TAU=Math.PI*2;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v)),distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),center=r=>({x:r.x+r.w/2,y:r.y+r.h/2}),rect=(x,y,w,h)=>({x,y,w,h});
@@ -190,7 +268,7 @@ function refreshAudio(){
  for(const box of document.querySelectorAll('.soundRack')){
   if(!box.children.length)for(const channel of ['music','fx']){
    const b=document.createElement('button');b.type='button';b.dataset.channel=channel;box.appendChild(b);
-   b.onclick=()=>{audioOn[channel]=!audioOn[channel];b.blur();refreshAudio();if(state.started){wakeAudio();if(channel==='fx'&&audioOn.fx)chime('pick')}};
+   b.onclick=()=>{audioOn[channel]=!audioOn[channel];b.blur();refreshAudio();wakeAudio(true)};
   }
   for(const b of box.children){const k=b.dataset.channel;b.disabled=!AC;b.setAttribute('aria-pressed',String(audioOn[k]));const label=(k==='music'?'♫ 音乐':'✦ 音效')+(audioOn[k]?' 开':' 关');b.setAttribute('aria-label',label);b.textContent=label;
    if(box.id==='soundHUD'){const bars=document.createElement('span');bars.className='leds';bars.setAttribute('aria-hidden','true');bars.innerHTML='<i></i><i></i><i></i><i></i>';b.prepend(bars)}}
@@ -204,8 +282,8 @@ function mixAudio(){
  musicBus.gain.setTargetAtTime(audioOn.music&&state.started&&!state.ended?volume:0,now,.055);
  fxBus.gain.setTargetAtTime(audioOn.fx?1:0,now,.016);
 }
-function wakeAudio(){
- if(!AC||document.hidden||!state.started||(!audio&&!audioOn.music&&!audioOn.fx))return;
+function wakeAudio(preview=false){
+ if(!AC||document.hidden||(!state.started&&!preview)||(!audio&&!audioOn.music&&!audioOn.fx))return;
  try{
   if(!audio){
    audio=new AC();musicBus=audio.createGain();fxBus=audio.createGain();
@@ -256,7 +334,42 @@ function scheduleMusic(){
  }
 }
 const cues={pick:[74,81],drink:[67,71,76],clue:[74,78,81,88],friend:[71,74,78,83],unlock:[69,73,76,81,85],low:[51,46],safe:[76,81],win:[62,69,74,78,81,86,90],miss:[57,54,50]};
+// 每次操作只触发一种声音。等按钮处理完再决定是否播放普通轻响。
+let pressJob=null;
+function pressStart(button,event){
+ if(!button||button.disabled)return;
+ if(!audio||audio.state!=='running')wakeAudio(true);
+ const r=button.getBoundingClientRect();
+ const job={result:'tap',x:event?.detail?event.clientX:r.left+r.width/2,y:event?.detail?event.clientY:r.top+r.height/2};pressJob=job;
+ setTimeout(()=>{
+  if(pressJob===job)pressJob=null;
+  if(job.result==='tap')keySound('tap');
+  const bad=job.result==='no',good=job.result==='yes';
+  if(bad&&modal&&$('modal').animate&&!quietMotion.matches)$('modal').animate([{translate:'0'},{translate:'-4px'},{translate:'4px'},{translate:'-2px'},{translate:'0'}],{duration:205,easing:'steps(2,end)'});
+  if(!document.body.animate)return;
+  const mark=document.createElement('span');mark.setAttribute('aria-hidden','true');
+  const col=bad?'#ff9185':good?'#91ffb7':'#ffe197';
+  Object.assign(mark.style,{position:'fixed',zIndex:49,pointerEvents:'none',width:'4px',height:'4px',left:Math.round(job.x-2)+'px',top:Math.round(job.y-2)+'px',boxShadow:['-9px -9px','9px -9px','-9px 9px','9px 9px','0 -13px','0 13px','13px 0','-13px 0'].map(x=>x+' '+col).join(',')});
+  document.body.appendChild(mark);const motion=quietMotion.matches?1:1.48;
+  const anim=mark.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale('+motion+')'}],{duration:240,easing:'steps(5,end)'});anim.onfinish=anim.oncancel=()=>mark.remove();
+ },0);
+}
+function keySound(kind){
+ if(pressJob)pressJob.result=kind;
+ if(!audio||!audioOn.fx||document.hidden)return;
+ const t=audio.currentTime+.004;
+ if(kind==='tap'){note(fxBus,79,t,.075,.068,'triangle',-5,.002);note(fxBus,91,t,.035,.018,'sine',-4,.002);return}
+ const ok=kind==='yes';
+ (ok?[74,81]:[65,58]).forEach((pitch,i)=>{
+  const at=t+i*(ok ? .13:.111),len=ok?(i ? .39:.22):.113;
+  note(fxBus,pitch,at,len,ok ? .15:.12,'triangle',ok?0:-2,.004);
+  note(fxBus,pitch+12,at,len*.58,ok ? .052:.021,ok?'sine':'square',ok?0:-2,.003);
+ });
+}
+document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(b)pressStart(b,e)},true);
 function chime(key){
+ if(key==='yes'||key==='no'||key==='friend')return keySound(key==='friend'?'yes':key);
+ if(pressJob)pressJob.result=key;
  if(!audio||!audioOn.fx||document.hidden)return;
  const seq=cues[key],now=audio.currentTime+.008;
  seq.forEach((n,i)=>{const t=now+i*(key==='win' ? .124:key==='low' ? .2:.081);note(fxBus,n,t,i===seq.length-1 ? .54:.28,.113,'triangle',key==='drink'?3:0);note(fxBus,n+12,t,.19,.039,'sine')});
@@ -279,7 +392,7 @@ function standardClose(label='继续探索'){return action(label,()=>closeModal(
 function simpleMessage(title,text){showModal('message',title,'<div class="box">'+text+'</div>',[standardClose()])}
 function showIntro(){
  showModal('intro','HKU ADMIRALTY CAMPUS',
- '<div class="titleArt"><div class="eyebrow" style="color:#daf4e7">PERIOD 07　/　两张报修单</div><h1>OPERATION:<br>SAVE THE CLASSROOM</h1><div style="color:#f8e7b5">港大金钟空调大作战</div></div>'+
+ '<div class="titleArt"><div class="eyebrow" style="color:#daf4e7">PERIOD 08　/　两张报修单</div><h1>OPERATION:<br>SAVE THE CLASSROOM</h1><div style="color:#f8e7b5">港大金钟空调大作战</div></div>'+
 
  '<p>下课前还有 <strong class="gold">8 分钟</strong>。空调锁住了，教室里却有人嫌冷，有人嫌热。</p>'+
  '<div class="guideGrid"><div><kbd>WASD</kbd> / <kbd>方向键</kbd> 移动</div><div><kbd>Shift</kbd> 冲刺</div><div><kbd>E</kbd> 互动 / 躲藏</div><div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 背包</div><div><kbd>N</kbd> 线索笔记本</div><div><kbd>Space</kbd> 屏住呼吸</div></div><div class="soundRack" id="soundIntro"></div>',
@@ -289,12 +402,36 @@ function showIntro(){
 }
 // 三格背包与临时置物台
 const hasItem=id=>state.bag.includes(id),freeSlot=()=>state.bag.indexOf(null);
-function addItem(id){const index=freeSlot();if(index<0){toast('🎒 背包已满！可使用走廊置物台，或选择道具进行整理。');return false}state.bag[index]=id;state.selected=index;updateInventory();return true}
+function addItem(id){const index=freeSlot();if(index<0){keySound('no');toast('🎒 背包已满！可使用走廊置物台，或选择道具进行整理。');return false}state.bag[index]=id;state.selected=index;updateInventory();return true}
 function removeItem(id){const i=state.bag.indexOf(id);if(i<0)return false;state.bag[i]=null;updateInventory();return true}
+// 物品栏共用 20×20 像素网格。数字键与图标独立，不用系统 Emoji 充当道具贴图。
+function drawItemIcon(el,id){
+ const g=el.getContext('2d');g.imageSmoothingEnabled=false;
+ const rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)},ink='#0b1c2a',ivory='#fff5d6',gold='#ffc35d';
+ g.clearRect(0,0,20,20);rect(3,17,14,2,'#10202e80');
+ if(id==='book'){
+  rect(3,1,14,18,ink);rect(5,2,12,16,'#b76531');rect(5,14,12,3,ivory);rect(5,16,11,1,'#dfb579');rect(4,2,13,12,gold);rect(6,3,10,10,'#ffdc83');rect(7,4,7,4,ivory);rect(8,5,5,1,'#b56837');rect(8,7,3,1,'#cf9256');rect(12,12,3,7,'#e85b56');rect(13,18,1,1,ink);
+  for(let y=4;y<=13;y+=3){rect(2,y,4,2,ink);rect(2,y,3,1,'#bde5ea')}
+ }else if(id==='jacket'){
+  rect(6,1,8,17,ink);rect(4,3,12,14,ink);rect(2,5,16,10,ink);rect(1,8,18,7,ink);
+  for(const x of [3,14]){rect(x,6,3,8,'#46779a');rect(x,12,3,2,'#99cde0')}
+  rect(6,4,8,13,'#376182');rect(7,2,6,4,'#98cee3');rect(8,2,4,2,ink);rect(9,5,2,12,gold);rect(6,14,3,2,'#28475c');rect(11,14,3,2,'#28475c');rect(11,7,2,2,ivory);
+ }else if(id==='pass'){
+  rect(1,4,18,13,ink);rect(2,5,16,11,ivory);rect(2,5,16,3,'#62ccbb');rect(4,9,5,5,'#5383a2');rect(11,10,5,1,ink);rect(11,12,4,1,ink);rect(8,2,4,4,ink);rect(9,2,2,3,gold);
+ }else if(id==='ice'){
+  rect(11,1,2,9,'#ff9e71');rect(12,1,4,2,'#ff9e71');rect(4,6,12,9,ink);rect(5,12,10,6,ink);rect(6,8,8,9,'#72e3f1');rect(7,11,6,5,'#e1a13e');rect(7,8,3,3,ivory);rect(3,5,14,3,ink);rect(4,6,12,1,'#b1f7ff');rect(11,10,5,5,'#fff1a7');rect(12,11,3,3,'#ffc334');
+ }else if(id==='hot'||id==='tea'){
+  for(const x of [6,10]){rect(x,1,1,2,ivory);rect(x+1,3,1,2,ivory)}
+  rect(13,8,6,6,ink);rect(14,9,4,4,ivory);rect(14,10,3,2,'#405161');rect(2,6,14,10,ink);rect(4,15,10,3,ink);rect(3,7,12,8,ivory);rect(5,15,8,2,ivory);rect(4,7,10,2,id==='tea'?'#dc9646':'#70402d');rect(3,10,12,4,id==='tea'?'#e29754':'#b15c3a');rect(7,11,3,2,gold);
+ }else{
+  for(const x of [3,13])for(const y of [3,13]){rect(x,y===3?3:16,4,1,'#678087');rect(x===3?3:16,y,1,4,'#678087')}
+  rect(9,9,2,2,'#789698');
+ }
+}
 function updateInventory(){
  const sig=JSON.stringify([state.bag,state.selected]);if(sig===lastBagSignature)return;lastBagSignature=sig;
  state.bag.forEach((id,i)=>{const b=$('slot'+i),item=items[id];b.classList.toggle('selected',i===state.selected);
- b.innerHTML='<span class="number">'+(i+1)+'</span><span class="icon">'+(item?item.icon:'·')+'</span><span class="itemName">'+(item?item.name:'空格')+'</span>';
+ b.innerHTML='<span class="number">'+(i+1)+'</span><canvas class="itemPixel" width="20" height="20" aria-hidden="true"></canvas><span class="itemName">'+(item?item.name:'空格')+'</span>';drawItemIcon(b.querySelector('canvas'),id);b.setAttribute('aria-pressed',String(state.selected===i));
  b.title=item?item.full+'。再次选择可使用或整理。':'空背包格'});
 }
 function inventoryAllowed(){return state.started&&!state.ended&&!state.hidden&&!state.searching&&!state.breathActive&&!chasing()}
@@ -486,7 +623,7 @@ function showNotebook(){
  showModal('notebook','📒 调查笔记本','<div class="row"><strong class="gold">已发现线索</strong><span>'+Object.values(c).filter(Boolean).length+' / 9</span></div>'+(entries.filter(([done])=>done).map(([,a])=>'<div class="clue done">✓ '+a+'</div>').join('')||'<p class="note">这一页还是空白。听来的消息和现场发现会记在这里。</p>')+
  '<div class="box" style="text-align:center"><div class="eyebrow">PASSWORD INFERENCE</div><div style="font-size:35px;color:#ffdf87;letter-spacing:9px;margin:8px 0">'+first+last+'</div></div><div class="box">办公室权限：'+(state.doorUnlocked?'✅ 已取得':'🔒 未取得')+'<br>'+(state.favorite?'🌟 教授记住了你的咖啡。<br>':'')+'被抓次数：'+state.catches+'<br>置物台寄存：'+state.storage.length+' 件</div><p class="note">快捷键：WASD / 方向键移动，Shift 冲刺，E 互动，1 / 2 / 3 选择道具，N 关闭笔记本，Space 屏息。</p>',[standardClose('关闭笔记本 [N]')],{wide:true});
 }
-$('notebookBtn').onclick=showNotebook;
+$('notebookBtn').onclick=showNotebook;drawItemIcon($('bookPixel'),'book');
 // 台词按标点留出停顿，地图角色与头像共用同一节奏，全文始终可读。
 let speaker=null;
 function beginSpeech(n,text){
@@ -548,7 +685,7 @@ function shareChoices(id,line){
 function offer(id,item){
  if(!hasItem(item)||state.clues[id])return closeModal();
  const match={cold:'jacket',hot:'ice',coffee:'hot'}[id];
- if(item!==match){
+ if(item!==match){keySound('no');
   const reply={cold:(item==='hot'||item==='tea')?'谢谢，饮料我自己有。手一离开杯子，风又灌进袖子里了。':'我光看着杯子上的冰就打了个哆嗦……还是你留着吧。',hot:item==='jacket'?'再加一层，我就真要熟了。你自己留着吧。':'还冒着热气呢，我现在都快冒烟了，还是算啦。',coffee:item==='tea'?'上次喝完奶茶，我睡了整整两节课。今天就算啦。':item==='ice'?'上次喝冰的胃疼了一整天。没事，留给别人吧。':'披上它我肯定一觉睡到下课了。谢谢你，先不用啦。'}[id];
   const peerReplies=['谢谢，我这边还好。你留着吧。','我自己带了东西，心意领了。','先不用啦，留给更需要的人吧。'];
   return shareChoices(id,reply||peerReplies[NPCS.findIndex(n=>n.id===id)%peerReplies.length]);
@@ -589,8 +726,8 @@ function talkTA(repeat=false){
  if(!state.visitedA||!state.visitedC)return dialogue('ta','两边的情况都了解了吗？我得把这两张报修单对上。');
  dialogue('ta','你回来了。有人写「手指僵得写不了字」，是哪边交的？',[action('后门附近',quizWrong),action('面向讲台的左手边',quizSecond),action('面向讲台的右手边',quizWrong)]);
 }
-function quizWrong(){dialogue('ta','奇怪，和我这里的记录对不上。',[action('再核对一次',()=>talkTA(true)),standardClose('我再去看看')])}
-function quizSecond(){dialogue('ta','还有一张被折成了扇子。这张呢？',[action('中间几排',quizWrong),action('左边那列',quizWrong),action('右边那列',grantAccess)])}
+function quizWrong(){keySound('no');dialogue('ta','奇怪，和我这里的记录对不上。',[action('再核对一次',()=>talkTA(true)),standardClose('我再去看看')])}
+function quizSecond(){keySound('yes');dialogue('ta','还有一张被折成了扇子。这张呢？',[action('中间几排',quizWrong),action('左边那列',quizWrong),action('右边那列',grantAccess)])}
 function grantAccess(){
  state.doorUnlocked=state.clues.door=true;reward('ta',true);
  dialogue('ta','对上了，我给你开了隔壁办公室的门。总控要用四位密码和教授的控制卡。'+(state.clues.professor?'':'教授上课前好像把卡收起来了。'),[standardClose('谢谢助教')]);
@@ -742,15 +879,15 @@ function renderAuthentication(){
  showModal('auth','🔐 STEP 1 · 管理员认证','<div class="row"><span>四位管理员密码</span><strong class="'+(state.passwordOK?'green':'gold')+'">'+(state.passwordOK?'✓ 已通过':'等待验证')+'</strong></div><div id="pinDisplay"></div><div id="keypad">'+[1,2,3,4,5,6,7,8,9].map(n=>'<button data-digit="'+n+'">'+n+'</button>').join('')+'<button id="deleteDigit">←</button><button data-digit="0">0</button><button id="verifyPin" class="primary">确认</button></div><div id="pinFeedback" class="note" style="text-align:center"></div>'+
  '<div class="box"><div class="row"><span>💳 教授控制卡</span><strong class="'+(state.cardSwiped?'green':'gold')+'">'+(state.cardSwiped?'✓ 已刷卡':'待验证')+'</strong></div><button id="swipePass" style="width:100%" '+(state.cardSwiped?'disabled':'')+'>刷教授控制卡</button></div><p class="red">连续输错 '+state.wrongAttempts+' / 3 次</p><p class="note">点击数字键或使用键盘输入。连续输错三次将触发系统警报。</p>',[action('暂时离开',()=>closeModal())]);
  document.querySelectorAll('[data-digit]').forEach(b=>b.onclick=()=>inputDigit(b.dataset.digit));$('deleteDigit').onclick=deleteDigit;$('verifyPin').onclick=verifyPassword;
- $('swipePass').onclick=()=>{if(!hasItem('pass')||state.cardSwiped)return;state.cardSwiped=true;sparkle(state.passwordOK?'unlock':'clue');if(state.passwordOK)openBalance();else renderAuthentication()};updatePinDisplay();
+ $('swipePass').onclick=()=>{if(!hasItem('pass')||state.cardSwiped)return;state.cardSwiped=true;sparkle('yes');if(state.passwordOK)openBalance();else renderAuthentication()};updatePinDisplay();
 }
 function updatePinDisplay(){if(modal!=='auth')return;const value=state.passwordOK?'0618':state.pin;$('pinDisplay').innerHTML=Array.from({length:4},(_,i)=>'<div class="pinDigit">'+(value[i]??'·')+'</div>').join('');document.querySelectorAll('[data-digit],#verifyPin,#deleteDigit').forEach(b=>b.disabled=state.passwordOK)}
 function inputDigit(v){if(modal!=='auth'||state.passwordOK||state.pin.length>=4)return;state.pin+=String(v);$('pinFeedback').textContent='';updatePinDisplay()}
 function deleteDigit(){if(modal!=='auth'||state.passwordOK)return;state.pin=state.pin.slice(0,-1);updatePinDisplay()}
 function verifyPassword(){
- if(modal!=='auth'||state.passwordOK)return;if(state.pin.length!==4){$('pinFeedback').textContent='请输入完整的四位密码。';return}
- if(state.pin==='0618'){state.passwordOK=true;sparkle(state.cardSwiped?'unlock':'clue');state.wrongAttempts=0;if(state.cardSwiped)return openBalance();renderAuthentication();$('pinFeedback').textContent='密码正确，请刷教授控制卡。';$('pinFeedback').style.color=colors.normal;return}
- state.wrongAttempts++;state.pin='';if(state.wrongAttempts>=3)return finishGame('chaos','连续三次输入错误密码，物业系统自动触发警报！');renderAuthentication();$('pinFeedback').textContent='密码错误！还剩 '+(3-state.wrongAttempts)+' 次机会。';$('pinFeedback').style.color=colors.hot;
+ if(modal!=='auth'||state.passwordOK)return;if(state.pin.length!==4){keySound('no');$('pinFeedback').textContent='请输入完整的四位密码。';return}
+ if(state.pin==='0618'){state.passwordOK=true;sparkle('yes');state.wrongAttempts=0;if(state.cardSwiped)return openBalance();renderAuthentication();$('pinFeedback').textContent='密码正确，请刷教授控制卡。';$('pinFeedback').style.color=colors.normal;return}
+ state.wrongAttempts++;if(state.wrongAttempts<3)keySound('no');state.pin='';if(state.wrongAttempts>=3)return finishGame('chaos','连续三次输入错误密码，物业系统自动触发警报！');renderAuthentication();$('pinFeedback').textContent='密码错误！还剩 '+(3-state.wrongAttempts)+' 次机会。';$('pinFeedback').style.color=colors.hot;
 }
 // 四区联动小游戏
 const isBalanced=()=>state.balance.every(t=>t>=21&&t<=24),averageTemperature=()=>state.balance.reduce((a,b)=>a+b,0)/4,balanceColor=t=>t<21?colors.cold:t>24?colors.hot:colors.normal;
@@ -776,7 +913,7 @@ function applyBalance(){
  return finishGame('perfect','四个区域全部达到舒适温度，教室终于恢复和平。');
  }
  if(avg<=18)return finishGame('ice','四区平均温度已经下降到冰封级别。');if(avg>=26)return finishGame('summer','四区平均温度已经高到足以提前放暑假。');
- $('balanceFeedback').textContent='系统拒绝应用：温度仍不均衡。请继续调节，或点击重新校准。';$('balanceFeedback').style.color=colors.warm;
+ keySound('no');$('balanceFeedback').textContent='系统拒绝应用：温度仍不均衡。请继续调节，或点击重新校准。';$('balanceFeedback').style.color=colors.warm;
 }
 const endings={
  perfect:['🏆','Perfect Balance','完美平衡结局','风口同学终于停止发抖，窗边同学也不用再拿讲义扇风。全班爆发出雷鸣般的掌声。','教授：“看来你很适合负责下一次教室分区规划。”','#83edb4'],
@@ -789,13 +926,20 @@ function finishGame(id,reason){
  if(state.ended)return;state.ended=true;state.endingName=id;clearStealth();keys.clear();clearTimeout(toastTimer);$('toast').hidden=$('alertHUD').hidden=$('prompt').hidden=true;
  const [icon,title,subtitle,story,quote,col]=endings[id],temps=state.balance.map((t,i)=>'ABCD'[i]+' '+t+'°C').join('　');
  const stats=[['实际游戏耗时',formatTime(state.elapsed)],['剩余上课时间',formatTime(state.timeLeft)],['办公室被抓',state.catches+' 次'],['体力耗尽',state.collapses+' 次'],['教授好感',state.favorite?'🌟 已点亮':'未点亮'],['已发现线索',Object.values(state.clues).filter(Boolean).length+' / 9']];
- showModal('ending','MISSION REPORT / 结局报告','<div class="ending"><div class="endingIcon">'+icon+'</div><h1 style="color:'+col+'">'+title+'</h1><h3 style="color:'+col+'">'+subtitle+'</h3><p>'+reason+'</p><p>'+story+'</p><div class="box"><strong>'+quote+'</strong></div><div class="box">'+stats.map(([k,v])=>'<div class="row"><span>'+k+'</span><strong>'+v+'</strong></div>').join('')+(id!=='chaos'?'<div class="note">'+temps+'</div>':'')+'</div><p class="note">一间教室，四个气候带，五种不同的命运。</p></div>',[action('↻ 重新开始',restartGame,'primary')],{fixed:true,wide:true});updateHUD();if(id==='chaos')chime('miss');else sparkle(id==='perfect'||id==='favorite'?'win':'clue');
+ showModal('ending','MISSION REPORT / 结局报告','<div class="ending"><div class="endingIcon">'+icon+'</div><h1 style="color:'+col+'">'+title+'</h1><h3 style="color:'+col+'">'+subtitle+'</h3><p>'+reason+'</p><p>'+story+'</p><div class="box"><strong>'+quote+'</strong></div><div class="box">'+stats.map(([k,v])=>'<div class="row"><span>'+k+'</span><strong>'+v+'</strong></div>').join('')+(id!=='chaos'?'<div class="note">'+temps+'</div>':'')+'</div><p class="note">一间教室，四个气候带，五种不同的命运。</p></div>',[action('↻ 重新开始',restartGame,'primary')],{fixed:true,wide:true});updateHUD();if(id==='chaos')chime(state.wrongAttempts>=3?'no':'miss');else sparkle(id==='perfect'||id==='favorite'?'win':'clue');
 }
 function restartGame(){burst=null;beatIndex=nextTick=0;closeModal(true);state=makeState();teachers=makeTeachers();keys.clear();camera.x=state.player.x;camera.y=state.player.y;accumulator=hudAccumulator=0;lastBagSignature='';$('breathPanel').hidden=$('searchBox').hidden=$('toast').hidden=$('alertHUD').hidden=true;updateHUD();showIntro()}
 // 按键分发。密码输入、屏息、普通弹窗与世界操作互斥。
 const movementCodes=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight','Space']);
 window.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;const code=e.code;
+ if(!e.repeat&&code==='Enter'&&document.activeElement?.tagName==='BUTTON'){e.preventDefault();document.activeElement.click();return}
+ if(!e.repeat&&state.started&&!state.ended){
+  if(!modal&&/^(Digit|Numpad)[123]$/.test(code)&&inventoryAllowed())pressStart($('slot'+(Number(code.slice(-1))-1)));
+  else if(code==='KeyN'&&(modal==='notebook'||!modal&&inventoryAllowed()))pressStart(modal?$('closeBtn'):$('notebookBtn'));
+  else if(code==='Escape'&&modal)pressStart($('closeBtn'));
+  else if(modal==='auth'&&!state.passwordOK){const b=/^[0-9]$/.test(e.key)?document.querySelector('[data-digit="'+e.key+'"]'):code==='Backspace'?$('deleteDigit'):e.key==='Enter'?$('verifyPin'):null;if(b)pressStart(b)}
+ }
  if(movementCodes.has(code)||code==='KeyE'||code==='KeyN')e.preventDefault();
  if(modal){
  if(code==='Escape'&&!e.repeat){e.preventDefault();return closeModal()}
@@ -813,7 +957,7 @@ window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener(
 // 像素占位美术。更换正式贴图时可独立替换以下绘制函数。
 function fill(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
 function outline(c,x,y,w,h,color,lineWidth=2){c.strokeStyle=color;c.lineWidth=lineWidth;c.strokeRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
-function font(size,bold=true){return (bold?'bold ':'')+size+'px "Courier New","PingFang SC","Microsoft YaHei",monospace'}
+function font(size,bold=true){return (bold?'bold ':'')+size+'px "CampusBits","Courier New","PingFang SC","Microsoft YaHei",monospace'}
 function text(c,value,x,y,size=15,color='#fff',align='center',bold=true){c.font=font(size,bold);c.textAlign=align;c.textBaseline='middle';c.fillStyle=color;c.fillText(value,Math.round(x),Math.round(y))}
 function circle(c,x,y,radius,color){c.beginPath();c.arc(x,y,radius,0,TAU);c.fillStyle=color;c.fill()}
 const F=(...a)=>fill(ctx,...a),O=(...a)=>outline(ctx,...a),T=(...a)=>text(ctx,...a);
@@ -1133,7 +1277,7 @@ const student=id=>NPCS.find(n=>n.id===id),objectAt=id=>furniture.find(o=>o.id===
 function reward(id,heart=false){
  const at=id==='window'?{x:state.player.x,y:130}:student(id)||center(objectAt(id));
  state.celebration={at,heart,id,t:0};
- sparkle(id==='ta'||id==='profDesk'?'unlock':heart?'friend':id==='ownDesk'||id==='machine'?'pick':'clue');
+ sparkle(heart?'friend':id==='profDesk'?'unlock':id==='ownDesk'||id==='machine'?'pick':'clue');
 }
 function advanceReward(dt){
  const r=state.celebration;if(!r||modal)return;
