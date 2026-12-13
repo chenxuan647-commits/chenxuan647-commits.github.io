@@ -32,10 +32,8 @@ button:hover:not(:disabled){background:#3c6272}button:active:not(:disabled){tran
 @media(max-width:900px){#leftHUD{left:8px;top:8px;width:195px}#rightHUD{right:8px;top:8px;padding:10px;width:190px}#temperature{font-size:27px}#zoneName{font-size:12px}#rightHUD .row,#objective{font-size:11px}#taskBox{padding:9px}#timer{font-size:24px}#mapBox{padding:7px}.mapLegend{font-size:9px}#buffText,#temperatureStatus{font-size:10px}.slot{width:72px;height:65px}#notebookBtn{min-width:86px}#prompt{bottom:112px}#alertHUD{font-size:13px;top:10px}}
 @media(max-height:620px){#leftHUD{width:175px}#rightHUD{width:173px}#mapBox{padding:6px}#taskBox{padding:8px}#rightHUD .row{margin:4px 0}#temperatureStatus{margin-top:4px}#bottomHUD{bottom:6px}.slot{height:56px;width:65px}#prompt{bottom:92px}#modal{padding:16px}#modalBody{font-size:14px}#portrait{width:76px;height:76px;flex-basis:76px}#overlay.dialogue{padding-bottom:10px}}
 @media(max-width:540px){#leftHUD{width:153px}#rightHUD{width:151px}.mapLegend{display:none}#rightHUD .row{gap:3px}#temperature{font-size:23px}#zoneName{font-size:10px}.eyebrow{font-size:9px}#objective{font-size:10px}#rightHUD{padding:7px}#bottomHUD{gap:5px}#inventory{gap:3px;padding:5px}.slot{width:61px}#notebookBtn{min-width:75px;padding:5px}.slot .itemName{font-size:10px}.guideGrid{gap:9px;font-size:11px}#modal{padding:14px}#portrait{width:65px;height:65px;flex-basis:65px}.dialogueLayout{gap:10px}.speech{font-size:14px}.balanceGrid{grid-template-columns:repeat(2,1fr)}}
-#guideBtn{padding:6px 12px;min-width:84px;font-size:13px;color:#ffe4a0;border-color:#998356;background:#253443}#guideBtn:hover{background:#394a52}.hintMark{display:block;font-size:25px;line-height:29px;font-weight:900;margin:0 auto 6px;width:30px;border:2px solid #ebcc83;border-radius:50%}
-#guideBtn:disabled{opacity:.52;cursor:default}.hintRow{margin:10px 0;background:#142d39;border:1px solid #466170;border-radius:5px;padding:11px 14px}.hintRow summary{cursor:pointer;font-weight:bold;color:#f6dd9f}.hintRow p{color:#e5eeef}.hintRow details{padding:8px 4px 0;border-top:1px dashed #496a76}.hintRow details summary{font-size:13px;color:#95d8c4}.hintRow details p{font-size:14px}.hintRow[open]{border-color:#83adab}
 @media(min-width:901px){#leftHUD{width:clamp(195px,16vw,242px)}#mapBox{padding:8px}#taskBox{padding:10px}#objective{line-height:1.5;margin-top:7px}#timer{font-size:23px}#leftHUD .eyebrow{font-size:10px}}
-@media(max-width:620px){#bottomHUD{gap:4px}#guideBtn{min-width:56px;padding:4px;font-size:11px}#notebookBtn{padding:4px;font-size:11px;min-width:64px}.slot{width:clamp(47px,16vw,62px)}#inventory{padding:3px;gap:3px}.hintMark{font-size:19px;line-height:23px;width:25px}}
+@media(max-width:620px){#bottomHUD{gap:4px}#notebookBtn{padding:4px;font-size:11px;min-width:64px}.slot{width:clamp(47px,16vw,62px)}#inventory{padding:3px;gap:3px}}
 .rewardPulse{animation:reward .75s ease-out 2}@keyframes reward{30%{border-color:#83ffc5;box-shadow:0 0 22px #68f7b599;transform:translateY(-4px)}}
 
 #progress5{margin-top:7px;border-top:1px solid #49606e;padding-top:6px;display:flex;align-items:center;justify-content:space-between;color:#b3c9ce;font-size:11px}#progress5 b{font-size:13px;color:#9eeacc}#progress5 span{white-space:nowrap}@media(max-height:620px),(max-width:540px){#progress5{font-size:10px}#progress5 b{font-size:11px}}
@@ -45,11 +43,11 @@ button:hover:not(:disabled){background:#3c6272}button:active:not(:disabled){tran
 <div id="hud"><div id="leftHUD"><div id="mapBox" class="pixelPanel">
 <div class="eyebrow">CAMPUS / 全局地图</div><canvas id="minimap" width="448" height="266"></canvas>
 <div class="mapLegend"><span style="color:#fff28c">● 玩家</span><span style="color:#eae9db">● 人物</span><span style="color:#ff877c">● 老师</span></div></div>
-<div id="taskBox" class="pixelPanel"><div class="row" style="margin:0"><span class="eyebrow">⏱ 下课倒计时</span><span id="timer">08:00</span></div><div id="objective"></div><div id="progress5"><span>密码线索 <b id="halves">◇ ◇</b></span><span>控制卡 <b id="card5">◇</b></span></div></div></div>
+<div id="taskBox" class="pixelPanel"><div class="row" style="margin:0"><span class="eyebrow">⏱ 下课倒计时</span><span id="timer">08:00</span></div><div id="objective" hidden>先和后门旁的助教聊聊。</div><div id="progress5" hidden><span>密码线索 <b id="halves">◇ ◇</b></span><span>控制卡 <b id="card5">◇</b></span></div></div></div>
 <div id="rightHUD" class="pixelPanel"><div class="eyebrow">THERMAL MONITOR</div><div class="row"><span id="temperature">20°C</span><span id="zoneName">B 区</span></div><div class="row"><span>❤️ 舒适度</span><strong id="hpValue">100 / 100</strong></div><div class="bar"><div id="hpBar"></div></div>
 <div class="row"><span>⚡ 冲刺耐力</span><strong id="staminaValue">100%</strong></div><div class="bar"><div id="staminaBar"></div></div><div id="buffText"></div><div id="temperatureStatus"></div></div>
 <div id="alertHUD" hidden></div><div id="bottomHUD"><div id="inventory" class="pixelPanel"><button class="slot" id="slot0"></button><button class="slot" id="slot1"></button><button class="slot" id="slot2"></button></div>
-<button id="notebookBtn" class="pixelPanel"><span class="bookIcon">📒</span>笔记本 N<span id="noteCount">0</span></button><button id="guideBtn" class="pixelPanel" aria-label="行动指南 H"><span class="hintMark">?</span>指南 H</button></div></div>
+<button id="notebookBtn" class="pixelPanel"><span class="bookIcon">📒</span>笔记本 N<span id="noteCount">0</span></button></div></div>
 <div id="prompt" hidden></div><div id="toast" role="status" hidden></div>
 <div id="searchBox" class="pixelPanel" hidden>🔍 正在搜查教授办公桌…<div class="bar"><div id="searchBar"></div></div></div>
 <div id="breathPanel" class="pixelPanel" hidden><div class="eyebrow">STEALTH / BREATH CONTROL</div><h2>🤫 老师正在倾听！</h2>
@@ -71,7 +69,7 @@ const items={
  hot:{name:'热饮',icon:'☕',full:'热咖啡 · Hot Drink',description:'喝下后恢复 30 HP，并获得 30 秒抗寒效果。也可以送给需要咖啡的人。'},
  pass:{name:'控制卡',icon:'💳',full:"Professor's Pass · 教授空调控制卡",description:'真正的空调总控面板需要这张控制卡进行身份验证。'}
 };
-const keys=new Set(),camera={x:620,y:540};
+const arrival={x:814,y:808,direction:'right'},keys=new Set(),camera={x:arrival.x,y:arrival.y};
 let screenW,screenH,zoom,dpr,modal=null,toastTimer,elapsedAnimation=0,lastFrame=performance.now(),accumulator=0,hudAccumulator=0,lastBagSignature='';
 function resize(){
  screenW=innerWidth;screenH=innerHeight;dpr=Math.min(devicePixelRatio||1,2);
@@ -153,7 +151,7 @@ const chasing=()=>teachers.some(t=>t.mode==='chase');
 const listener=()=>teachers.find(t=>t.mode==='listen');
 
 function makeState(){return {
- player:{x:614,y:539,direction:'up',moving:false,running:false,walkCycle:0},hp:100,stamina:100,exhausted:false,coldBuff:0,heatBuff:0,
+ player:{...arrival,moving:false,running:false,walkCycle:0},hp:100,stamina:100,exhausted:false,coldBuff:0,heatBuff:0,
  celebration:null,met:new Set(),bag:[null,null,null],selected:0,storage:[],jacketAvailable:true,passAvailable:true,visitedA:false,visitedC:false,
  clues:{cold:false,hot:false,coffee:false,professor:false,oldPanel:false,windows:false,timetable:false,door:false,pass:false},
  favorite:false,doorUnlocked:false,timeLeft:480,elapsed:0,catches:0,collapses:0,hidden:null,hideEntry:null,oxygen:100,noise:0,breathActive:false,hasExperiencedBreath:false,
@@ -176,11 +174,11 @@ function standardClose(label='继续探索'){return action(label,()=>closeModal(
 function simpleMessage(title,text){showModal('message',title,'<div class="box">'+text+'</div>',[standardClose()])}
 function showIntro(){
  showModal('intro','HKU ADMIRALTY CAMPUS',
- '<div class="titleArt"><div class="eyebrow" style="color:#daf4e7">PERIOD 05　/　同一间教室</div><h1>OPERATION:<br>SAVE THE CLASSROOM</h1><div style="color:#f8e7b5">港大金钟空调大作战</div></div>'+
+ '<div class="titleArt"><div class="eyebrow" style="color:#daf4e7">PERIOD 06　/　两张报修单</div><h1>OPERATION:<br>SAVE THE CLASSROOM</h1><div style="color:#f8e7b5">港大金钟空调大作战</div></div>'+
 
- '<p>空调被锁了，有人冻得写不了字，有人热得坐不住。你有 <strong class="gold">8 分钟</strong>，要在下课前<strong class="green">解锁空调，把四区都调到 21～24°C</strong>。</p>'+
- '<div class="guideGrid"><div><kbd>WASD</kbd> / <kbd>方向键</kbd> 移动</div><div><kbd>Shift</kbd> 冲刺</div><div><kbd>E</kbd> 互动 / 躲藏</div><div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 背包</div><div><kbd>N</kbd> 线索笔记本</div><div><kbd>Space</kbd> 屏住呼吸</div></div>'+
- '<div class="box note">找到四位密码和教授控制卡，才能启动总控。留意教室里的人和物，和同学聊聊，也可以把背包里的物品递给他们。<br>看到虚线按 <kbd>E</kbd>，按 <kbd>N</kbd> 整理线索，按 <kbd>H</kbd> 查看调查方向。对话时计时继续。</div>',
+ '<p>下课前还有 <strong class="gold">8 分钟</strong>。空调锁住了，教室里却有人嫌冷，有人嫌热。</p>'+
+ '<div class="guideGrid"><div><kbd>WASD</kbd> / <kbd>方向键</kbd> 移动</div><div><kbd>Shift</kbd> 冲刺</div><div><kbd>E</kbd> 互动 / 躲藏</div><div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 背包</div><div><kbd>N</kbd> 线索笔记本</div><div><kbd>Space</kbd> 屏住呼吸</div></div>',
+
  [action('▶ 开始上课',()=>{state.started=true;closeModal(true)},'primary')],{fixed:true,wide:true});
 }
 // 三格背包与临时置物台
@@ -251,26 +249,6 @@ function updateSurvival(dt){
  state.hp=clamp(state.hp+dt*(r==='cold'?-4.2:r==='hot'?-4.6:z==='B'?4.5:z==='office'||z==='hall'?1.5:0),0,100);
  if(state.hp<=0)collapse();
 }
-function objective(){
- const c=state.clues;
- if(state.breathActive)return '🤫 按住空格！坚持到老师离开。';
- if(chasing())return '🚨 按 Shift 冲刺！绕桌摆脱视线 3 秒，或趁死角躲藏。';
- if(state.hidden)return '你已藏好。注意老师的脚步，按 E 可以离开。';
- if(state.passwordOK&&state.cardSwiped)return '完成四区温度平衡，让每个区域都达到 21～24°C。';
- const zone=currentZone().id,known=c.cold&&c.hot,verified=known&&c.windows&&c.timetable;
- if(state.storage.includes('pass'))return '取回寄存的控制卡。';
- if(zone==='office')return !hasItem('pass')?'避开巡逻，寻找控制卡。':verified?'恢复空调，平衡四区温度。':'控制卡到手了，还要核对密码。';
- if(verified&&hasItem('pass'))return '密码和控制卡都齐了，去恢复空调。';
- if(known&&!verified)return '用教室里的实物核对听来的线索。';
- if(verified){
-  if(!c.coffee&&!c.professor&&!state.doorUnlocked)return '打听空调设备的下落。';
-  if(!state.doorUnlocked)return '想办法取得办公室的入内许可。';
-  return '进入办公室，寻找控制卡。';
- }
- if(zone==='hall')return hasItem('ice')||hasItem('hot')?'带着补给回教室，继续打听消息。':'看看有什么值得带回教室。';
- if(!hasItem('ice')&&!hasItem('hot')&&((c.cold&&(!c.hot||!c.coffee))||state.met.size>=3&&!c.cold&&!c.hot&&!hasItem('jacket')))return '也许走廊里有能派上用场的东西。';
- if(c.cold||c.hot)return '已听到半段密码的来历，继续向同学打听。';
- return '观察同学们的反应，打听空调密码。';
 
 
 
@@ -280,14 +258,21 @@ function objective(){
 
 
 
-}
+
+
+
+
+
+
+
+
 function updateHUD(){
  const z=currentZone(),r=dangerType();$('temperature').textContent=z.temp+'°C';$('temperature').style.color=$('zoneName').style.color=z.color;$('zoneName').textContent=z.name;
  $('hpValue').textContent=Math.ceil(state.hp)+' / 100';$('hpBar').style.width=state.hp+'%';$('hpBar').style.background=state.hp>55?'#80e8ae':state.hp>25?'#ffd276':'#ff7771';
  $('staminaValue').textContent=Math.ceil(state.stamina)+'%';$('staminaBar').style.width=state.stamina+'%';$('staminaBar').style.background=state.exhausted?'#d88b6d':'#e6c169';
  const buffs=[];if(hasItem('jacket'))buffs.push('🧥 外套抗寒');if(hasItem('ice'))buffs.push('🧊 携带冰饮防暑');if(state.coldBuff>0)buffs.push('🔥 抗寒 '+Math.ceil(state.coldBuff)+'s');if(state.heatBuff>0)buffs.push('❄ 散热 '+Math.ceil(state.heatBuff)+'s');
  $('buffText').textContent=buffs.join(' · ')||'✨ 暂无温度保护';$('temperatureStatus').textContent=r==='cold'?'❄ 正在受冻！HP 持续下降':r==='hot'?'☀ 正在过热！HP 持续下降':z.id==='B'?'舒适环境 · 恢复 HP':'✓ 当前体感安全';$('temperatureStatus').style.color=colors[r]||colors.normal;
- $('timer').textContent=formatTime(state.timeLeft);$('timer').classList.toggle('urgent',state.timeLeft<=60&&!state.ended);$('objective').textContent='🎯 '+objective();$('noteCount').textContent=Object.values(state.clues).filter(Boolean).length;updateInventory();$('guideBtn').disabled=!inventoryAllowed();
+ $('timer').textContent=formatTime(state.timeLeft);$('timer').classList.toggle('urgent',state.timeLeft<=60&&!state.ended);$('noteCount').textContent=Object.values(state.clues).filter(Boolean).length;updateInventory();$('progress5').hidden=!state.doorUnlocked&&!state.clues.cold&&!state.clues.hot&&!hasItem('pass');
  const {cold,hot}=state.clues;
  $('halves').textContent=(cold?'◆':'◇')+' '+(hot?'◆':'◇');
  $('card5').textContent=hasItem('pass')||state.cardSwiped?'◆':'◇';
@@ -333,7 +318,14 @@ function nearestInteraction(){
  return best;
 }
 const hideTarget=o=>o.type==='locker'||o.type==='hideDesk';
-function updateInteractionPrompt(){const target=modal||!state.started||state.ended||state.searching||state.breathActive?null:nearestInteraction();$('prompt').hidden=!target||chasing()&&!hideTarget(target);if(target)$('prompt').textContent=target.type==='exitHide'?'[E] 离开':'[E] 互动'}
+function updateInteractionPrompt(){
+ const active=state.started&&!modal&&!state.ended&&!state.searching&&!state.breathActive;
+ const target=active?nearestInteraction():null,first=active&&!state.met.has('ta');
+ const besideTA=target?.id==='ta';
+ $('objective').hidden=!first||besideTA;
+ $('prompt').hidden=!target||chasing()&&!hideTarget(target);
+ if(target)$('prompt').textContent=first&&besideTA?'[E] 先和助教聊聊':target.type==='exitHide'?'[E] 离开':'[E] 互动';
+}
 function interact(){
  if(modal||!state.started||state.ended)return;if(state.hidden)return exitHiding();
  if(state.searching){state.searching=false;state.searchProgress=0;$('searchBox').hidden=true;return toast('已取消搜查。',1300)}
@@ -342,7 +334,7 @@ function interact(){
  case 'npc':talk(o.id);break;case 'ownDesk':pickupJacket();break;case 'machine':showMachine();break;case 'storage':showStorage();break;
  case 'window':inspectWindows();break;case 'timetable':inspectTimetable();break;
  case 'vent':simpleMessage('风声','把手掌凑过去，纸角立刻卷了起来。格栅的旋钮已经拧到底了。');break;
- case 'oldPanel':state.clues.oldPanel=true;simpleMessage('⚠ 旧温控面板','面板没有任何反应。你检查了旁边的接线，发现这里早已断电。<br><br>真正的控制设备似乎在别处。');break;
+ case 'oldPanel':state.clues.oldPanel=true;simpleMessage('⚠ 旧温控面板','电线已经拔了。旁边的维修单上，留着一圈咖啡渍。');break;
  case 'door':if(!state.doorUnlocked)simpleMessage('🔒 教师办公室','门禁亮起红灯。屏幕上写着「教职员专用 · 访客请由当堂助教登记」。');else simpleMessage('🔓 门禁已开启','助教授权有效。你可以直接穿过门洞进入教师办公室。');break;
  case 'locker':case 'hideDesk':enterHiding(o);break;case 'profDesk':startSearch();break;case 'mainPanel':openMainPanel();break;
  }updateHUD();
@@ -366,28 +358,14 @@ function showNotebook(){
  [c.professor,'教授：控制卡放在隔壁办公室自己的桌上。'],
  [c.windows,'环境调查：教室里一共有 6 扇窗户。'],
  [c.timetable,'环境调查：课程时间表最晚结束于 18:00。'],
- [c.oldPanel,'旧温控面板已断电。'],
- [c.door,'TA 已授予教师办公室门禁权限。'],
+ [c.oldPanel,'旧面板已断电，维修单上有咖啡渍。'],
+ [c.door,'助教已开通办公室门禁。总控需要四位密码和教授控制卡。'],
  [c.pass,'已在教授办公桌发现空调控制卡。']];
  showModal('notebook','📒 调查笔记本','<div class="row"><strong class="gold">已发现线索</strong><span>'+Object.values(c).filter(Boolean).length+' / 9</span></div>'+(entries.filter(([done])=>done).map(([,a])=>'<div class="clue done">✓ '+a+'</div>').join('')||'<p class="note">这一页还是空白。听来的消息和现场发现会记在这里。</p>')+
- '<div class="box" style="text-align:center"><div class="eyebrow">PASSWORD INFERENCE</div><div style="font-size:35px;color:#ffdf87;letter-spacing:9px;margin:8px 0">'+first+last+'</div><div class="note">完成对应 NPC 线索和环境调查后自动填入。</div></div><div class="box">办公室权限：'+(state.doorUnlocked?'✅ 已取得':'🔒 未取得')+'<br>'+(state.favorite?'🌟 教授记住了你的咖啡。<br>':'')+'被抓次数：'+state.catches+'<br>置物台寄存：'+state.storage.length+' 件</div><p class="note">快捷键：WASD / 方向键移动，Shift 冲刺，E 互动，1 / 2 / 3 选择道具，N 关闭笔记本，H 查看指南，Space 屏息。</p>',[standardClose('关闭笔记本 [N]')],{wide:true});
+ '<div class="box" style="text-align:center"><div class="eyebrow">PASSWORD INFERENCE</div><div style="font-size:35px;color:#ffdf87;letter-spacing:9px;margin:8px 0">'+first+last+'</div></div><div class="box">办公室权限：'+(state.doorUnlocked?'✅ 已取得':'🔒 未取得')+'<br>'+(state.favorite?'🌟 教授记住了你的咖啡。<br>':'')+'被抓次数：'+state.catches+'<br>置物台寄存：'+state.storage.length+' 件</div><p class="note">快捷键：WASD / 方向键移动，Shift 冲刺，E 互动，1 / 2 / 3 选择道具，N 关闭笔记本，Space 屏息。</p>',[standardClose('关闭笔记本 [N]')],{wide:true});
 }
 $('notebookBtn').onclick=showNotebook;
-// 指南只提示调查思路，不透露座位、姓名或物品配对。
-function guide(){
- if(modal==='guide')return closeModal();
- if(modal||!inventoryAllowed())return;
- const c=state.clues,tips=[];
- const hint=(title,soft,more)=>tips.push('<details class="hintRow"><summary>'+title+'</summary><p>'+soft+'</p><details><summary>再想一步</summary><p>'+more+'</p></details></details>');
- if(!c.cold||!c.hot||!c.coffee)hint('怎样找到知情的人？','每个座位的体感可能不同。观察一会儿，再把看到的动作和听到的话对照起来。','有些人只是想聊聊天。有些人遇到了麻烦。换个座位问问，或和同一个人多聊一次。');
- if(!c.cold||!c.hot||!c.coffee)hint('背包里的东西能怎么用？','随身物品既能给自己用，也能在交谈时递给别人。对方不需要就会退回来。','教室和走廊都可以探索。带走的东西能分享，已经喝掉的就不能了。');
- if((c.cold&&!c.windows)||(c.hot&&!c.timetable))hint('怎么核对口述线索？','按 N 回顾对话里的关键词。周围有没有实际能看到、能数、能读的东西？','先确定线索对应密码的哪一半，再核对记录里的数量或时间。');
- if(!state.doorUnlocked)hint('门禁怎么处理？','先了解教室各处的体感差异。','有人负责登记教室的情况。看看谁的工作和这件事有关。');
- else if(!hasItem('pass'))hint('进入办公室后呢？','找一找教授可能收纳个人物品的地方。','注意两位老师视线交错的时机。躲进藏身处后，看到问号就按住空格屏息。');
- else hint('如何恢复空调？','留意设备的通电状态。','每次调温还会影响相邻区域。可以先考虑温差最大的两处。');
- showModal('guide','行动指南','<div class="eyebrow">MISSION　/　下课前恢复空调</div><p>找出四位密码和教授控制卡，在总控台将四区调到 <strong class="gold">21～24°C</strong>。</p><div class="box"><strong class="green">当前目标</strong><br>'+objective()+'</div><div class="note">按需展开。阅读指南时暂停计时。</div>'+tips.join(''),[standardClose('继续探索 [H]')],{wide:true});
-}
-$('guideBtn').onclick=guide;
+
 function dialogue(id,text,actions=[]){
  const npc=NPCS.find(n=>n.id===id);
  showModal('dialogue',npc.name,'<div class="dialogueLayout"><canvas id="portrait" width="108" height="108"></canvas><div id="speechText" class="speech"></div></div>',actions.length?actions:[standardClose('知道了')],{wide:true});
@@ -405,8 +383,8 @@ function talk(id){
  }[id]);
  const line=n.first?(again?n.again:n.first):{
   cold:again?'阿嚏……一抬手写字，这风就顺着袖口钻进去。早知道今天多穿一层了。':'你看我这行字，像不像心电图？刚才把手往袖口里一缩，笔就掉了。',
-  hot:again?'我宁愿去排队买一杯全是冰块的饮料，杯子往脸上一贴，应该就能活过来。':'这张讲义快被我折烂了，怎么扇出来的风都是烫的？',
-  coffee:again?'我平常上课前都要喝点热的，闻到那股烘豆的香味才醒得过来。':'我没睡！刚刚还听见维修师傅在说空调的事……等我清醒一点再想想。'
+  hot:again?'走廊那台机器吐冰块的声音，隔这么远都听着凉快。':'这张讲义快被我折烂了，怎么扇出来的风都是烫的？',
+  coffee:again?'我平常上课前都要喝点热的，闻到那股烘豆的香味才醒得过来。':'我没睡！刚刚帮维修师傅签了个字，还把杯底印在了单子上……'
  }[id];
  shareChoices(id,line);
 }
@@ -430,15 +408,15 @@ function offer(id,item){
  if(!removeItem(item))return;
  if(id==='cold'){
   state.coldBuff=Math.max(state.coldBuff,60);
-  return record(id,'借我披一节课就好。这片暖宝宝给你。上次师傅改密码，抬头把墙上那一排窗逐扇点过去，说开头得占两格，空着的那格补个零。','窗户与开头两格 · 暖宝宝生效 60 秒');
+  return record(id,'暖宝宝给你！师傅设密码时数了墙上那排窗，说开头要写两位，不够就补零。'+(state.clues.hot?'':'他刚说到后半段，我就去走廊接热饮了。'));
  }
  if(id==='hot'){
   state.heatBuff=Math.max(state.heatBuff,12);
-  return record(id,'哈，冰块还没化。上次我在这儿自习，听师傅念叨过密码的尾数。他指着课程表说，每天最后一拨人离开的那个钟点，照二十四小时制写。','最后离场的钟点');
+  return record(id,'舒服多了。师傅说密码的后两位，就是课表上最后一节课结束的钟点，按二十四小时算。'+(state.clues.cold?'':'开头那段，坐在冷风里的同学听得更清楚。'));
  }
- record(id,'想起来了。那天师傅拔了这边的线，说从此只认隔壁那台亮绿灯的。教授拿着一张印着风扇的卡跟了进去。','隔壁的绿灯和控制卡');
+ record(id,'想起来了。师傅拔了这边的线，说以后只用隔壁办公室那台亮绿灯的。教授拿着张印着风扇的卡跟了进去。');
 }
-function record(id,text,msg){state.clues[id]=true;reward(id,true);dialogue(id,text,[action('记入笔记本',()=>{closeModal();toast('📒 新线索：'+msg)},'primary')])}
+function record(id,text){state.clues[id]=true;reward(id,true);dialogue(id,text,[standardClose('记入笔记本')])}
 
 
 
@@ -458,13 +436,17 @@ function record(id,text,msg){state.clues[id]=true;reward(id,true);dialogue(id,te
 
 
 function talkTA(repeat=false){
- if(state.doorUnlocked)return dialogue('ta','已经登记过了。里面那两位，一位习惯绕外圈，一位老在桌子中间穿。');
- if(!state.visitedA||!state.visitedC)return dialogue('ta',repeat?'麻烦你亲自去教室左右两边各走一趟，记下哪边冷、哪边热。我核对完就能替你开隔壁的门。':'这份报修单可真难填。两边交上来的意见刚好相反，我总不能只坐在中间替他们写吧？');
- dialogue('ta','你刚才从两边都走过来了吧？报修单上那句「手指僵得写不了字」，你觉得是哪边交的？',[action('后门附近',quizWrong),action('面向讲台的左手边',quizSecond),action('面向讲台的右手边',quizWrong)]);
+ if(!repeat)return dialogue('ta','同一间教室，两张报修单，一张嫌冷，一张嫌热。能帮我问问同学，顺便打听一下空调密码吗？\n\n弄清哪边冷、哪边热，再回来找我。',[standardClose('好，我去问问')]);
+ if(state.doorUnlocked)return dialogue('ta','你已经在访客名单上了。隔壁现在有两位老师值班。');
+ if(!state.visitedA||!state.visitedC)return dialogue('ta','两边的情况都了解了吗？我得把这两张报修单对上。');
+ dialogue('ta','你回来了。有人写「手指僵得写不了字」，是哪边交的？',[action('后门附近',quizWrong),action('面向讲台的左手边',quizSecond),action('面向讲台的右手边',quizWrong)]);
 }
-function quizWrong(){dialogue('ta','奇怪，和我手里的记录对不上。要再想一想吗？',[action('再核对一次',talkTA),standardClose('我再走一圈')])}
-function quizSecond(){dialogue('ta','还有一张背面全是折痕，像是拿来扇过风。哪边最可能用得上？',[action('中间几排',quizWrong),action('左边那列',quizWrong),action('右边那列',grantAccess)])}
-function grantAccess(){state.doorUnlocked=state.clues.door=true;reward('ta',true);dialogue('ta','这就对上了。我这就把报修单交上去，也把你的名字加到办公室访客名单上。里面两位老师在轮班，听到一点动静就会停下来。',[action('谢谢助教',()=>{closeModal();toast('门边的小灯变绿了。')},'primary')])}
+function quizWrong(){dialogue('ta','奇怪，和我这里的记录对不上。',[action('再核对一次',()=>talkTA(true)),standardClose('我再去看看')])}
+function quizSecond(){dialogue('ta','还有一张被折成了扇子。这张呢？',[action('中间几排',quizWrong),action('左边那列',quizWrong),action('右边那列',grantAccess)])}
+function grantAccess(){
+ state.doorUnlocked=state.clues.door=true;reward('ta',true);
+ dialogue('ta','对上了，我给你开了隔壁办公室的门。总控要用四位密码和教授的控制卡。'+(state.clues.professor?'':'教授上课前好像把卡收起来了。'),[standardClose('谢谢助教')]);
+}
 
 
 
@@ -477,7 +459,7 @@ function talkProfessor(){
  if(state.favorite)return dialogue('prof','这杯咖啡很好喝。看来你不仅关心同学，也很关心教授的精神状态。\n\n不过，控制卡还是在隔壁办公室我的桌上。');
  const actions=[];
  if(hasItem('hot'))actions.push(action('☕ 请教授喝热咖啡',()=>{if(!removeItem('hot'))return;state.favorite=true;dialogue('prof','哦？居然还记得给我带咖啡。很有心嘛！我记住你了。\n\n至于空调的事情……希望你能找到一个让所有同学都满意的方案。',[action('谢谢教授！',()=>{closeModal();toast("教授在点名册上画了一颗星。")},'primary')])},'primary'));
- actions.push(standardClose('明白了'));dialogue('prof','借卡？还在上课呢。再说，我隔壁办公桌上放讲义的那个抽屉……咳，出了这间教室的事，下课再谈。',actions);
+ actions.push(standardClose('明白了'));dialogue('prof','空调的卡？上课前我把它和备用讲义一起放进办公室的抽屉了。咳，先听课。',actions);
 }
 // 办公室视野遮挡和路径规划。线段与扩展矩形求交。
 function segmentBoxHit(a,b,box,padding=0){
@@ -666,10 +648,10 @@ function restartGame(){closeModal(true);state=makeState();teachers=makeTeachers(
 const movementCodes=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight','Space']);
 window.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;const code=e.code;
- if(movementCodes.has(code)||code==='KeyE'||code==='KeyN'||code==='KeyH')e.preventDefault();
+ if(movementCodes.has(code)||code==='KeyE'||code==='KeyN')e.preventDefault();
  if(modal){
  if(code==='Escape'&&!e.repeat){e.preventDefault();return closeModal()}
- if(modal==='notebook'&&code==='KeyN'&&!e.repeat)return closeModal();if(modal==='guide'&&code==='KeyH'&&!e.repeat)return closeModal();
+ if(modal==='notebook'&&code==='KeyN'&&!e.repeat)return closeModal();
  if(modal==='auth'){
  if(e.repeat)return;if(/^[0-9]$/.test(e.key)){e.preventDefault();inputDigit(e.key)}else if(code==='Backspace'){e.preventDefault();deleteDigit()}else if(code==='Enter'||code==='NumpadEnter'){e.preventDefault();verifyPassword()}return;
  }
@@ -677,7 +659,7 @@ window.addEventListener('keydown',e=>{
  }
  if(!state.started||state.ended)return;
  if(state.breathActive){if(code==='Space')keys.add('Space');if(code==='KeyE'&&!e.repeat)exitHiding();return}
- if(movementCodes.has(code))keys.add(code);if(e.repeat)return;if(code==='KeyE')return interact();if(code==='KeyH')return guide();if(code==='KeyN')return showNotebook();if(/^(Digit|Numpad)[123]$/.test(code))selectSlot(Number(code.slice(-1))-1);
+ if(movementCodes.has(code))keys.add(code);if(e.repeat)return;if(code==='KeyE')return interact();if(code==='KeyN')return showNotebook();if(/^(Digit|Numpad)[123]$/.test(code))selectSlot(Number(code.slice(-1))-1);
 });
 window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>keys.clear());document.addEventListener('visibilitychange',()=>{keys.clear();lastFrame=performance.now();accumulator=0});
 // 像素占位美术。更换正式贴图时可独立替换以下绘制函数。
@@ -1011,7 +993,7 @@ function render(){
 // 固定步长更新，限制每帧补算次数。离开页面暂停计时。
 function update(dt){
  elapsedAnimation+=dt;if(!state.started||state.ended){updateCamera(dt);return}
- if(modal==='guide')return;updateSurvival(dt);if(state.ended)return;
+ updateSurvival(dt);if(state.ended)return;
  if(!modal){advanceReward(dt);updateMovement(dt);for(const t of teachers){updateTeacher(t,dt);if(modal||state.ended)break}if(!modal&&!state.ended)updateSearch(dt)}else{state.player.moving=state.player.running=false;state.stamina=Math.min(100,state.stamina+12*dt)}
  updateCamera(dt);hudAccumulator+=dt;if(hudAccumulator>=.08){updateHUD();hudAccumulator=0}
 }
