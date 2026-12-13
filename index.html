@@ -37,9 +37,9 @@ button:hover:not(:disabled){background:#3c6272}button:active:not(:disabled){tran
 <canvas id="game" aria-label="港大金钟空调大作战游戏地图"></canvas>
 <div id="hud"><div id="leftHUD"><div id="mapBox" class="pixelPanel">
 <div class="eyebrow">CAMPUS / 全局地图</div><canvas id="minimap" width="448" height="266"></canvas>
-<div class="mapLegend"><span style="color:#fff28c">● 玩家</span><span style="color:#70ecbd">◆ 饮料机</span><span style="color:#ff877c">● 老师</span></div></div>
+<div class="mapLegend"><span style="color:#fff28c">● 玩家</span><span style="color:#eae9db">● 人物</span><span style="color:#ff877c">● 老师</span></div></div>
 <div id="taskBox" class="pixelPanel"><div class="row" style="margin:0"><span class="eyebrow">⏱ 下课倒计时</span><span id="timer">08:00</span></div><div id="objective"></div></div></div>
-<div id="rightHUD" class="pixelPanel"><div class="eyebrow">THERMAL MONITOR</div><div class="row"><span id="temperature">20°C</span><span id="zoneName">B 区<br>舒适中央</span></div><div class="row"><span>❤️ 舒适度</span><strong id="hpValue">100 / 100</strong></div><div class="bar"><div id="hpBar"></div></div>
+<div id="rightHUD" class="pixelPanel"><div class="eyebrow">THERMAL MONITOR</div><div class="row"><span id="temperature">20°C</span><span id="zoneName">B 区</span></div><div class="row"><span>❤️ 舒适度</span><strong id="hpValue">100 / 100</strong></div><div class="bar"><div id="hpBar"></div></div>
 <div class="row"><span>⚡ 冲刺耐力</span><strong id="staminaValue">100%</strong></div><div class="bar"><div id="staminaBar"></div></div><div id="buffText"></div><div id="temperatureStatus"></div></div>
 <div id="alertHUD" hidden></div><div id="bottomHUD"><div id="inventory" class="pixelPanel"><button class="slot" id="slot0"></button><button class="slot" id="slot1"></button><button class="slot" id="slot2"></button></div>
 <button id="notebookBtn" class="pixelPanel"><span class="bookIcon">📒</span>笔记本 N<span id="noteCount">0</span></button></div></div>
@@ -55,7 +55,7 @@ button:hover:not(:disabled){background:#3c6272}button:active:not(:disabled){tran
 // OPERATION: SAVE THE CLASSROOM — HTML5 Canvas 2D
 // 所有素材都由本页绘制。正式美术的替换入口见各 draw 函数。
 const $=id=>document.getElementById(id), canvas=$('game'),ctx=canvas.getContext('2d'),mini=$('minimap'),mc=mini.getContext('2d'),wave=$('wave'),wc=wave.getContext('2d');
-const WORLD_W=2160,WORLD_H=1280,OFFICE_X=1252,PLAYER_R=14,WALK_SPEED=166,RUN_SPEED=273,TEACHER_SPEED=195,PATROL_SPEED=91,FOV_RANGE=285,FOV_HALF=Math.PI*.215,TAU=Math.PI*2;
+const WORLD_W=2160,WORLD_H=1280,OFFICE_X=1252,PLAYER_R=14,WALK_SPEED=166,RUN_SPEED=273,TEACHER_SPEED=213,PATROL_SPEED=132,FOV_RANGE=318,FOV_HALF=Math.PI*.228,TAU=Math.PI*2;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v)),distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),center=r=>({x:r.x+r.w/2,y:r.y+r.h/2}),rect=(x,y,w,h)=>({x,y,w,h});
 const colors={cold:'#78d6ff',normal:'#7ee9ad',warm:'#ffca77',hot:'#ff8376',ink:'#253845',gold:'#ffe18c'};
 const items={
@@ -79,12 +79,22 @@ const officeDoor=rect(1220,728,32,144);
 const windows=Array.from({length:6},(_,i)=>({id:'window'+i,type:'window',x:410+i*75,y:62,w:62,h:47,label:'查看窗户'}));
 const furniture=[];
 function addFurniture(id,type,x,y,w,h,label='',interactive=false){const o={id,type,x,y,w,h,label,interactive};furniture.push(o);return o}
-addFurniture('lectern','lectern',525,185,180,57,'讲台');
-addFurniture('timetable','timetable',756,178,83,85,'查看课程时间表',true);
-addFurniture('ownDesk','ownDesk',544,405,142,66,'拾取外套 Jacket',true);
-addFurniture('oldPanel','oldPanel',405,302,58,76,'检查旧温控面板',true);
-addFurniture('deskA1','desk',95,260,174,55,'A-01');addFurniture('deskA2','desk',107,478,174,55,'A-02');addFurniture('deskA3','desk',100,581,167,50,'A-03');
-addFurniture('deskC1','desk',951,253,176,55,'C-01');addFurniture('deskC2','desk',939,478,176,55,'C-02');addFurniture('deskC3','desk',949,581,176,50,'C-03');
+addFurniture('lectern','lectern',524,157,180,53);
+addFurniture('timetable','timetable',763,151,83,78,'',true);
+addFurniture('oldPanel','oldPanel',44,181,53,72,'',true);
+// 三排座位共用一套坐标，便于按实景调整桌距。
+const seats=[172,386,614,842,1056],rows=[300,456,612];
+for(const [j,y] of rows.entries())for(const [i,x] of seats.entries()){
+ const own=j===1&&i===2;
+ addFurniture(own?'ownDesk':'desk'+j+i,own?'ownDesk':'desk',x-76,y,152,50,'',own);
+}
+addFurniture('grille','vent',128,85,176,69,'',true);
+for(const [id,x,y] of [['fern',1098,126],['fig',100,811],['palm',1040,1105]])addFurniture(id,'plant',x,y,53,55);
+
+
+
+
+
 const vendingMachine=addFurniture('machine','machine',322,1044,157,150,'使用港大免费饮料机',true);
 addFurniture('storage','storage',777,1072,174,83,'使用临时置物台',true);
 addFurniture('officeDesk1','officeDesk',1470,325,420,80,'办公桌 01');addFurniture('officeDesk2','officeDesk',1470,610,420,80,'办公桌 02');
@@ -92,24 +102,53 @@ addFurniture('officeDesk3','hideDesk',1470,895,420,80,'钻到办公桌底',true)
 addFurniture('locker1','locker',1274,155,76,116,'躲进储物柜',true);addFurniture('locker2','locker',2028,745,76,116,'躲进储物柜',true);
 const professorDesk=addFurniture('profDesk','profDesk',1500,1132,237,86,'搜查教授办公桌',true);
 addFurniture('mainPanel','mainPanel',1880,76,174,91,'操作空调总控面板',true);
+// 每件陈设同时参与角色碰撞、视线裁剪及路径规划。
+for(const [type,x,y,w,h] of [
+ ['cooler',1290,590,60,91],['shelf',1268,365,85,96],['shelf',2025,322,73,122],
+ ['copier',1988,589,100,86],['plant',2024,1071,56,58],['plant',1320,1120,55,54],
+ ['officeDesk',1466,125,196,63],['officeDesk',1806,1146,168,65],
+ ['partition',1540,408,38,106],['partition',1770,693,38,102],['partition',1604,827,40,68],
+ ['shelf',1280,922,70,94],['plant',1774,247,49,51],['cooler',2010,906,60,90]
+])addFurniture(type+x+'_'+y,type,x,y,w,h);
 const officeObstacles=furniture.filter(o=>o.x>=OFFICE_X), classroomColliders=[...structuralWalls,...furniture,...windows];
 const NPCS=[
- {id:'cold',name:'Cold Girl',x:236,y:394,shirt:'#608dcf',hair:'#493b55',skin:'#f0c5a6',accent:'#9ce3ff',direction:'right'},
- {id:'hot',name:'Hot Guy',x:1052,y:391,shirt:'#df7952',hair:'#744933',skin:'#e8ad83',accent:'#ffbe80',direction:'left'},
- {id:'coffee',name:'Coffee Lover',x:786,y:548,shirt:'#9b7656',hair:'#3c3030',skin:'#edc2a3',accent:'#f3d199',direction:'left'},
+ {id:'cold',name:'晓晴',x:172,y:539,shirt:'#976481',hair:'#493b55',skin:'#f0c5a6',accent:'#9ce3ff',direction:'up'},
+ {id:'hot',name:'阿朗',x:1056,y:695,shirt:'#478580',hair:'#744933',skin:'#e8ad83',accent:'#ffbe80',direction:'left'},
+ {id:'coffee',name:'柏言',x:842,y:383,shirt:'#70669b',hair:'#3c3030',skin:'#edc2a3',accent:'#f3d199',direction:'up'},
  {id:'ta',name:'助教 TA',x:876,y:800,shirt:'#428c75',hair:'#293c40',skin:'#f2c8a0',accent:'#8de9bf',direction:'down'},
- {id:'prof',name:'教授',x:616,y:306,shirt:'#43567d',hair:'#7d8794',skin:'#e0b28f',accent:'#f3db94',direction:'down'}
+ {id:'prof',name:'教授',x:614,y:251,shirt:'#43567d',hair:'#7d8794',skin:'#e0b28f',accent:'#f3db94',direction:'down'}
 ];
-const patrolRoute=[[1392,209],[1968,209],[1968,505],[1392,505],[1392,805],[1968,805],[1968,1054],[1392,1054]].map(([x,y])=>({x,y}));
-function makeTeacher(){return {x:1392,y:209,angle:0,mode:'patrol',routeIndex:1,lostTime:0,cooldown:0,listenTime:0,listenChecked:false,catchGrace:0,speech:'',speechTime:0,moving:false}}
+const classmates=[
+ [0,0,'可欣','我把今天的日期写成了截止日期。刚刚自己吓自己一跳。','还好还有两周。等一下，是这周日吗？'],
+ [1,0,'子谦','刚刚举手是因为在伸懒腰。现在我要上去分享了。','你觉得我说「同意上一位」能撑多久？'],
+ [2,0,'Mia','这一页投影片我拍了四张，每张都有一颗不一样的后脑勺。','算了，我画下来吧。'],
+ [4,0,'阿瑜','你听到海鸥叫了吗？我刚发现是我的椅子。','嘘，我现在连转身都不敢了。'],
+ [1,1,'小满','我画了只猫，老师走过来，我就给它加了两条坐标轴。','现在它是一张需求曲线。'],
+ [3,1,'家豪','图书馆那本书终于轮到我了。借书证呢？','原来一直夹在我上次借的书里。'],
+ [4,1,'思齐','我们小组有三个 Alex，群里每次点名都像在抽签。','我也叫 Alex。很高兴认识你。'],
+ [0,2,'阿南','今天的笔记写得特别整齐。可惜我带错了本子。','回去再抄一遍算复习吧。'],
+ [1,2,'Jo','我在看晚上那班过海巴士。上次睡醒已经过了三站。','今天我设了两个闹钟。'],
+ [2,2,'一禾','你觉得这个字体大不大？我们组光挑字体就开了两次会。','刚收到消息，决定改回第一版。'],
+ [3,2,'乐文','别踩到我的耳机。刚刚滚到过道了。','哦，在我耳朵上。谢谢你陪我找。']
+];
+classmates.forEach(([col,row,name,first,again],i)=>NPCS.push({id:'peer'+i,name,x:seats[col],y:rows[row]+83,first,again,variant:i%5,shirt:['#517690','#b66651','#59826e','#b79759','#866992','#567590'][i%6],hair:['#3f3543','#775143','#493c36','#252c39'][i%4],skin:['#efbf9f','#d6a178','#f3cfae'][i%3],accent:'#efdfba',direction:['up','left','right','up'][i%4]}));
+// 两人独立计时。外圈经过上下两端，内圈从中间两条过道切入。
+const routes=[
+ [[1403,235],[1944,235],[1944,542],[1944,1060],[1403,1060],[1403,781],[1403,542]],
+ [[1919,833],[1855,833],[1712,804],[1367,777],[1367,553],[1920,553],[1920,202],[1428,202],[1428,548],[1714,549],[1920,553],[1920,1091],[1428,1091],[1428,787],[1715,810],[1919,828]]
+].map(route=>route.map(([x,y])=>({x,y})));
+function makeTeachers(){return routes.map((route,index)=>({route,index,...route[0],angle:index?Math.PI:0,mode:'patrol',routeIndex:1,lostTime:0,cooldown:0,listenTime:0,listenChecked:false,catchGrace:0,speech:'',speechTime:0,moving:false}))}
+const chasing=()=>teachers.some(t=>t.mode==='chase');
+const listener=()=>teachers.find(t=>t.mode==='listen');
+
 function makeState(){return {
- player:{x:614,y:536,direction:'up',moving:false,running:false,walkCycle:0},hp:100,stamina:100,exhausted:false,coldBuff:0,heatBuff:0,
- bag:[null,null,null],selected:0,storage:[],jacketAvailable:true,passAvailable:true,visitedA:false,visitedC:false,
+ player:{x:614,y:539,direction:'up',moving:false,running:false,walkCycle:0},hp:100,stamina:100,exhausted:false,coldBuff:0,heatBuff:0,
+ met:new Set(),bag:[null,null,null],selected:0,storage:[],jacketAvailable:true,passAvailable:true,visitedA:false,visitedC:false,
  clues:{cold:false,hot:false,coffee:false,professor:false,oldPanel:false,windows:false,timetable:false,door:false,pass:false},
  favorite:false,doorUnlocked:false,timeLeft:480,elapsed:0,catches:0,collapses:0,hidden:null,hideEntry:null,oxygen:100,noise:0,breathActive:false,hasExperiencedBreath:false,
  searchProgress:0,searching:false,wrongAttempts:0,passwordOK:false,cardSwiped:false,pin:'',balance:[16,19,29,27],balanceSteps:0,started:false,ended:false,endingName:''
 }}
-let state=makeState(),teacher=makeTeacher();
+let state=makeState(),teachers=makeTeachers();
 // 通用弹窗与操作
 function toast(message,duration=2800){clearTimeout(toastTimer);$('toast').textContent=message;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,duration)}
 function action(label,handler,style='',disabled=false){return {label,handler,style,disabled}}
@@ -126,12 +165,12 @@ function standardClose(label='继续探索'){return action(label,()=>closeModal(
 function simpleMessage(title,text){showModal('message',title,'<div class="box">'+text+'</div>',[standardClose()])}
 function showIntro(){
  showModal('intro','HKU ADMIRALTY CAMPUS',
- '<div class="titleArt"><div class="eyebrow" style="color:#daf4e7">2D PIXEL PUZZLE DEMO</div><h1>OPERATION:<br>SAVE THE CLASSROOM</h1><div style="color:#f8e7b5">港大金钟空调大作战</div></div>'+
- '<div class="climates"><div style="background:#265d83"><strong>16°C</strong>A 区风口</div><div style="background:#2b7057"><strong>20°C</strong>B 区中央</div><div style="background:#a54e36"><strong>29°C</strong>C 区窗边</div><div style="background:#8e713d"><strong>25°C</strong>D 区后门</div></div>'+
- '<p>教室空调失控，还有 <strong class="gold">8 分钟</strong> 就要下课。调查温差、帮助同学、寻找密码，潜入教师办公室，拯救整个班级！</p>'+
+ '<div class="titleArt"><div class="eyebrow" style="color:#daf4e7">PERIOD 02　/　课间暗流</div><h1>OPERATION:<br>SAVE THE CLASSROOM</h1><div style="color:#f8e7b5">港大金钟空调大作战</div></div>'+
+
+ '<p>投影仪嗡嗡响，前排在揉手，后排拿讲义扇风。离下课还有 <strong class="gold">8 分钟</strong>。能让大家安安静静上完这节课吗？</p>'+
  '<div class="guideGrid"><div><kbd>WASD</kbd> / <kbd>方向键</kbd> 移动</div><div><kbd>Shift</kbd> 冲刺</div><div><kbd>E</kbd> 互动 / 躲藏</div><div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 背包</div><div><kbd>N</kbd> 线索笔记本</div><div><kbd>Space</kbd> 屏住呼吸</div></div>'+
- '<div class="box note">🎒 你只有三个背包格。走廊有免费饮料机和临时置物台。<br>👀 留意同学的潜台词、墙上的窗户与课程时间表。<br>⏱ 阅读对话时，下课倒计时仍会继续。</div>',
- [action('▶ 开始上课',()=>{state.started=true;closeModal(true);toast('上课铃响了！先看看自己座位上的外套。',3400)},'primary')],{fixed:true,wide:true});
+ '<div class="box note">走近人物或物件，看到虚线就按 E。<br>背包只有三格。读对话时，下课倒计时也会继续。</div>',
+ [action('▶ 开始上课',()=>{state.started=true;closeModal(true);toast('上课铃响了。有人把窗帘拉开了一点。',3400)},'primary')],{fixed:true,wide:true});
 }
 // 三格背包与临时置物台
 const hasItem=id=>state.bag.includes(id),freeSlot=()=>state.bag.indexOf(null);
@@ -143,7 +182,7 @@ function updateInventory(){
  b.innerHTML='<span class="number">'+(i+1)+'</span><span class="icon">'+(item?item.icon:'·')+'</span><span class="itemName">'+(item?item.name:'空格')+'</span>';
  b.title=item?item.full+'。再次选择可使用或整理。':'空背包格'});
 }
-function inventoryAllowed(){return state.started&&!state.ended&&!state.hidden&&!state.searching&&!state.breathActive&&teacher.mode!=='chase'}
+function inventoryAllowed(){return state.started&&!state.ended&&!state.hidden&&!state.searching&&!state.breathActive&&!chasing()}
 function selectSlot(i){if(modal||!inventoryAllowed())return;if(state.selected===i&&state.bag[i])return openItemMenu(i);state.selected=i;updateInventory();if(state.bag[i])toast('已选中'+items[state.bag[i]].name+'，再次按 '+(i+1)+' 查看操作。',1600)}
 for(let i=0;i<3;i++)$('slot'+i).onclick=()=>selectSlot(i);
 function openItemMenu(i){
@@ -176,10 +215,13 @@ function showStorage(){
 function getZone(x,y){
  if(x>=OFFICE_X)return {id:'office',temp:20,name:'教师办公室',color:colors.normal};
  if(y>=936)return {id:'hall',temp:25,name:'教室外走廊',color:colors.warm};
- if(y>=670)return {id:'D',temp:25,name:'D 区 · 后门',color:colors.warm};
- if(x<394)return {id:'A',temp:16,name:'A 区 · 极寒风口',color:colors.cold};
- if(x>=864)return {id:'C',temp:29,name:'C 区 · 酷热窗边',color:colors.hot};
- return {id:'B',temp:20,name:'B 区 · 舒适中央',color:colors.normal};
+ if(y>756+19*Math.cos(x/146))return {id:'D',temp:25,name:'D 区',color:colors.warm};
+ if(x<315+35*Math.sin(y/157))return {id:'A',temp:16,name:'A 区',color:colors.cold};
+ if(x>930+24*Math.cos(y/110))return {id:'C',temp:29,name:'C 区',color:colors.hot};
+ return {id:'B',temp:20,name:'B 区',color:colors.normal};
+
+
+
 }
 const currentZone=()=>getZone(state.player.x,state.player.y);
 function dangerType(){const z=currentZone().id;if(z==='A'&&!hasItem('jacket')&&state.coldBuff<=0)return 'cold';if(z==='C'&&!hasItem('ice')&&state.heatBuff<=0)return 'hot';return ''}
@@ -188,7 +230,7 @@ function clearStealth(){Object.assign(state,{hidden:null,hideEntry:null,breathAc
 function teleport(x,y){Object.assign(state.player,{x,y,moving:false,running:false,direction:'up'});camera.x=x;camera.y=y;keys.clear()}
 function subtractTime(seconds){state.timeLeft=Math.max(0,state.timeLeft-seconds);if(state.timeLeft<=0){finishGame('chaos','下课铃响了，你还没能拯救教室。');return true}return false}
 function collapse(){
- if(state.ended)return;const reason=dangerType();state.collapses++;state.hp=100;closeModal(true);clearStealth();teacher=makeTeacher();teleport(614,536);
+ if(state.ended)return;const reason=dangerType();state.collapses++;state.hp=100;closeModal(true);clearStealth();teachers=makeTeachers();teleport(614,539);
  if(!subtractTime(20))toast((reason==='hot'?'🥵 你在窗边热晕了！':'🥶 你在风口冻僵了！')+'同学把你扶回中央区。时间 -20 秒。',4200);
 }
 function updateSurvival(dt){
@@ -201,19 +243,26 @@ function updateSurvival(dt){
 function objective(){
  const c=state.clues;
  if(state.breathActive)return '🤫 按住空格！坚持到老师离开。';
- if(teacher.mode==='chase')return '🚨 按 Shift 冲刺！绕桌摆脱视线 3 秒，或趁死角躲藏。';
+ if(chasing())return '🚨 按 Shift 冲刺！绕桌摆脱视线 3 秒，或趁死角躲藏。';
  if(state.hidden)return '你已藏好。注意老师的脚步，按 E 可以离开。';
  if(state.passwordOK&&state.cardSwiped)return '完成四区温度平衡，让每个区域都达到 21～24°C。';
- if(hasItem('pass'))return '前往办公室右上方的总控面板，输入密码并刷卡。';
- if(state.storage.includes('pass'))return '你的控制卡寄存在走廊置物台，记得取回。';
- if(currentZone().id==='office')return '避开巡逻老师。教授办公桌位于办公室下方，按 E 搜查。';
- if(!c.cold&&state.jacketAvailable)return '调查自己的座位。那里似乎挂着一件厚外套。';
- if(!c.cold)return '了解左侧出风口同学的困扰。';
- if(!c.hot)return '调查右侧酷热窗边。走廊免费饮料机也许能派上用场。';
- if(!c.coffee)return '中央区的 Coffee Lover 似乎知道一个秘密。';
- if(!c.windows||!c.timetable)return '检查教室上方的窗户和讲台旁的时间表，完成密码推理。';
- if(!state.doorUnlocked)return '寻找 D 区后门附近的助教 TA，取得办公室权限。';
- return '办公室门禁已解除。穿过 D 区右侧的门，寻找控制卡和总控面板。';
+ if(state.storage.includes('pass'))return '那张卡还放在走廊。';
+ if(hasItem('pass'))return '卡片背面印着一个小小的风扇。';
+ if(currentZone().id==='office')return '两串脚步声。留意它们交错的时机。';
+ if(!c.cold&&!c.hot&&!c.coffee)return '同一间教室，大家的感受怎么差这么多？';
+ if(!c.cold||!c.hot)return '有人似乎听过另一半的故事。';
+ if(!c.windows||!c.timetable)return '核对听来的说法。';
+ if(!state.doorUnlocked)return '谁能替你开门呢？';
+ return '赶在下课前让空调恢复正常。';
+
+
+
+
+
+
+
+
+
 }
 function updateHUD(){
  const z=currentZone(),r=dangerType();$('temperature').textContent=z.temp+'°C';$('temperature').style.color=$('zoneName').style.color=z.color;$('zoneName').textContent=z.name;
@@ -222,7 +271,7 @@ function updateHUD(){
  const buffs=[];if(hasItem('jacket'))buffs.push('🧥 外套抗寒');if(hasItem('ice'))buffs.push('🧊 携带冰饮防暑');if(state.coldBuff>0)buffs.push('🔥 抗寒 '+Math.ceil(state.coldBuff)+'s');if(state.heatBuff>0)buffs.push('❄ 散热 '+Math.ceil(state.heatBuff)+'s');
  $('buffText').textContent=buffs.join(' · ')||'✨ 暂无温度保护';$('temperatureStatus').textContent=r==='cold'?'❄ 正在受冻！HP 持续下降':r==='hot'?'☀ 正在过热！HP 持续下降':z.id==='B'?'舒适环境 · 恢复 HP':'✓ 当前体感安全';$('temperatureStatus').style.color=colors[r]||colors.normal;
  $('timer').textContent=formatTime(state.timeLeft);$('timer').classList.toggle('urgent',state.timeLeft<=60&&!state.ended);$('objective').textContent='🎯 '+objective();$('noteCount').textContent=Object.values(state.clues).filter(Boolean).length;updateInventory();
- const alert=$('alertHUD');alert.hidden=state.ended||!(teacher.mode==='chase'||state.hidden&&!state.breathActive);alert.textContent=teacher.mode==='chase'?(teacher.lostTime>0?'🚨 脱离视线 '+teacher.lostTime.toFixed(1)+' / 3 秒':'🚨 被发现了！SHIFT 冲刺'):'🤫 已隐藏 · E 离开';
+ const alert=$('alertHUD'),active=teachers.filter(t=>t.mode==='chase'),lost=Math.min(...active.map(t=>t.lostTime));alert.hidden=state.ended||!(active.length||state.hidden&&!state.breathActive);alert.textContent=active.length?(lost>0?'🚨 脱离视线 '+lost.toFixed(1)+' / 3 秒':'🚨 '+active.length+' 人追赶 · SHIFT 冲刺'):'🤫 已隐藏 · E 离开';
 }
 // 平滑移动与圆形碰撞
 function distanceToBox(p,b){return Math.hypot(p.x-clamp(p.x,b.x,b.x+b.w),p.y-clamp(p.y,b.y,b.y+b.h))}
@@ -248,92 +297,103 @@ function updateCamera(dt){const w=Math.min(screenW/zoom*.27,WORLD_W/2),h=Math.mi
 function nearestInteraction(){
  const p=state.player;if(state.hidden)return {id:'exitHide',label:'离开藏身处',type:'exitHide'};
  let best=null,min=Infinity;function consider(o,d,limit){if(d<=limit&&d<min){best=o;min=d}}
- if(p.x<1220&&p.y<920){for(const n of NPCS)consider({id:n.id,type:'npc',label:'与 '+n.name+' 对话'},distance(p,n),87);for(const w of windows)consider(w,distanceToBox(p,w),78)}
- for(const o of furniture){if(!o.interactive||(o.x>=OFFICE_X)!==(p.x>=OFFICE_X))continue;if((o.type==='machine'||o.type==='storage')&&p.y<936)continue;if(o.type==='ownDesk'&&!state.jacketAvailable||o.type==='profDesk'&&!state.passAvailable)continue;consider(o,distanceToBox(p,o),72)}
- if(p.y>680&&p.y<920)consider({id:'door',type:'door',label:state.doorUnlocked?'查看办公室门禁状态':'检查办公室门禁'},distanceToBox(p,officeDoor),72);
+ if(p.x<1220&&p.y<920){for(const n of NPCS)consider({id:n.id,type:'npc',x:n.x-19,y:n.y-43,w:38,h:63},distance(p,n)-16,62);for(const w of windows)consider(w,distanceToBox(p,w),57)}
+ for(const o of furniture){if(!o.interactive||(o.x>=OFFICE_X)!==(p.x>=OFFICE_X))continue;if((o.type==='machine'||o.type==='storage')&&p.y<936)continue;if(o.type==='ownDesk'&&!state.jacketAvailable||o.type==='profDesk'&&!state.passAvailable)continue;consider(o,distanceToBox(p,o),o.type==='ownDesk'?48:58)}
+ if(p.y>680&&p.y<920)consider({...officeDoor,id:'door',type:'door',label:state.doorUnlocked?'查看办公室门禁状态':'检查办公室门禁'},distanceToBox(p,officeDoor),53);
  return best;
 }
 const hideTarget=o=>o.type==='locker'||o.type==='hideDesk';
-function updateInteractionPrompt(){const target=modal||!state.started||state.ended||state.searching||state.breathActive?null:nearestInteraction();$('prompt').hidden=!target||teacher.mode==='chase'&&!hideTarget(target);if(target)$('prompt').textContent='[E] '+target.label}
+function updateInteractionPrompt(){const target=modal||!state.started||state.ended||state.searching||state.breathActive?null:nearestInteraction();$('prompt').hidden=!target||chasing()&&!hideTarget(target);if(target)$('prompt').textContent=target.type==='exitHide'?'[E] 离开':'[E] 互动'}
 function interact(){
  if(modal||!state.started||state.ended)return;if(state.hidden)return exitHiding();
  if(state.searching){state.searching=false;state.searchProgress=0;$('searchBox').hidden=true;return toast('已取消搜查。',1300)}
- const o=nearestInteraction();if(!o)return toast('附近没有可互动的物品。',1300);if(teacher.mode==='chase'&&!hideTarget(o))return toast('先甩开巡逻老师！',1500);
+ const o=nearestInteraction();if(!o)return toast('附近没有可互动的物品。',1300);if(chasing()&&!hideTarget(o))return toast('先甩开巡逻老师！',1500);
  switch(o.type){
  case 'npc':talk(o.id);break;case 'ownDesk':pickupJacket();break;case 'machine':showMachine();break;case 'storage':showStorage();break;
  case 'window':inspectWindows();break;case 'timetable':inspectTimetable();break;
+ case 'vent':simpleMessage('风声','把手掌凑过去，纸角立刻卷了起来。格栅的旋钮已经拧到底了。');break;
  case 'oldPanel':state.clues.oldPanel=true;simpleMessage('⚠ 旧温控面板','面板没有任何反应。你检查了旁边的接线，发现这里早已断电。<br><br>真正的控制设备似乎在别处。');break;
- case 'door':if(!state.doorUnlocked)simpleMessage('🔒 教师办公室','门禁亮起红灯。屏幕上写着「仅限教职员或已获 TA 授权的学生进入」。');else simpleMessage('🔓 门禁已开启','助教授权有效。你可以直接穿过门洞进入教师办公室。');break;
+ case 'door':if(!state.doorUnlocked)simpleMessage('🔒 教师办公室','门禁亮起红灯。屏幕上写着「教职员专用 · 访客请由当堂助教登记」。');else simpleMessage('🔓 门禁已开启','助教授权有效。你可以直接穿过门洞进入教师办公室。');break;
  case 'locker':case 'hideDesk':enterHiding(o);break;case 'profDesk':startSearch();break;case 'mainPanel':openMainPanel();break;
  }updateHUD();
 }
 // 环境线索与笔记本
 function inspectWindows(){
  state.clues.windows=true;const icons=windows.map((_,i)=>'<div style="background:#82c9e3;border:3px solid #e8f0e8;padding:13px 3px;color:#163f5b;text-align:center;font-weight:bold;box-shadow:inset 0 0 0 3px #558ca7">'+(i+1)+'</div>').join('');
- showModal('windows','🪟 教室窗户调查','<p>你从左到右仔细数了一遍教室墙上的窗户。</p><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:17px 0">'+icons+'</div><div class="box">教室共有 <strong class="gold">6 扇窗户</strong>。<br>'+(state.clues.cold?'结合 Cold Girl 的线索，两位数应写作 <strong class="green">06</strong>。':'这个数量会有什么意义呢？')+'</div><p class="note">已自动记录到线索笔记本。</p>',[standardClose()]);
+ showModal('windows','🪟 教室窗户调查','<p>你从左到右仔细数了一遍教室墙上的窗户。</p><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:17px 0">'+icons+'</div><div class="box">教室共有 <strong class="gold">6 扇窗户</strong>。<br>'+(state.clues.cold?'结合 晓晴 的线索，两位数应写作 <strong class="green">06</strong>。':'这个数量会有什么意义呢？')+'</div><p class="note">已自动记录到线索笔记本。</p>',[standardClose()]);
 }
 function inspectTimetable(){
  state.clues.timetable=true;
- showModal('timetable','📅 HKU 课程时间表','<table class="timetable"><thead><tr><th>课程</th><th>开始时间</th><th>结束时间</th></tr></thead><tbody><tr><td>Marketing</td><td>09:00</td><td>11:00</td></tr><tr><td>Consumer Behaviour</td><td>11:00</td><td>13:00</td></tr><tr><td>Data Analytics</td><td>14:00</td><td>16:00</td></tr><tr class="gold"><td>Space Management</td><td>16:00</td><td>18:00</td></tr></tbody></table><div class="box">最晚一节课的结束时间为 <strong class="gold">18:00</strong>。'+(state.clues.hot?'<br>结合 Hot Guy 的线索，最后两位应为 <strong class="green">18</strong>。':'')+'</div><p class="note">已自动记录到线索笔记本。</p>',[standardClose()]);
+ showModal('timetable','📅 HKU 课程时间表','<table class="timetable"><thead><tr><th>课程</th><th>开始时间</th><th>结束时间</th></tr></thead><tbody><tr><td>Marketing</td><td>09:00</td><td>11:00</td></tr><tr><td>Consumer Behaviour</td><td>11:00</td><td>13:00</td></tr><tr><td>Data Analytics</td><td>14:00</td><td>16:00</td></tr><tr class="gold"><td>Space Management</td><td>16:00</td><td>18:00</td></tr></tbody></table><div class="box">最晚一节课的结束时间为 <strong class="gold">18:00</strong>。'+(state.clues.hot?'<br>结合 阿朗 的线索，最后两位应为 <strong class="green">18</strong>。':'')+'</div><p class="note">已自动记录到线索笔记本。</p>',[standardClose()]);
 }
 function showNotebook(){
  if(modal==='notebook')return closeModal();if(modal||!inventoryAllowed())return;
  const c=state.clues,first=c.cold&&c.windows?'06':'??',last=c.hot&&c.timetable?'18':'??';
  const entries=[
- [c.cold,'Cold Girl：密码前两位等于教室窗户总数，以两位数表示。','帮助出风口下的 Cold Girl。'],
- [c.hot,'Hot Guy：密码后两位等于课表中最晚的结束整点。','了解靠窗的 Hot Guy 的烦恼。'],
- [c.coffee,'Coffee Lover：真总控与教授控制卡在教师办公室。','中央区有位特别困的同学。'],
- [c.professor,'教授：控制卡放在隔壁办公室自己的桌上。','和讲台旁的教授聊一聊。'],
- [c.windows,'环境调查：教室里一共有 6 扇窗户。','检查教室墙上的窗户。'],
- [c.timetable,'环境调查：课程时间表最晚结束于 18:00。','调查讲台旁的课程时间表。'],
- [c.oldPanel,'旧温控面板已断电。','检查教室墙边的旧温控面板。'],
- [c.door,'TA 已授予教师办公室门禁权限。','找助教核对教室温差。'],
- [c.pass,'已在教授办公桌发现空调控制卡。','调查教授办公桌。']];
- showModal('notebook','📒 调查笔记本','<div class="row"><strong class="gold">已发现线索</strong><span>'+Object.values(c).filter(Boolean).length+' / 9</span></div>'+entries.map(([done,a,b])=>'<div class="clue '+(done?'done':'')+'">'+(done?'✓ '+a:'□ '+b)+'</div>').join('')+
- '<div class="box" style="text-align:center"><div class="eyebrow">PASSWORD INFERENCE</div><div style="font-size:35px;color:#ffdf87;letter-spacing:9px;margin:8px 0">'+first+last+'</div><div class="note">完成对应 NPC 线索和环境调查后自动填入。</div></div><div class="box">办公室权限：'+(state.doorUnlocked?'✅ 已取得':'🔒 未取得')+'<br>教授好感：'+(state.favorite?'🌟 已点亮':'尚未点亮')+'<br>被抓次数：'+state.catches+'<br>置物台寄存：'+state.storage.length+' 件</div><p class="note">快捷键：WASD / 方向键移动，Shift 冲刺，E 互动，1 / 2 / 3 选择道具，N 关闭笔记本，Space 屏息。</p>',[standardClose('关闭笔记本 [N]')],{wide:true});
+ [c.cold,'晓晴：密码前两位等于教室窗户总数，以两位数表示。'],
+ [c.hot,'阿朗：密码后两位等于课表中最晚的结束整点。'],
+ [c.coffee,'柏言：真总控与教授控制卡在教师办公室。'],
+ [c.professor,'教授：控制卡放在隔壁办公室自己的桌上。'],
+ [c.windows,'环境调查：教室里一共有 6 扇窗户。'],
+ [c.timetable,'环境调查：课程时间表最晚结束于 18:00。'],
+ [c.oldPanel,'旧温控面板已断电。'],
+ [c.door,'TA 已授予教师办公室门禁权限。'],
+ [c.pass,'已在教授办公桌发现空调控制卡。']];
+ showModal('notebook','📒 调查笔记本','<div class="row"><strong class="gold">已发现线索</strong><span>'+Object.values(c).filter(Boolean).length+' / 9</span></div>'+(entries.filter(([done])=>done).map(([,a])=>'<div class="clue done">✓ '+a+'</div>').join('')||'<p class="note">这一页还是空白。听来的消息和现场发现会记在这里。</p>')+
+ '<div class="box" style="text-align:center"><div class="eyebrow">PASSWORD INFERENCE</div><div style="font-size:35px;color:#ffdf87;letter-spacing:9px;margin:8px 0">'+first+last+'</div><div class="note">完成对应 NPC 线索和环境调查后自动填入。</div></div><div class="box">办公室权限：'+(state.doorUnlocked?'✅ 已取得':'🔒 未取得')+'<br>'+(state.favorite?'🌟 教授记住了你的咖啡。<br>':'')+'被抓次数：'+state.catches+'<br>置物台寄存：'+state.storage.length+' 件</div><p class="note">快捷键：WASD / 方向键移动，Shift 冲刺，E 互动，1 / 2 / 3 选择道具，N 关闭笔记本，Space 屏息。</p>',[standardClose('关闭笔记本 [N]')],{wide:true});
 }
 $('notebookBtn').onclick=showNotebook;
-// 五位角色的道具分支对话
+// 交谈与物品交换。普通同学再聊时会接着上一次的话题。
 function dialogue(id,text,actions=[]){
  const npc=NPCS.find(n=>n.id===id);
  showModal('dialogue',npc.name,'<div class="dialogueLayout"><canvas id="portrait" width="108" height="108"></canvas><div id="speechText" class="speech"></div></div>',actions.length?actions:[standardClose('知道了')],{wide:true});
  $('modalTitle').style.color=npc.accent;$('speechText').textContent=text;drawPortrait(npc);updateHUD();
 }
-function talk(id){({cold:talkCold,hot:talkHot,coffee:talkCoffee,ta:talkTA,prof:talkProfessor})[id]()}
+function talk(id){
+ const n=NPCS.find(o=>o.id===id),repeat=state.met.has(id);state.met.add(id);
+ if(n.first)return dialogue(id,repeat?n.again:n.first);
+ ({cold:talkCold,hot:talkHot,coffee:talkCoffee,ta:talkTA,prof:talkProfessor})[id]()
+}
 function record(id,text,msg){state.clues[id]=true;dialogue(id,text,[action('记入笔记本',()=>{closeModal();toast('📒 新线索：'+msg)},'primary')])}
 function talkCold(){
- if(state.clues.cold)return dialogue('cold','有外套真好……终于不用靠发抖来维持体温了。\n\n记住，前半段密码和教室的窗户总数有关，写成两位数哦。');
- if(!hasItem('jacket'))return dialogue('cold','阿嚏……风口底下简直像北极。\n\n刚进教室时，好像瞥见中间排某张椅背上挂着件挺厚实的衣服……冻得脑子都转不动了。');
- dialogue('cold','咦，你身上这件 HKU 外套看起来好暖和……我已经冷得快要听不清教授讲话了。',[
- action('🧥 把外套借给她',()=>{if(!removeItem('jacket'))return;state.coldBuff=Math.max(state.coldBuff,60);record('cold','太感谢了！这片暖宝宝送给你。\n\n密码前两位我记不清数字，但我记得，正好等于这间教室里的窗户总数。要写成两位数，你抬头数数看！','前两位 = 窗户总数。获得 60 秒抗寒保护！')},'primary'),action('先留着',()=>closeModal())]);
+ if(state.clues.cold)return dialogue('cold','这下笔画总算不抖了。对了，开头那一对数，记得给每一扇窗都留个位置。');
+ if(!hasItem('jacket'))return dialogue('cold','你看我这行字，像不像心电图？刚才把两只手都缩进袖口里，笔就掉了。');
+ dialogue('cold','我刚还想，谁会在香港这种天气带两层衣服出门。现在有点羡慕了。',[
+ action('🧥 把外套借给她',()=>{if(!removeItem('jacket'))return;state.coldBuff=Math.max(state.coldBuff,60);record('cold','借我披一节课就好。这片暖宝宝给你。上次师傅改密码，抬头把墙上那一排窗逐扇点过去，说开头得占两格，空着的那格补个零。','窗户与开头两格 · 暖宝宝生效 60 秒')},'primary'),action('先留着',()=>closeModal())]);
 }
 function talkHot(){
- if(state.clues.hot)return dialogue('hot','这杯冻柠茶把我的灵魂救回来了。\n\n后半段密码和讲台旁课程表上最晚结束的那一节课有关，别忘了。');
- if(!hasItem('ice'))return dialogue('hot','呼……这边晒得我都快蒸发了！\n\n要是现在能灌一口带冰块的东西该多好……教室门外的走廊，是不是有台免费的机器？');
- dialogue('hot','等等！你手里那杯冻柠茶……杯壁上的水珠都在向我招手。',[
- action('🧊 递给他冰饮',()=>{if(!removeItem('ice'))return;state.heatBuff=Math.max(state.heatBuff,12);record('hot','啊——这才是活着的感觉！\n\n后两位密码，物业大叔以前提过，设的是讲台旁课程时间表里最晚那节课结束的整点时间。你去瞄一眼！','后两位 = 课表最晚结束整点。')},'primary'),action('我也很热，先留着',()=>closeModal())]);
+ if(state.clues.hot)return dialogue('hot','最后一堂课结束，保安就会来催人。每次都是那个钟点。');
+ if(!hasItem('ice'))return dialogue('hot','我把这张讲义折了又折，扇出来的风还是烫的。隔壁杯子里叮叮当当的声音，听着倒是很凉快。');
+ dialogue('hot','你杯子底下那一圈水，刚好够我在桌上画个游泳池。',[
+ action('🧊 递给他冰饮',()=>{if(!removeItem('ice'))return;state.heatBuff=Math.max(state.heatBuff,12);record('hot','哈，冰块还没化。上次我在这儿自习，听师傅念叨过密码的尾数。他指着课程表说，每天最后一拨人离开的那个钟点，照二十四小时制写。','最后离场的钟点')},'primary'),action('我也很热，先留着',()=>closeModal())]);
 }
 function talkCoffee(){
- if(state.clues.coffee)return dialogue('coffee','秘密已经告诉你啦！教室里的旧面板没用，真正的控制设备在隔壁办公室最里面。');
- if(!hasItem('hot'))return dialogue('coffee','哈欠……大家都在抢冰的，我可受不了喝凉的。\n\n这会儿困得要命，手里要是有杯冒热气的咖啡提提神，我就把刚才撞见的大秘密告诉你。');
- dialogue('coffee','这个香味……是热咖啡吗？我感觉自己沉睡的大脑就快重新开机了。',[
- action('☕ 递给他热饮',()=>{if(removeItem('hot'))record('coffee','呼，终于清醒了！\n\n教室墙上的旧面板早就断电了。真正的空调总控，在隔壁教师办公室最里面！教授好像也把控制卡带进办公室了。','真总控与控制卡在教师办公室。')},'primary'),action('还是算了',()=>closeModal())]);
+ if(state.clues.coffee)return dialogue('coffee','上星期维修师傅在隔壁忙了一下午，回来连这边的开关都没碰。');
+ if(!hasItem('hot'))return dialogue('coffee','刚才一闭眼，笔就从第一行一直划到了页脚。楼下那家烘豆铺今天怎么没飘香上来……');
+ dialogue('coffee','嗯？这股焦糖味……我还以为自己已经睡到楼下那家店了。',[
+ action('☕ 递给他热饮',()=>{if(removeItem('hot'))record('coffee','想起来了。那天师傅拔了这边的线，说从此只认隔壁那台亮绿灯的。教授拿着一张印着风扇的卡跟了进去。','隔壁的绿灯和控制卡')},'primary'),action('还是算了',()=>closeModal())]);
 }
 function talkTA(){
- if(state.doorUnlocked)return dialogue('ta','门禁权限已经给你了。\n\n办公室里有值班老师巡逻。绕桌子、利用柜子和桌底躲藏。看到问号的时候，记得按住空格屏息！');
- if(!state.visitedA||!state.visitedC)return dialogue('ta','想去教师办公室？门禁权限我倒是有……\n\n但教授让我核对的教室冷热区域统计还没做完。等你把教室左右两边都摸清楚，再来找我吧！',[
- action('看看调查进度',()=>simpleMessage('教室微气候调查','左侧 A 区：'+(state.visitedA?'✅ 已到访':'尚未到访')+'<br>右侧 C 区：'+(state.visitedC?'✅ 已到访':'尚未到访')+'<br><br>亲自进入两个区域后，再回到助教这里。')),standardClose('我去看看')]);
- dialogue('ta','你看起来已经把教室转了一圈。来帮我核对两个简单的问题吧。\n\n第一题：教室里哪个区域最冷？',[action('A 区 · 出风口',quizSecond,'primary'),action('B 区 · 中央',quizWrong),action('C 区 · 窗边',quizWrong)]);
+ if(state.doorUnlocked)return dialogue('ta','已经登记过了。里面那两位，一位习惯绕外圈，一位老在桌子中间穿。');
+ if(!state.visitedA||!state.visitedC)return dialogue('ta','这份报修单可真难填。两边交上来的意见刚好相反，我总不能只坐在中间替他们写吧？');
+ dialogue('ta','你刚才从两边都走过来了吧？报修单上那句「手指僵得写不了字」，你觉得是哪边交的？',[action('后门附近',quizWrong),action('面向讲台的左手边',quizSecond),action('面向讲台的右手边',quizWrong)]);
 }
-function quizWrong(){dialogue('ta','嗯？这和我的温度记录不太一样。再仔细想一想，每个区域的温度都显示在右上角哦。',[action('重新回答',talkTA,'primary'),action('再去调查',()=>closeModal())])}
-function quizSecond(){dialogue('ta','第一题正确！\n\n第二题：哪个区域最热，一到下午就像烤箱一样？',[action('A 区 · 出风口',quizWrong),action('C 区 · 窗边',grantAccess,'primary'),action('D 区 · 后门',quizWrong)])}
-function grantAccess(){state.doorUnlocked=state.clues.door=true;dialogue('ta','全部正确！我已经为你开通办公室门禁权限了。\n\n里面现在有其他值班老师在巡逻，千万别被看见。躲进柜子时记得按住空格屏住呼吸！',[action('🔓 接受办公室权限',()=>{closeModal();toast('教师办公室门禁已开启！权限不占用背包格。')},'primary')])}
+function quizWrong(){dialogue('ta','奇怪，和我手里的记录对不上。要再想一想吗？',[action('再核对一次',talkTA),standardClose('我再走一圈')])}
+function quizSecond(){dialogue('ta','还有一张背面全是折痕，像是拿来扇过风。哪边最可能用得上？',[action('中间几排',quizWrong),action('左边那列',quizWrong),action('右边那列',grantAccess)])}
+function grantAccess(){state.doorUnlocked=state.clues.door=true;dialogue('ta','这就对上了。替我把报修单送进去吧，我把你的名字加到访客名单上。里面两位老师在轮班，听到一点动静就会停下来。',[action('收好报修单',()=>{closeModal();toast('门边的小灯变绿了。')},'primary')])}
+
+
+
+
+
+
+
 function talkProfessor(){
  state.clues.professor=true;
  if(state.favorite)return dialogue('prof','这杯咖啡很好喝。看来你不仅关心同学，也很关心教授的精神状态。\n\n不过，控制卡还是在隔壁办公室我的桌上。');
  const actions=[];
- if(hasItem('hot'))actions.push(action('☕ 请教授喝热咖啡',()=>{if(!removeItem('hot'))return;state.favorite=true;dialogue('prof','哦？居然还记得给我带咖啡。很有心嘛！我记住你了。\n\n至于空调的事情……希望你能找到一个让所有同学都满意的方案。',[action('谢谢教授！',()=>{closeModal();toast("🌟 隐藏好感已点亮：Professor's Favorite！")},'primary')])},'primary'));
- actions.push(standardClose('明白了'));dialogue('prof','为了维持教学秩序，我不能直接把空调控制卡借给学生。\n\n而且，我今天早上已经把它放在隔壁办公室自己的办公桌里了。现在还得继续上课呢。',actions);
+ if(hasItem('hot'))actions.push(action('☕ 请教授喝热咖啡',()=>{if(!removeItem('hot'))return;state.favorite=true;dialogue('prof','哦？居然还记得给我带咖啡。很有心嘛！我记住你了。\n\n至于空调的事情……希望你能找到一个让所有同学都满意的方案。',[action('谢谢教授！',()=>{closeModal();toast("教授在点名册上画了一颗星。")},'primary')])},'primary'));
+ actions.push(standardClose('明白了'));dialogue('prof','借卡？还在上课呢。再说，我隔壁办公桌上放讲义的那个抽屉……咳，出了这间教室的事，下课再谈。',actions);
 }
 // 办公室视野遮挡和路径规划。线段与扩展矩形求交。
 function segmentBoxHit(a,b,box,padding=0){
@@ -346,7 +406,7 @@ function segmentBoxHit(a,b,box,padding=0){
  return clamp(low,0,1);
 }
 function clearLine(a,b,padding=0){for(const o of officeObstacles)if(segmentBoxHit(a,b,o,padding)!==null)return false;return true}
-function teacherSeesPlayer(){
+function teacherSeesPlayer(teacher){
  const p=state.player;if(p.x<OFFICE_X||state.hidden)return false;
  const dx=p.x-teacher.x,dy=p.y-teacher.y,d=Math.hypot(dx,dy);if(d>FOV_RANGE||!clearLine(teacher,p))return false;
  return d<42||(Math.cos(teacher.angle)*dx+Math.sin(teacher.angle)*dy)/Math.max(.001,d)>=Math.cos(FOV_HALF);
@@ -354,7 +414,7 @@ function teacherSeesPlayer(){
 const navNodes=[];
 function teacherPointValid(p){return p.x>=OFFICE_X+12&&p.x<=2108&&p.y>=72&&p.y<=1228&&!officeObstacles.some(b=>p.x>=b.x-12&&p.x<=b.x+b.w+12&&p.y>=b.y-12&&p.y<=b.y+b.h+12)}
 for(const b of officeObstacles)for(const x of [b.x-20,b.x+b.w+20])for(const y of [b.y-20,b.y+b.h+20])if(teacherPointValid({x,y}))navNodes.push({x,y});
-navNodes.push(...patrolRoute);
+navNodes.push(...routes.flat());
 const graph=navNodes.map(()=>[]);
 for(let i=0;i<navNodes.length;i++)for(let j=i+1;j<navNodes.length;j++)if(clearLine(navNodes[i],navNodes[j],11)){
  const cost=distance(navNodes[i],navNodes[j]);graph[i].push({index:j,cost});graph[j].push({index:i,cost});
@@ -373,88 +433,95 @@ function nextWaypoint(start,goal){
  }
  if(bestIndex<0)return null;let i=bestIndex;for(let k=0;k<n&&previous[i]>=0;k++)i=previous[i];return navNodes[i];
 }
-function moveTeacherToward(goal,speed,dt){
+function moveTeacherToward(teacher,goal,speed,dt){
  const pt=nextWaypoint(teacher,goal);if(!pt){teacher.moving=false;return}
  const dx=pt.x-teacher.x,dy=pt.y-teacher.y,d=Math.hypot(dx,dy);if(d<.001){teacher.moving=false;return}
  teacher.angle=Math.atan2(dy,dx);const step=Math.min(speed*dt,d);
  teacher.x=clamp(teacher.x+dx/d*step,OFFICE_X+12,2108);teacher.y=clamp(teacher.y+dy/d*step,72,1228);teacher.moving=true;
 }
-function resumePatrol(){
+function resumePatrol(teacher){const patrolRoute=teacher.route;
  Object.assign(teacher,{mode:'patrol',lostTime:0,listenTime:0,listenChecked:false,cooldown:2.3});let nearest=0,min=Infinity;
  patrolRoute.forEach((p,i)=>{const d=distance(teacher,p);if(d<min){min=d;nearest=i}});teacher.routeIndex=(nearest+1)%patrolRoute.length;
 }
-function startChase(grace=0){
- if(state.ended)return;clearStealth();Object.assign(teacher,{mode:'chase',lostTime:0,catchGrace:grace,speech:'',speechTime:0,angle:Math.atan2(state.player.y-teacher.y,state.player.x-teacher.x)});toast('🚨 被发现了！绕桌逃跑，按 Shift 冲刺！',1900);
+function startChase(teacher,grace=0){
+ if(state.ended)return;clearStealth();Object.assign(teacher,{lastSeen:{x:state.player.x,y:state.player.y},mode:'chase',lostTime:0,catchGrace:grace,speech:'',speechTime:0,angle:Math.atan2(state.player.y-teacher.y,state.player.x-teacher.x)});toast('🚨 被发现了！绕桌逃跑，按 Shift 冲刺！',1900);
 }
 function caught(){
- state.catches++;clearStealth();closeModal(true);teleport(1110,801);teacher=makeTeacher();if(subtractTime(30))return;
+ state.catches++;clearStealth();closeModal(true);teleport(1110,801);teachers=makeTeachers();if(subtractTime(30))return;
  showModal('caught','🚨 值班老师','<div class="box" style="font-size:18px">“同学！上课期间怎么跑进办公室了？”</div><p>你被礼貌地送回办公室门口。<strong class="red">倒计时扣除 30 秒。</strong></p><p class="note">已收集的道具、门禁权限与线索全部保留。可以利用办公桌、储物柜和视野死角重新挑战。</p><p>本局被抓次数：'+state.catches+'</p>',[standardClose('重新潜入')]);
 }
 // 藏身、倾听和呼吸
 function enterHiding(target){
- if(teacherSeesPlayer()&&teacher.cooldown<=0){startChase(.35);return toast('老师看见你钻进去了！先绕到视野死角。',2200)}
- const escaping=teacher.mode==='chase';state.hidden=target;state.hideEntry={x:state.player.x,y:state.player.y};state.player.moving=state.player.running=false;
+ const witness=teachers.find(t=>t.cooldown<=0&&teacherSeesPlayer(t));if(witness){if(witness.mode!=='chase')startChase(witness,.3);return toast('有人正看着你！先绕到掩体背后。',1700)}
+ const escaping=chasing();state.hidden=target;state.hideEntry={x:state.player.x,y:state.player.y};state.player.moving=state.player.running=false;
  state.oxygen=100;state.noise=0;state.breathActive=false;keys.clear();
- if(escaping){resumePatrol();teacher.cooldown=1.1;toast('成功利用视野死角躲藏，暂时甩开了老师！')}else toast('🤫 已进入藏身处。留意老师是否停下来倾听。',2200);teacher.listenChecked=false;
+ for(const t of teachers){if(t.mode==='chase'){resumePatrol(t);t.cooldown=1.1}t.listenChecked=false}
+ toast(escaping?'暂时甩开了追兵。':'🤫 留意靠近的脚步声。',1800);
 }
 function exitHiding(){
  if(!state.hidden)return;const listening=state.breathActive;if(state.hideEntry)Object.assign(state.player,state.hideEntry);clearStealth();keys.clear();
- if(listening){startChase(.35);toast('你在老师倾听时突然钻了出来！',2000)}else toast('已离开藏身处。',1200);
+ if(listening){startChase(listener(),.35);toast('你在老师倾听时突然钻了出来！',2000)}else toast('已离开藏身处。',1200);
 }
-function beginListening(){
+function beginListening(teacher){
  if(!state.hidden||state.breathActive)return;teacher.mode='listen';teacher.listenTime=0;teacher.moving=false;state.breathActive=true;state.oxygen=100;state.noise=0;
  const c=center(state.hidden);teacher.angle=Math.atan2(c.y-teacher.y,c.x-teacher.x);$('breathPanel').hidden=false;$('toast').hidden=true;updateBreathUI();
 }
-function failBreath(reason){startChase(.65);toast(reason,2400)}
-function succeedBreath(){
- state.breathActive=false;state.noise=0;$('breathPanel').hidden=true;resumePatrol();teacher.angle+=Math.PI;teacher.cooldown=4.6;teacher.speech='难道听错了？';teacher.speechTime=2.8;teacher.listenChecked=true;
+function failBreath(reason){startChase(listener(),.65);toast(reason,2400)}
+function succeedBreath(teacher){const patrolRoute=teacher.route;
+ state.breathActive=false;state.noise=0;$('breathPanel').hidden=true;resumePatrol(teacher);teacher.angle+=Math.PI;teacher.cooldown=4.6;teacher.speech='难道听错了？';teacher.speechTime=2.8;teacher.listenChecked=true;
  const c=center(state.hidden);let best=-Infinity;patrolRoute.forEach((pt,i)=>{const score=distance(pt,c)-distance(pt,teacher)*.36;if(score>best){best=score;teacher.routeIndex=i}});
- toast('🤫 屏息成功！老师离开了。按 E 可以钻出来。',2600);
+ for(const t of teachers)t.listenChecked=true;
+ toast('屏息成功。先看清另一人的位置再出来。',2300);
 }
-function updateBreathing(dt){
+function updateBreathing(teacher,dt){
  if(!state.breathActive)return;teacher.listenTime+=dt;
  if(keys.has('Space')){state.oxygen-=22*dt;state.noise=0}else{state.oxygen=Math.min(100,state.oxygen+18*dt);state.noise+=72*dt}
  if(state.oxygen<=0)return failBreath('😮 氧气耗尽，你忍不住大口喘气，暴露了！');
  if(state.noise>=100)return failBreath('💥 呼吸声太大，被老师听见了！');
- if(teacher.listenTime>=4)return succeedBreath();updateBreathUI();
+ if(teacher.listenTime>=4)return succeedBreath(teacher);updateBreathUI();
 }
 function updateBreathUI(){
  $('oxygenValue').textContent=Math.ceil(state.oxygen)+'%';$('noiseValue').textContent=Math.ceil(state.noise)+'%';$('oxygenBar').style.width=state.oxygen+'%';$('noiseBar').style.width=state.noise+'%';$('oxygenBar').style.background=state.oxygen>25?'#7ddaff':'#ff8a7c';
- const holding=keys.has('Space');$('breathStatus').textContent=(holding?'正在屏息…':'快按住空格！')+'　剩余 '+Math.max(0,4-teacher.listenTime).toFixed(1)+' 秒';
+ const holding=keys.has('Space');$('breathStatus').textContent=(holding?'正在屏息…':'快按住空格！')+'　剩余 '+Math.max(0,4-listener().listenTime).toFixed(1)+' 秒';
  fill(wc,0,0,wave.width,wave.height,'#0d1e2a');for(let x=0;x<wave.width;x+=18)fill(wc,x,0,1,wave.height,'#254758');
  wc.strokeStyle=holding?'#87edbe':'#ff8b80';wc.lineWidth=3;wc.beginPath();
  for(let x=0;x<=wave.width;x+=3){const a=holding?0:5+state.noise*.15,y=wave.height/2+Math.sin(x*.09+elapsedAnimation*10)*a+Math.sin(x*.21+elapsedAnimation*17)*a*.27;if(x===0)wc.moveTo(x,y);else wc.lineTo(x,y)}wc.stroke();
 }
-function updateTeacher(dt){
+function updateTeacher(teacher,dt){const patrolRoute=teacher.route;
  if(state.ended)return;for(const k of ['cooldown','catchGrace','speechTime'])teacher[k]=Math.max(0,teacher[k]-dt);
- if(teacher.mode==='listen')return updateBreathing(dt);
+ if(teacher.mode==='listen')return updateBreathing(teacher,dt);
  if(teacher.mode==='chase'){
- if(state.player.x<OFFICE_X){resumePatrol();return toast('你冲出了办公室，暂时安全了。')}
- teacher.lostTime=teacherSeesPlayer()?0:teacher.lostTime+dt;
- if(teacher.lostTime>=3){resumePatrol();return toast('成功脱离视线 3 秒！老师恢复了巡逻。')}
- const goal={x:clamp(state.player.x,OFFICE_X+13,2106),y:clamp(state.player.y,74,1226)};moveTeacherToward(goal,TEACHER_SPEED,dt);
+ if(state.player.x<OFFICE_X){resumePatrol(teacher);if(!chasing())toast('脚步声停在门口。');return}
+ if(teacherSeesPlayer(teacher)){teacher.lostTime=0;teacher.lastSeen={x:state.player.x,y:state.player.y}}else teacher.lostTime+=dt;
+ if(teacher.lostTime>=3){resumePatrol(teacher);if(!chasing())toast('脚步声远了。');return}
+ const goal={x:clamp(teacher.lastSeen.x,OFFICE_X+13,2106),y:clamp(teacher.lastSeen.y,74,1226)};
+ if(distance(teacher,goal)>3)moveTeacherToward(teacher,goal,TEACHER_SPEED,dt);
+ else{teacher.moving=false;teacher.angle+=(teacher.index?-1:1)*dt*2.2}
+
+
+
  if(teacher.catchGrace<=0&&distance(teacher,state.player)<33&&clearLine(teacher,state.player))caught();return;
  }
- const goal=patrolRoute[teacher.routeIndex];moveTeacherToward(goal,PATROL_SPEED,dt);if(distance(teacher,goal)<5)teacher.routeIndex=(teacher.routeIndex+1)%patrolRoute.length;
+ const goal=patrolRoute[teacher.routeIndex];moveTeacherToward(teacher,goal,PATROL_SPEED+teacher.index*10,dt);if(distance(teacher,goal)<5)teacher.routeIndex=(teacher.routeIndex+1)%patrolRoute.length;
  if(state.hidden){
- state.oxygen=Math.min(100,state.oxygen+18*dt);const near=distanceToBox(teacher,state.hidden);if(near>190)teacher.listenChecked=false;
- if(near<138&&!teacher.listenChecked&&teacher.cooldown<=0){teacher.listenChecked=true;if(!state.hasExperiencedBreath||Math.random()<.78){state.hasExperiencedBreath=true;beginListening()}}
+ if(state.breathActive)return;const near=distanceToBox(teacher,state.hidden);if(near>190)teacher.listenChecked=false;
+ if(near<138&&!teacher.listenChecked&&teacher.cooldown<=0){teacher.listenChecked=true;if(!state.hasExperiencedBreath||Math.random()<.78){state.hasExperiencedBreath=true;beginListening(teacher)}}
  return;
  }
- if(state.player.x>=OFFICE_X&&teacher.cooldown<=0&&teacherSeesPlayer())startChase(.3);
+ if(state.player.x>=OFFICE_X&&teacher.cooldown<=0&&teacherSeesPlayer(teacher))startChase(teacher,.3);
 }
 function startSearch(){
  if(!state.passAvailable)return simpleMessage('教授办公桌','这里已经被搜查过了。');if(freeSlot()<0)return toast('背包已满！请留出一个空格存放教授控制卡。');
  state.searching=true;state.searchProgress=0;keys.clear();$('searchBox').hidden=false;$('searchBar').style.width='0%';
 }
 function updateSearch(dt){
- if(!state.searching)return;if(distanceToBox(state.player,professorDesk)>79||teacher.mode==='chase'){state.searching=false;state.searchProgress=0;$('searchBox').hidden=true;return}
+ if(!state.searching)return;if(distanceToBox(state.player,professorDesk)>79||chasing()){state.searching=false;state.searchProgress=0;$('searchBox').hidden=true;return}
  state.searchProgress+=dt;$('searchBox').hidden=false;$('searchBar').style.width=Math.min(100,state.searchProgress/1.5*100)+'%';
- if(state.searchProgress>=1.5){state.searching=false;state.searchProgress=0;$('searchBox').hidden=true;if(addItem('pass')){state.passAvailable=false;state.clues.pass=true;toast("💳 找到了 Professor's Pass！前往办公室右上角的总控面板。",4000)}}
+ if(state.searchProgress>=1.5){state.searching=false;state.searchProgress=0;$('searchBox').hidden=true;if(addItem('pass')){state.passAvailable=false;state.clues.pass=true;toast("💳 找到了 Professor's Pass！卡面上印着一枚风扇。",4000)}}
 }
 // 两步解谜：密码和刷卡
 function openMainPanel(){
- if(!hasItem('pass')&&!state.cardSwiped)return simpleMessage('🔐 空调总控面板','设备正常供电。<br><br>需要教授空调控制卡才能开始认证。<br>教授办公桌似乎就在办公室的下方。');
+ if(!hasItem('pass')&&!state.cardSwiped)return simpleMessage('🔐 空调总控面板','设备正常供电。<br><br>需要教授空调控制卡才能开始认证。');
  if(state.passwordOK&&state.cardSwiped)return openBalance();state.pin='';renderAuthentication();
 }
 function renderAuthentication(){
@@ -500,8 +567,8 @@ function applyBalance(){
 const endings={
  perfect:['🏆','Perfect Balance','完美平衡结局','风口同学终于停止发抖，窗边同学也不用再拿讲义扇风。全班爆发出雷鸣般的掌声。','教授：“看来你很适合负责下一次教室分区规划。”','#83edb4'],
  favorite:['🌟',"Professor's Favorite",'隐藏真结局 · 教授的得意门生','教室四区达到完美平衡。教授满意地点点头，在成绩单上郑重地写下了一个 A+。','教授：“空间管理、同理心、执行力……还有这杯咖啡。满分！”','#ffdf87'],
- ice:['❄️','Ice Age','冰河时代结局','冷气系统全力运转。Hot Guy 感动得流下眼泪，但眼泪还没落地就快结冰了。Cold Girl 把自己裹成了一只粽子。','Cold Girl：“下节课可以申请佩戴滑雪装备吗？”','#8addff'],
- summer:['☀️','Tropical Summer','热带盛夏结局','教室瞬间变成热带度假村。Cold Girl 终于暖和了，Hot Guy 却已经开始认真研究退课流程。','Hot Guy：“叛徒！你刚才不是还给我送冰饮吗？！”','#ffac7b'],
+ ice:['❄️','Ice Age','冰河时代结局','冷气系统全力运转。阿朗 感动得流下眼泪，但眼泪还没落地就快结冰了。晓晴 把自己裹成了一只粽子。','晓晴：“下节课可以申请佩戴滑雪装备吗？”','#8addff'],
+ summer:['☀️','Tropical Summer','热带盛夏结局','教室瞬间变成热带度假村。晓晴 终于暖和了，阿朗 却已经开始认真研究退课流程。','阿朗：“叛徒！你刚才不是还给我送冰饮吗？！”','#ffac7b'],
  chaos:['🚨','Chaos Mode','全面混乱结局','物业系统停止响应，全班同学同时举手投诉。助教打开了下一份满意度问卷，教授则默默关掉了投影仪。','助教：“好消息，今天的课堂调查样本量终于够了。”','#ff8981']
 };
 function finishGame(id,reason){
@@ -510,7 +577,7 @@ function finishGame(id,reason){
  const stats=[['实际游戏耗时',formatTime(state.elapsed)],['剩余上课时间',formatTime(state.timeLeft)],['办公室被抓',state.catches+' 次'],['体力耗尽',state.collapses+' 次'],['教授好感',state.favorite?'🌟 已点亮':'未点亮'],['已发现线索',Object.values(state.clues).filter(Boolean).length+' / 9']];
  showModal('ending','MISSION REPORT / 结局报告','<div class="ending"><div class="endingIcon">'+icon+'</div><h1 style="color:'+col+'">'+title+'</h1><h3 style="color:'+col+'">'+subtitle+'</h3><p>'+reason+'</p><p>'+story+'</p><div class="box"><strong>'+quote+'</strong></div><div class="box">'+stats.map(([k,v])=>'<div class="row"><span>'+k+'</span><strong>'+v+'</strong></div>').join('')+(id!=='chaos'?'<div class="note">'+temps+'</div>':'')+'</div><p class="note">一间教室，四个气候带，五种不同的命运。</p></div>',[action('↻ 重新开始',restartGame,'primary')],{fixed:true,wide:true});updateHUD();
 }
-function restartGame(){closeModal(true);state=makeState();teacher=makeTeacher();keys.clear();camera.x=state.player.x;camera.y=state.player.y;accumulator=hudAccumulator=0;lastBagSignature='';$('breathPanel').hidden=$('searchBox').hidden=$('toast').hidden=$('alertHUD').hidden=true;updateHUD();showIntro()}
+function restartGame(){closeModal(true);state=makeState();teachers=makeTeachers();keys.clear();camera.x=state.player.x;camera.y=state.player.y;accumulator=hudAccumulator=0;lastBagSignature='';$('breathPanel').hidden=$('searchBox').hidden=$('toast').hidden=$('alertHUD').hidden=true;updateHUD();showIntro()}
 // 按键分发。密码输入、屏息、普通弹窗与世界操作互斥。
 const movementCodes=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight','Space']);
 window.addEventListener('keydown',e=>{
@@ -542,36 +609,54 @@ function triangle(c,x,y,angle,size,color){c.save();c.translate(x,y);c.rotate(ang
 // 缓存地板和区域地砖
 const floorCache=document.createElement('canvas');floorCache.width=WORLD_W;floorCache.height=WORLD_H;
 const fc=floorCache.getContext('2d');fc.imageSmoothingEnabled=false;
-const zones=[[40,60,354,610,'#a9d4e7'],[394,60,470,610,'#c5dbc4'],[864,60,356,610,'#f2c397'],[40,670,1180,250,'#e4d5ab'],[40,952,1180,288,'#aebfc6'],[1252,60,868,1180,'#b7bfc6']];
+const zones=[[40,60,1180,860,'#d9c7a8'],[40,952,1180,288,'#acbec1'],[1252,60,868,1180,'#b4bfbd']];
 function drawFloor(){
  const f=(...a)=>fill(fc,...a);f(0,0,WORLD_W,WORLD_H,'#253a47');
- for(const [x,y,w,h,color] of zones){f(x,y,w,h,color);fc.save();fc.beginPath();fc.rect(x,y,w,h);fc.clip();
- for(let px=x;px<=x+w;px+=40){f(px,y,2,h,'#425d6817');f(px+2,y,1,h,'#ffffff2c')}
- for(let py=y;py<=y+h;py+=40){f(x,py,w,2,'#425d6817');f(x,py+2,w,1,'#ffffff28')}fc.restore()}
- f(540,918,180,36,'#c8c9ad');f(1220,728,32,144,'#c4c6b4');
- for(let y=66;y<670;y+=30){f(390,y,5,17,'#5ca8ca');f(860,y,5,17,'#d88b58')}
- for(let x=44;x<1220;x+=30)f(x,667,17,5,'#b69d60');
- fc.save();fc.beginPath();fc.rect(864,60,356,610);fc.clip();for(let i=0;i<5;i++){const y=85+i*132;fc.fillStyle='rgba(255,238,158,.46)';fc.beginPath();fc.moveTo(1218,y);fc.lineTo(1218,y+85);fc.lineTo(920,y+177);fc.lineTo(875,y+100);fc.closePath();fc.fill()}fc.restore();
- for(const line of [['A / 16°C',212,201,28,'#427c9b'],['极寒出风口',212,230,15,'#4b8299'],['B / 20°C',630,636,25,'#5b8962'],['C / 29°C',1042,150,28,'#b26944'],['酷热窗边',1042,179,15,'#b26944'],['D / 25°C',255,750,28,'#9c8148'],['后门 · 过渡区',255,780,15,'#9c8148'],['HKU  ·  ADMIRALTY',594,742,20,'#988451'],['↓  走廊 / CORRIDOR',630,888,18,'#655d3b'],['↑  教室 / CLASSROOM',629,987,17,'#466774'],['教师办公室  /  STAFF ONLY',1599,108,21,'#617280'],['← 教室',1354,802,17,'#596b77']])text(fc,...line);
- for(let i=0;i<3;i++)triangle(fc,593+i*36,854,Math.PI/2,8,'#9a864e');for(let i=0;i<4;i++)f(1310+i*22,740,11,4,'#61768155');
- f(500,154,230,192,'#72988c44');outline(fc,500,154,230,192,'#638d7d77',3);
+ for(const [x,y,w,h,color] of zones){
+  f(x,y,w,h,color);fc.save();fc.beginPath();fc.rect(x,y,w,h);fc.clip();
+  const wood=x===40&&y===60,tw=wood?144:48,th=wood?24:48;
+  for(let j=0;j*th<h;j++)for(let i=-1;i*tw<w;i++){
+   const px=x+i*tw+(j%2)*tw/2,py=y+j*th,k=(i*31+j*43+90)%7;
+   f(px,py,tw,th,k<3?'#ffffff0b':'#56301506');f(px,py,tw,1,'#6746321c');f(px,py,1,th,'#564b4420');
+   if(wood){f(px+14+k*9,py+6+k,32+k*4,1,'#9c74501a');f(px+5,py+1,tw-9,1,'#fff5db38')}
+  }
+  f(x,y,w,9,'#22324428');f(x,y,8,h,'#20344415');fc.restore();
+ }
+ f(540,918,180,36,'#beac90');f(1220,728,32,144,'#9daead');
+ // 窗框投下斜光，温度仅由角色附近的传感器显示。
+ for(const {x,y,w,h} of windows){for(let i=0;i<82;i++){
+  const a=x+4+i*3,b=y+h+5+i*3;fc.globalAlpha=(1-i/82)*.31;
+  f(a,b,w/2-6,3,'#fffbe0');f(a+w/2,b,w/2-6,3,'#fffbe0');
+ }}fc.globalAlpha=1;
+ for(let i=0;i<90;i++){fc.globalAlpha=.17*(1-i/90);f(1220-4*(i+1),146+i*2,4,490,'#ffeb99')}fc.globalAlpha=1;
+ for(const x of [40,1252])f(x,60,x===40?1180:868,6,'#32445136');
+ for(let i=0;i<3;i++){f(541+i*61,932,56,4,'#826c51');f(1229,731+i*48,4,42,'#6c787a')}
+
+
+
+
+
+
+
+
+
 }
 drawFloor();
 function drawWalls(){
  for(const {x,y,w,h} of structuralWalls){F(x,y,w,h,'#344b59');F(x,y,w,6,'#738b97');F(x,y+h-7,w,7,'#253944');O(x,y,w,h,'#253743');if(w>h){for(let a=x+48;a<x+w;a+=72)F(a,y+6,2,h-13,'#263c49')}else{for(let b=y+48;b<y+h;b+=72)F(x+4,b,w-8,2,'#263c49')}}
  F(534,911,10,47,'#796448');F(716,911,10,47,'#796448');F(1212,718,48,13,'#344955');F(1212,869,48,13,'#344955');
- if(!state.doorUnlocked){F(1220,728,32,144,'#6f4d41');O(1220,728,32,144,'#442f32',3);for(let y=740;y<=850;y+=20)F(1226,y,18,5,'#9b7554');label('🔒 教师办公室',1142,704,'#ffb4a0')}
- else{for(let i=0;i<3;i++)triangle(ctx,1164+i*21,835,0,7,'#3b8e69');label('🔓 办公室入口',1142,704,'#9cf0bd')}
+ if(!state.doorUnlocked){F(1220,728,32,144,'#6f4d41');O(1220,728,32,144,'#442f32',3);for(let y=740;y<=850;y+=20)F(1226,y,18,5,'#9b7554');}
+
  F(1201,783,21,30,'#344753');F(1206,789,11,9,state.doorUnlocked?'#70f29b':'#ff5d59');
 }
 // 六扇可检查的窗户及出风口冷气效果
 function drawWindows(){
  for(const {x,y,w,h} of windows){F(x-2,y-2,w+4,h+7,'#425968');F(x,y,w,h,'#e4eee9');F(x+5,y+5,w-10,h-10,'#7dc8e8');F(x+8,y+8,12,22,'#b8ebff');F(x+28,y+5,5,h-10,'#e8f4eb');F(x+4,y+22,w-8,4,'#e8f4eb');F(x-4,y+h,w+8,6,'#f4edda')}
- T('教室窗户',634,132,14,'#416c78');
+
 }
 function drawVent(){
- const x=128,y=85;F(x+4,y+7,176,69,'#466c82');F(x,y,176,69,'#d0e2e8');O(x,y,176,69,'#587888',3);F(x+8,y+8,160,53,'#203e53');for(let i=0;i<6;i++)F(x+11,y+12+i*8,154,4,'#a7c8d8');label('❄ 中央空调出风口',216,70,'#a8e4ff',13);
- for(let i=0;i<53;i++){
+ const x=128,y=85;F(x+4,y+7,176,69,'#466c82');F(x,y,176,69,'#d0e2e8');O(x,y,176,69,'#587888',3);F(x+8,y+8,160,53,'#203e53');for(let i=0;i<6;i++)F(x+11,y+12+i*8,154,4,'#a7c8d8');
+ for(let i=0;i<28;i++){
  const t=elapsedAnimation*(31+i%6*4),px=130+i*47%174+Math.sin(elapsedAnimation*1.6+i)*17,py=152+(i*31+t)%295,a=.6*(1-(py-152)/295);
  F(px,py,4,9,'rgba(217,248,255,'+a+')');if(i%3===0)F(px-3,py+3,10,3,'rgba(149,219,255,'+a+')')}
 }
@@ -583,25 +668,35 @@ function drawWoodDesk(o,office=false){
  else{F(x+13,y+11,36,25,'#3a7a79');F(x+17,y+13,30,20,'#f4efda');F(x+20,y+18,22,2,'#a5b7b6');F(x+20,y+24,17,2,'#a5b7b6');F(x+w-36,y+12,6,27,'#e5c35e');F(x+w-36,y+10,6,5,'#cf715d')}
 }
 function drawMachine(o){
- const {x,y,w,h}=o;pixelShadow(x,y,w,h);F(x,y,w,h,'#164e4c');O(x,y,w,h,'#183d43',4);F(x+7,y+7,w-14,28,'#e8ebd3');T('HKU FREE',x+w/2,y+21,18,'#216651');F(x+10,y+41,98,70,'#152f3b');
+ const {x,y,w,h}=o;pixelShadow(x,y,w,h);F(x,y,w,h,'#164e4c');O(x,y,w,h,'#183d43',4);F(x+7,y+7,w-14,28,'#e8ebd3');for(let j=0;j<5;j++)F(x+19+j*26,y+15,18,10,j%2?'#d68959':'#4e9d99');F(x+10,y+41,98,70,'#152f3b');
  for(let row=0;row<2;row++)for(let col=0;col<4;col++){const bx=x+17+col*22,by=y+48+row*31;F(bx,by,13,23,row?'#bc7645':'#70cce8');F(bx+2,by-3,9,4,'#f8f1db');F(bx,by+9,13,5,'#f3ecce')}
- F(x+116,y+44,29,24,'#5aaad0');F(x+116,y+76,29,24,'#cb8158');T('冰',x+130,y+56,13);T('热',x+130,y+88,13);F(x+26,y+119,105,21,'#112f35');F(x+29,y+136,99,4,'#76a69a');label('🥤 港大免费饮料机',x+w/2,y-20,'#91f4bd',17);
+ F(x+116,y+44,29,24,'#5aaad0');F(x+116,y+76,29,24,'#cb8158');F(x+26,y+119,105,21,'#112f35');F(x+29,y+136,99,4,'#76a69a');
 }
 function drawFurniture(o){
  const {x,y,w,h}=o;
  switch(o.type){
- case 'desk':drawWoodDesk(o);T(o.label,x+w*.63,y+25,13,'#79553d');break;
- case 'ownDesk':drawWoodDesk(o);if(state.jacketAvailable){const cx=x+82,cy=y+8;F(cx-23,cy+6,46,38,'#264a5b');F(cx-34,cy+9,13,30,'#326577');F(cx+21,cy+9,13,30,'#326577');F(cx-11,cy,22,11,'#173d4c');F(cx-1,cy+10,3,32,'#efda94');T('H',cx+11,cy+21,10,'#f5e1a0');label('🧥 外套 Jacket',x+w/2,y-21+Math.sin(elapsedAnimation*3)*2,'#ffdf87')}else label('你的座位',x+w/2,y-19,'#e4ead9');break;
- case 'lectern':drawWoodDesk(o);F(x+47,y+10,86,29,'#256754');T('HKU',x+w/2,y+25,19,'#ecf0d8');label('讲 台',x+w/2,y-18);break;
- case 'timetable':pixelShadow(x,y,w,h);F(x,y,w,h,'#f3efde');O(x,y,w,h,'#705f4c',3);F(x+6,y+6,w-12,17,'#477791');T('课表',x+w/2,y+15,13);for(let i=0;i<4;i++)F(x+8,y+30+i*11,w-16,3,'#9eada4');F(x+39,y+27,2,48,'#a7b1ac');label('📅 课程时间表',x+w/2,y-19,'#ffdf87',13);break;
+ case 'plant':{
+  pixelShadow(x+8,y+27,w-16,25);F(x+9,y+29,w-18,22,'#924f39');F(x+6,y+25,w-12,8,'#c88357');F(x+13,y+34,6,13,'#e4a078');
+  for(let i=0;i<8;i++){const px=x+Math.round(w/2+Math.sin(i*2.4)*16),py=y+Math.round(13+Math.cos(i*2.4)*12);F(px-9,py-6,18,14,'#335949');F(px-7,py-9,14,13,i%2?'#59885a':'#79ac68');F(px-4,py-6,7,3,'#aec47f')}break}
+ case 'cooler':pixelShadow(x+3,y+23,w-6,h-23);F(x+3,y+24,w-6,h-24,'#536671');F(x+6,y+24,w-12,h-31,'#dee6df');F(x+12,y,36,28,'#448bab');F(x+15,y+4,30,18,'#84cde2');F(x+18,y+5,5,14,'#cfefec');F(x+12,y+36,36,27,'#495e69');F(x+17,y+34,7,10,'#ee7963');F(x+34,y+34,7,10,'#69c0ed');F(x+14,y+61,32,4,'#9daeb4');break;
+ case 'partition':pixelShadow(x,y,w,h);F(x,y,w,h,'#344951');F(x+4,y+5,w-8,h-12,'#578184');F(x+6,y+5,5,h-10,'#a6ccbf');for(let j=12;j<h-8;j+=16)F(x+12,y+j,w-18,2,'#426867');break;
+ case 'copier':pixelShadow(x,y,w,h);F(x,y,w,h,'#34465a');F(x+5,y+3,w-10,h-12,'#94a8ac');F(x+6,y+3,63,32,'#edf1eb');F(x+72,y+9,19,11,'#28404c');F(x+74,y+11,15,6,'#6ad4c1');F(x+14,y+42,w-28,18,'#273d48');F(x+28,y+45,43,20,'#fcf9e9');break;
+ case 'shelf':pixelShadow(x,y,w,h);F(x,y,w,h,'#705443');for(let r=6;r<h-22;r+=28){F(x+5,y+r,w-10,24,'#463f3d');for(let j=7;j<w-13;j+=10){let k=(j+r)%5;F(x+j,y+r+3+k,8,21-k,['#568084','#bb7458','#d0b778','#7d909f','#6f997c'][k]);F(x+j+1,y+r+14,6,3,'#f0e7c9')}}break;
+ case 'desk':drawWoodDesk(o);
+ if(x%3===0||y===456&&x<400){F(x+54,y+6,48,27,'#334654');F(x+57,y+9,42,20,'#8eb7c0');F(x+51,y+33,54,5,'#788087')}
+ else{F(x+58,y+11,34,23,y===300?'#557e9a':'#ae6658');F(x+61,y+12,3,21,'#e3d0a3');F(x+71,y+16,16,4,'#f3e6ca')}
+ if((x+y)%5<2){F(x+98,y+15,10,17,'#e8eddc');F(x+99,y+12,8,5,'#4c7983')}break;
+ case 'ownDesk':drawWoodDesk(o);if(state.jacketAvailable){const cx=x+82,cy=y+8;F(cx-23,cy+6,46,38,'#264a5b');F(cx-34,cy+9,13,30,'#326577');F(cx+21,cy+9,13,30,'#326577');F(cx-11,cy,22,11,'#173d4c');F(cx-1,cy+10,3,32,'#efda94');}break;
+ case 'lectern':drawWoodDesk(o);F(x+47,y+10,86,29,'#256754');F(x+60,y+15,37,19,'#fff9d9');F(x+103,y+15,5,21,'#d6a454');F(x+146,y+10,11,10,'#273f49');F(x+150,y+1,3,13,'#253440');break;
+ case 'timetable':pixelShadow(x,y,w,h);F(x,y,w,h,'#f3efde');O(x,y,w,h,'#705f4c',3);F(x+6,y+6,w-12,17,'#477791');for(let i=0;i<4;i++)F(x+8,y+30+i*11,w-16,3,'#9eada4');F(x+39,y+27,2,48,'#a7b1ac');break;
  case 'oldPanel':case 'mainPanel':{
- const on=o.type==='mainPanel';pixelShadow(x,y,w,h);F(x,y,w,h,on?'#536a74':'#737e7e');O(x,y,w,h,'#304653',3);F(x+7,y+8,w-14,27,on?'#133f39':'#3e4547');T(on?'AC CONTROL':'OFF',x+w/2,y+22,on?17:13,on?'#76e9b5':'#bac4c1');F(x+9,y+43,10,10,on?'#6bff99':'#595b5a');for(let i=0;i<(on?5:2);i++)F(x+11+i*16,y+h-17,10,8,'#9daab0');if(on){F(x+w-56,y+45,42,28,'#20333f');F(x+w-51,y+55,32,5,'#75b2c9')}label(on?'⚡ 空调总控面板':'旧面板',x+w/2,y-20,on?'#83f2b0':'#ced1c7',on?16:13);break}
+ const on=o.type==='mainPanel';pixelShadow(x,y,w,h);F(x,y,w,h,on?'#536a74':'#737e7e');O(x,y,w,h,'#304653',3);F(x+7,y+8,w-14,27,on?'#133f39':'#3e4547');F(x+9,y+43,10,10,on?'#6bff99':'#595b5a');for(let i=0;i<(on?5:2);i++)F(x+11+i*16,y+h-17,10,8,'#9daab0');if(on){for(let j=0;j<8;j++)F(x+17+j*16,y+15,9,6+j%4*3,'#8eedc0');F(x+w-56,y+45,42,28,'#20333f');F(x+w-51,y+55,32,5,'#75b2c9')};break}
  case 'machine':drawMachine(o);break;
- case 'storage':drawWoodDesk(o);F(x+24,y+20,125,37,'#7f9368');O(x+24,y+20,125,37,'#536446',3);T('寄存 '+state.storage.length,x+87,y+39,16,'#fff5d7');label('📦 临时置物台',x+w/2,y-19,'#ffdf87');break;
- case 'officeDesk':drawWoodDesk(o,true);T(o.label,x+w/2,y+h-20,13,'#694e38');break;
- case 'hideDesk':drawWoodDesk(o,true);F(x+118,y+h-21,184,20,'#443f3a');T('可藏身 · 桌底',x+w/2,y+h-11,14,'#fff5cc');label('◇ 大办公桌',x+w/2,y-19,'#dbf2d7');break;
- case 'locker':pixelShadow(x,y,w,h);F(x,y,w,h,'#4e7480');O(x,y,w,h,'#274553',3);F(x+5,y+5,w-10,h-10,'#7ba1a5');F(x+10,y+8,w-20,6,'#a2c2bd');for(let i=0;i<4;i++)F(x+15,y+22+i*7,w-30,3,'#456979');F(x+w-17,y+65,7,22,'#f1d686');T('柜',x+w/2,y+72,19,'#30505a');label('◇ 储物柜',x+w/2,y-19,'#d9f5e1',13);break;
- case 'profDesk':drawWoodDesk(o,true);if(state.passAvailable){F(x+w-62,y+19,43,28,'#eeeada');F(x+w-62,y+20,43,7,'#346e82');F(x+w-56,y+32,9,9,'#b5c9cc');F(x+w-42,y+32,16,3,'#739da6')}label(state.passAvailable?'🔍 教授办公桌':'教授办公桌 · 已搜查',x+w/2,y-22,'#ffdf87',16);break;
+ case 'storage':drawWoodDesk(o);F(x+24,y+20,125,37,'#7f9368');O(x+24,y+20,125,37,'#536446',3);for(let j=0;j<3;j++){F(x+30+j*40,y+25,33,25,'#445d53');if(j<state.storage.length)F(x+36+j*40,y+30,21,15,'#edc987')}break;
+ case 'officeDesk':drawWoodDesk(o,true);break;
+ case 'hideDesk':drawWoodDesk(o,true);F(x+118,y+h-21,184,20,'#443f3a');break;
+ case 'locker':pixelShadow(x,y,w,h);F(x,y,w,h,'#4e7480');O(x,y,w,h,'#274553',3);F(x+5,y+5,w-10,h-10,'#7ba1a5');F(x+10,y+8,w-20,6,'#a2c2bd');for(let i=0;i<4;i++)F(x+15,y+22+i*7,w-30,3,'#456979');F(x+w-17,y+65,7,22,'#f1d686');break;
+ case 'profDesk':drawWoodDesk(o,true);if(state.passAvailable){F(x+w-62,y+19,43,28,'#eeeada');F(x+w-62,y+20,43,7,'#346e82');F(x+w-56,y+32,9,9,'#b5c9cc');F(x+w-42,y+32,16,3,'#739da6')};break;
  }
 }
 // 角色动画与头像共用造型，正式美术可按 direction 和 cycle 切换帧。
@@ -614,9 +709,14 @@ function drawCharacter(c,x,y,config,direction,moving,cycle,scale=1){
  f(-13,-35,26,24,'#283b43');f(-11,-33,22,21,skin);f(-14,-37,28,8,hair);f(-11,-40,20,5,hair);f(-14,-30,5,9,hair);f(9,-30,5,9,hair);
  if(id==='cold'){f(-15,-29,5,23,hair);f(10,-29,5,23,hair);f(-12,-14,24,5,'#91c9e6');f(-7,-10,5,13,'#91c9e6')}
  if(direction==='up'){f(-11,-32,22,17,hair);f(-10,-15,20,3,skin)}else{
- const offset=direction==='left'?-4:direction==='right'?4:0,glasses=['prof','ta','guard'].includes(id);
+ const offset=direction==='left'?-4:direction==='right'?4:0,glasses=['prof','ta','guard'].includes(id)||config.variant===2;
  for(const eye of [-6+offset,3+offset]){f(eye,-25,4,5,'#23333d');f(eye,-25,2,2,'#fff');if(glasses)outline(c,eye-2,-27,8,8,'#324652',1.5)}
  f(-2+offset,-17,5,2,'#a96051');if(glasses)f(-1+offset,-24,3,2,'#324652')}
+ if(config.variant===0){f(-15,-31,5,26,hair);f(10,-31,5,26,hair);f(8,-42,9,9,hair)}
+ if(config.variant===1){f(-14,-39,28,7,body);f(-17,-34,26,4,body)}
+ if(config.variant===3){f(-13,-15,26,5,'#f6e7c9');f(-2,-12,4,12,'#eddeb7')}
+ if(config.variant===4){f(-16,-35,32,4,'#e7b282');f(-17,-31,5,12,'#485268');f(12,-31,5,12,'#485268')}
+ if(id==='ta'){f(-6,-11,3,9,'#d5e1cd');f(4,-11,3,9,'#d5e1cd');f(-5,-4,11,9,'#f7ead0')}
  if(id==='prof'){f(-5,-11,10,14,'#f6eee0');f(-2,-10,4,15,'#aa4a52')}
  if(id==='guard'){f(-11,-10,22,4,'#e5c479');f(3,-5,7,7,'#fff2c0')}
  if(id==='player'){f(-9,-8,18,5,'#ffedb7');if(hasItem('jacket')){f(-11,-11,22,20,'#204e65');f(-1,-11,3,20,'#e1c58a');f(-13,-13,26,5,'#477b8c')}}c.restore();
@@ -627,72 +727,80 @@ function drawNPCs(){
  for(const n of NPCS){
  const d=distance(state.player,n),dir=d<126?facing(state.player.x-n.x,state.player.y-n.y):n.direction;
  const x=n.x+(n.id==='cold'&&!state.clues.cold?Math.sin(elapsedAnimation*17)*1.5:0);
- drawCharacter(ctx,x,n.y,n,dir,false,elapsedAnimation);label(n.name,n.x,n.y-60,n.accent,14);
- if(n.id==='cold'&&!state.clues.cold)T('❄',n.x+28,n.y-28,18,'#3a83b0');
- if(n.id==='hot'&&!state.clues.hot)T('💦',n.x+26,n.y-29,16);
- if(n.id==='coffee'&&!state.clues.coffee)T('Zz',n.x+28,n.y-36+Math.sin(elapsedAnimation*2)*4,14,'#61492c');
- if(n.id==='prof'&&state.favorite)T('★',n.x+27,n.y-25,23,'#f2b92d');
- const gift={cold:'jacket',hot:'ice',coffee:'hot',prof:'hot'}[n.id];if(d<150&&gift&&hasItem(gift)&&!(n.id==='prof'?state.favorite:state.clues[n.id]))T('!',n.x-27,n.y-28+Math.sin(elapsedAnimation*4)*3,25,'#b16c18');
+  drawCharacter(ctx,x,n.y,n,dir,false,elapsedAnimation);
+
+
+
+
+
  }
 }
 const playerStyle={id:'player',shirt:'#e9a542',hair:'#3c3535',skin:'#efbd94'},guardStyle={id:'guard',shirt:'#344a65',hair:'#323a43',skin:'#e8b792'};
 function drawPlayer(){
  const p=state.player;
- if(state.hidden){const c=center(state.hidden);ctx.save();ctx.globalAlpha=.34;drawCharacter(ctx,c.x,c.y+13,playerStyle,'down',false,0);ctx.restore();label('隐藏中',c.x,c.y-38,'#ffe18c',13);return}
+ if(state.hidden){const c=center(state.hidden);ctx.save();ctx.globalAlpha=.34;drawCharacter(ctx,c.x,c.y+13,playerStyle,'down',false,0);ctx.restore();return}
  drawCharacter(ctx,p.x,p.y,playerStyle,p.direction,p.moving,p.walkCycle);triangle(ctx,p.x,p.y-52+Math.sin(elapsedAnimation*4)*2,Math.PI/2,7,'#fff181');
  const held=state.bag[state.selected];if(held==='ice'||held==='hot'){F(p.x+15,p.y-12,8,12,held==='ice'?'#82dff4':'#b97143');F(p.x+14,p.y-14,10,3,'#f4edda')}
 }
 // 巡逻教师的可见扇形按办公桌和墙壁裁剪。
 const occluders=[...officeObstacles,...structuralWalls];
-function rayDistance(angle){
+function rayDistance(teacher,angle){
  const a=teacher,b={x:a.x+Math.cos(angle)*FOV_RANGE,y:a.y+Math.sin(angle)*FOV_RANGE};let nearest=1;
  for(const o of occluders){const t=segmentBoxHit(a,b,o);if(t!==null)nearest=Math.min(nearest,t)}
  if(b.x<OFFICE_X&&b.x!==a.x)nearest=Math.min(nearest,(OFFICE_X-a.x)/(b.x-a.x));return clamp(nearest,0,1)*FOV_RANGE;
 }
-function drawVisionCone(){
+function drawVisionCone(teacher){
  const chase=teacher.mode==='chase';ctx.save();ctx.beginPath();ctx.moveTo(teacher.x,teacher.y);
- for(let i=0;i<=48;i++){const a=teacher.angle-FOV_HALF+FOV_HALF*2*i/48,d=rayDistance(a);ctx.lineTo(teacher.x+Math.cos(a)*d,teacher.y+Math.sin(a)*d)}
+ for(let i=0;i<=48;i++){const a=teacher.angle-FOV_HALF+FOV_HALF*2*i/48,d=rayDistance(teacher,a);ctx.lineTo(teacher.x+Math.cos(a)*d,teacher.y+Math.sin(a)*d)}
  ctx.closePath();ctx.fillStyle=chase?'rgba(255,64,60,.34)':'rgba(255,221,74,.35)';ctx.fill();ctx.strokeStyle=chase?'rgba(225,53,50,.8)':'rgba(192,147,23,.8)';ctx.lineWidth=2;ctx.stroke();ctx.restore();
 }
-function drawTeacher(){const {x,y,angle,mode,moving}=teacher,chase=mode==='chase';drawCharacter(ctx,x,y,guardStyle,facing(Math.cos(angle),Math.sin(angle)),moving,elapsedAnimation*(chase?15:8));
+function drawTeacher(teacher){const {x,y,angle,mode,moving}=teacher,chase=mode==='chase';drawCharacter(ctx,x,y,teacher.index?{...guardStyle,shirt:'#663e56',hair:'#64514a'}:guardStyle,facing(Math.cos(angle),Math.sin(angle)),moving,elapsedAnimation*(chase?15:8));
  if(chase||mode==='listen'){circle(ctx,x,y-62,17,chase?'#a72e32':'#d69f33');T(chase?'!':'?',x,y-61,27,'#fff4dd')}
- else if(teacher.speechTime>0)label(teacher.speech,x,y-61,'#ffecb0',14);else label('值班老师',x,y-60,'#ffce89',13);
+ else if(teacher.speechTime>0)label(teacher.speech,x,y-61,'#ffecb0',14);
 }
 // 全局小地图，使用世界坐标而非摄像机坐标。
 function drawMinimap(){
  const sx=mini.width/WORLD_W,sy=mini.height/WORLD_H;
  mc.save();mc.setTransform(1,0,0,1,0,0);fill(mc,0,0,mini.width,mini.height,'#152633');mc.scale(sx,sy);
- zones.forEach(([x,y,w,h],i)=>fill(mc,x,y,w,h,['#4e8dab','#4f8b72','#b07554','#9c895b','#647d88','#566979'][i]));
+ zones.forEach(([x,y,w,h],i)=>fill(mc,x,y,w,h,['#897f6d','#647d88','#566979'][i]));
  fill(mc,540,920,180,32,'#9fb8a6');fill(mc,1220,728,32,144,'#96b6a9');
  for(const w of structuralWalls)fill(mc,w.x,w.y,w.w,w.h,'#1b303f');
- const palette={desk:'#7b694f',officeDesk:'#354b5b',locker:'#75a4a2',hideDesk:'#75a4a2',profDesk:'#d4b273',mainPanel:'#88efb4',storage:'#d0be8d'};
+ const palette={desk:'#5b5650',ownDesk:'#5b5650',officeDesk:'#354b5b',locker:'#354b5b',hideDesk:'#354b5b',profDesk:'#354b5b',mainPanel:'#354b5b',storage:'#354b5b'};
  for(const o of furniture)fill(mc,o.x,o.y,o.w,o.h,palette[o.type]||'#2f4859');for(const w of windows)fill(mc,w.x,w.y,w.w,w.h,'#d4f0ff');
  fill(mc,officeDoor.x-5,officeDoor.y,42,officeDoor.h,state.doorUnlocked?'#71f1a9':'#f56d63');mc.restore();
- for(const [name,x,y,size,col] of [['A',213,167,22,'#d7f3ff'],['B',630,162,22,'#dcffdc'],['C',1040,161,22,'#fff1d4'],['D',228,792,22,'#fff0bf'],['教师办公室',1674,142,17,'#cbdde5'],['走廊',633,1180,16,'#e5f0ec']])text(mc,name,x*sx,y*sy,size,col);
- for(const n of NPCS){circle(mc,n.x*sx,n.y*sy,7,'#132b3a');circle(mc,n.x*sx,n.y*sy,4.5,n.accent)}
- const m=center(vendingMachine),mx=m.x*sx,my=m.y*sy;mc.save();mc.translate(mx,my);mc.rotate(Math.PI/4);fill(mc,-11,-11,22,22,'#64efb2');outline(mc,-11,-11,22,22,'#163e3c',3);mc.restore();text(mc,'饮',mx,my,15,'#123e35');text(mc,'免费饮料机',mx,my-25,15,'#a5ffcf');text(mc,state.doorUnlocked?'✓':'×',1236*sx,800*sy,20,state.doorUnlocked?'#c3ffce':'#ffd0c9');
- if(state.player.x>=OFFICE_X){const x=teacher.x*sx,y=teacher.y*sy,a=teacher.angle;circle(mc,x,y,9,'#551f26');circle(mc,x,y,6.5,'#ff6464');triangle(mc,x+Math.cos(a)*10,y+Math.sin(a)*10,a,5,'#ff8c80')}
+
+ for(const n of NPCS){circle(mc,n.x*sx,n.y*sy,7,'#132b3a');circle(mc,n.x*sx,n.y*sy,4.5,'#eae9db')}
+
+ if(state.player.x>=OFFICE_X)for(const teacher of teachers){const x=teacher.x*sx,y=teacher.y*sy,a=teacher.angle;circle(mc,x,y,9,'#551f26');circle(mc,x,y,6.5,'#ff6464');triangle(mc,x+Math.cos(a)*10,y+Math.sin(a)*10,a,5,'#ff8c80')}
  const p=state.hidden?center(state.hidden):state.player,px=p.x*sx,py=p.y*sy,a={up:-Math.PI/2,down:Math.PI/2,left:Math.PI,right:0}[state.player.direction];
  circle(mc,px,py,13+Math.sin(elapsedAnimation*4)*2,'rgba(255,237,130,.32)');circle(mc,px,py,9,'#202f34');circle(mc,px,py,6.5,'#fff38d');triangle(mc,px+Math.cos(a)*12,py+Math.sin(a)*12,a,6,'#fff6ac');
 }
 function drawScreenEffects(){
- const r=dangerType();if(r||teacher.mode==='chase'){
+ const r=dangerType();if(r||chasing()){
  ctx.save();ctx.translate(screenW/2,screenH/2);ctx.scale(screenW/2,screenH/2);const g=ctx.createRadialGradient(0,0,.42,0,0,1.36),a=.48+(1-state.hp/100)*.28+Math.sin(elapsedAnimation*4)*.05;
- g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,teacher.mode==='chase'?'rgba(230,35,35,.5)':r==='cold'?'rgba(96,186,255,'+a+')':'rgba(255,78,46,'+a+')');ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore()}
+ g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,chasing()?'rgba(230,35,35,.5)':r==='cold'?'rgba(96,186,255,'+a+')':'rgba(255,78,46,'+a+')');ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore()}
  if(r==='cold'){for(let i=0;i<65;i++){const x=i*137%screenW,y=i*83%screenH,len=8+i*19%43;ctx.globalAlpha=.25+.15*Math.sin(elapsedAnimation*2+i);F(x,0,5,len,'#dff7ff');F(x+6,0,3,len*.6,'#e7fbff');F(x,screenH-len,5,len,'#dff7ff');F(0,y,len,4,'#d1f2ff');F(screenW-len,y,len,4,'#d1f2ff')}ctx.globalAlpha=1}
 }
-function drawInteractionHighlight(){if(modal||state.hidden||state.ended)return;const o=nearestInteraction();if(!o||!o.w)return;ctx.save();ctx.strokeStyle='#fff3a3';ctx.lineWidth=3;ctx.setLineDash([9,6]);ctx.lineDashOffset=-elapsedAnimation*15;ctx.strokeRect(o.x-5,o.y-5,o.w+10,o.h+10);ctx.restore()}
+function drawInteractionHighlight(){
+ if(modal||!state.started||state.hidden||state.ended||state.searching)return;
+ const o=nearestInteraction();if(!o||!o.w||chasing()&&!hideTarget(o))return;
+ ctx.save();ctx.setLineDash([7,5]);ctx.lineDashOffset=-elapsedAnimation*13;
+ for(const [color,width] of [['#28363cbb',4],['#fff3ae',2]]){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.strokeRect(o.x-4,o.y-4,o.w+8,o.h+8)}ctx.restore()
+}
+function drawChairs(){for(const x of seats)for(const y of rows){
+ F(x-21,y+68,42,38,'#5a483e58');F(x-19,y+64,38,36,'#463d39');F(x-16,y+66,32,29,'#55727a');F(x-21,y+94,42,9,'#35474e');F(x-19,y+94,38,5,'#85a3a3');
+}}
 function render(){
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,screenW,screenH);F(0,0,screenW,screenH,'#172a37');
  for(let x=0;x<screenW;x+=48)F(x,0,1,screenH,'#213846');for(let y=0;y<screenH;y+=48)F(0,y,screenW,1,'#213846');
  ctx.save();ctx.translate(screenW/2,screenH/2);ctx.scale(zoom,zoom);ctx.translate(-camera.x,-camera.y);
- ctx.drawImage(floorCache,0,0);drawWalls();drawWindows();drawVent();drawVisionCone();for(const o of furniture)drawFurniture(o);drawInteractionHighlight();drawNPCs();drawTeacher();drawPlayer();ctx.restore();drawScreenEffects();drawMinimap();updateInteractionPrompt();
+ ctx.drawImage(floorCache,0,0);drawWalls();drawWindows();drawChairs();drawVent();for(const t of teachers)drawVisionCone(t);for(const o of furniture)drawFurniture(o);drawNPCs();for(const t of teachers)drawTeacher(t);drawPlayer();drawInteractionHighlight();ctx.restore();drawScreenEffects();drawMinimap();updateInteractionPrompt();
 }
 // 固定步长更新，限制每帧补算次数。离开页面暂停计时。
 function update(dt){
  elapsedAnimation+=dt;if(!state.started||state.ended){updateCamera(dt);return}
  updateSurvival(dt);if(state.ended)return;
- if(!modal){updateMovement(dt);updateTeacher(dt);if(!modal&&!state.ended)updateSearch(dt)}else{state.player.moving=state.player.running=false;state.stamina=Math.min(100,state.stamina+12*dt)}
+ if(!modal){updateMovement(dt);for(const t of teachers){updateTeacher(t,dt);if(modal||state.ended)break}if(!modal&&!state.ended)updateSearch(dt)}else{state.player.moving=state.player.running=false;state.stamina=Math.min(100,state.stamina+12*dt)}
  updateCamera(dt);hudAccumulator+=dt;if(hudAccumulator>=.08){updateHUD();hudAccumulator=0}
 }
 function frame(now){
