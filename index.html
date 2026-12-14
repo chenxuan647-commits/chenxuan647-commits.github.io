@@ -77,6 +77,12 @@ html,body,button,kbd,table,dialog{font-family:CampusBits,'PingFang SC','Microsof
 /* 第十一课 · 团队美术和自适应场景 */
 #modal:has(.arrivalArt){width:min(960px,96vw);background:#211e31;border-color:#98859a;box-shadow:inset 0 0 0 3px #40384d,0 7px #121020;padding:18px 23px}#modal:has(.arrivalArt) #modalTitle{color:#ffd5ac;font-size:15px;letter-spacing:2px}#modal:has(.arrivalArt) #modalHeader{border-color:#776275;padding-bottom:9px}#modal:has(.arrivalArt) #modalBody{margin-top:10px}
 .arrivalArt{display:grid;grid-template-columns:56% 1fr;align-items:center;gap:8px;background:#191722;border:2px solid #645066;overflow:hidden}.campusScene{width:100%;max-height:47vh;object-fit:contain}.arrivalArt .titleArt{box-shadow:none;background:none;border:none;clip-path:none;padding:16px 20px 16px 0;text-align:left}.arrivalArt .eyebrow{color:#90e6d3;letter-spacing:1px;font-size:13px}.arrivalArt .titleArt h1{font-size:clamp(24px,min(4vw,5.6vh),45px);line-height:1.15;text-shadow:3px 3px #644453;color:#ffe4ba;letter-spacing:0;margin:12px 0}.subline{color:#ffbb85;font-weight:700;letter-spacing:2px;font-size:18px}.arrivalArt p{color:#e5dced;font-size:15px;line-height:1.7}#modal:has(.arrivalArt) .guideGrid{grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;font-size:14px}#modal:has(.arrivalArt) .guideGrid kbd{padding:1px 5px}#modal:has(.arrivalArt) #modalActions button.primary{flex-grow:2}
+.arrivalArt .prologue{font-size:15px;color:#f2e7ee;line-height:1.58}.arrivalArt .prologue p{margin:8px 0;font:inherit;color:inherit}.slips{display:flex;gap:6px;flex-wrap:wrap}.slips span{font-weight:650;font-size:14px;line-height:1.6;padding:3px 7px;background:#273951;color:#b4e7ff;border-left:3px solid #80cfea}.slips span+span{color:#ffd1ac;background:#462e39;border-color:#ff916a}
+#modal:has(.prologue) .titleArt{padding:10px 15px 10px 0}#modal:has(.prologue) .titleArt h1{font-size:clamp(22px,min(3.8vw,4.7vh),42px);line-height:1.06;margin:7px 0}.arrivalArt .prologue strong{white-space:nowrap}.arrivalArt .prologue kbd{padding:0 4px;font-size:13px}
+#modalActions .chatter{color:#ffe2a2;border-color:#ba9462;background:#453748;box-shadow:inset 0 -4px #312639}#modalActions .chatter:hover{background:#654760}.storyStrip,.postcard,.keepsake summary{display:flex;align-items:center;gap:12px;color:#ffe1a0;text-align:left}.storyStrip,.postcard{background:#102937;border:2px solid #45687a;padding:5px 12px;margin:0 0 14px;flex-wrap:wrap}.storyStrip span{font-size:14px;color:#d0e4ee}.storyStrip small{color:#8eebc3;margin-left:auto}.littlePrint{width:36px;height:36px;image-rendering:pixelated;flex:none}.keepsake{background:#203949;border:2px solid #426274;margin:8px 0}.keepsake summary{padding:7px 14px;cursor:pointer;list-style:none}.keepsake summary:after{content:'+';margin-left:auto;color:#8eebc3}.keepsake[open] summary:after{content:'−'}.keepsake[open] summary,.keepsake summary:hover{background:#335365}.keepsake>div{padding:15px 20px}.replyEcho{border-top:1px dashed #78a7b7;padding-top:10px;color:#8eebc3}.postcard{color:#dfedf1}.postcard b{color:#ffe2a2}.postcard img{width:48px;height:48px}.postcard div{flex:1;min-width:140px}
+@media(max-width:780px),(max-height:680px){.arrivalArt .prologue{font-size:13px;line-height:1.45}.slips span{font-size:12px;padding:1px 4px}.storyStrip{gap:6px;font-size:14px;padding:4px 8px}.storyStrip span{font-size:12px}.storyStrip small{font-size:12px}.littlePrint{width:24px;height:24px}}
+@media(max-width:575px){.slips{justify-content:center}.storyStrip span{flex-basis:100%;order:3}}
+@media(min-width:781px) and (max-height:790px){#modal:has(.prologue){padding:11px 18px}#modal:has(.prologue) .guideGrid{margin:8px 0;gap:4px}#modal:has(.prologue) #modalActions{margin-top:9px}.arrivalArt .prologue p{margin:6px 0}#modal:has(.prologue) .titleArt{padding:6px 14px 6px 0}#modal:has(.prologue) .titleArt h1{font-size:clamp(21px,4.25vh,33px)}}
 #modal:has(.vending){width:min(822px,96vw)}.vending{display:grid;grid-template-columns:31% 1fr;gap:20px;align-items:center}.vending aside{text-align:center;color:#bad5dc;font-size:14px}.vending aside b{color:#ffe18a;font-size:20px;display:block;margin:12px 0 0}.shopArt{width:100%;display:block;filter:drop-shadow(0 6px #091b29)}.vending .box{margin:8px 0;padding:9px 13px}.vending .drinkIcon{flex:none;font-size:45px;line-height:1}.vending .drinkIcon .pxStamp{image-rendering:auto}.vending .drinkRow{font-size:14px;line-height:1.45;gap:10px}#modal .vending h3{margin:1px 0 3px}.vending .actionRow{margin-top:7px}.vending .actionRow button{font-size:14px;padding:8px 4px}.itemInfo{display:flex;align-items:center;gap:18px}.detailDrink{height:90px;max-width:95px;object-fit:contain}.starTeacher{height:124px;vertical-align:middle}.slot canvas[width="80"],.slot canvas[width="96"],#portrait[width="256"]{image-rendering:auto}
 @media(max-width:735px),(max-height:625px){.arrivalArt{grid-template-columns:48% 1fr}.arrivalArt p{font-size:13px;line-height:1.5}.arrivalArt .titleArt .subline{font-size:14px}.arrivalArt .eyebrow{font-size:11px}#modal:has(.arrivalArt) .titleArt h1{font-size:clamp(19px,4vw,30px);line-height:1.08}.vending{grid-template-columns:25% 1fr;gap:12px}#modal:has(.vending){padding:12px}.vending .drinkIcon{font-size:34px}}
 @media(max-width:575px){.arrivalArt{display:block}.campusScene{max-height:23vh}.arrivalArt .titleArt{text-align:center;padding:5px 12px!important}.arrivalArt h1 br{display:none}#modal:has(.arrivalArt) .titleArt h1{font-size:0;margin:5px 0}#modal:has(.arrivalArt) .titleArt h1:after{content:'OPERATION: SAVE THE CLASSROOM';font-size:16px}.arrivalArt p br{display:none}#modal:has(.arrivalArt){padding:12px}#modal:has(.arrivalArt) .guideGrid{grid-template-columns:repeat(2,1fr);font-size:12px}.vending{display:block}.vending aside{display:flex;align-items:center;justify-content:center;gap:12px}.vending aside b{margin:0;font-size:15px}.shopArt{width:40px}.vending .box{padding:8px}.vending .actionRow button{font-size:12px}}
@@ -774,15 +780,15 @@ const NPCS=[
 const classmates=[
  [0,0,'可欣','我把今天的日期写成了截止日期。刚刚自己吓自己一跳。','还好还有两周。等一下，是这周日吗？'],
  [1,0,'子谦','刚刚举手是因为在伸懒腰。现在我要上去分享了。','你觉得我说「同意上一位」能撑多久？'],
- [2,0,'Mia','这一页投影片我拍了四张，每张都有一颗不一样的后脑勺。','算了，我画下来吧。'],
+ [2,0,'Mia','第一排最适合拍投影片。你放大看，右下角这只猫，上一页还在左边。','我连拍了十七张。教授讲的是市场走势，猫走的是另一条线。'],
  [4,0,'阿瑜','你听到海鸥叫了吗？我刚发现是我的椅子。','嘘，我现在连转身都不敢了。'],
  [1,1,'小满','我画了只猫，老师走过来，我就给它加了两条坐标轴。','现在它是一张需求曲线。'],
- [3,1,'家豪','图书馆那本书终于轮到我了。借书证呢？','原来一直夹在我上次借的书里。'],
+ [3,1,'家豪','图书馆那本书终于轮到我了。咦，谁往里面夹了张卡片？','原来一直夹在我上次借的书里。'],
  [4,1,'思齐','我们小组有三个 Alex，群里每次点名都像在抽签。','我也叫 Alex。很高兴认识你。'],
  [0,2,'阿南','今天的笔记写得特别整齐。可惜我带错了本子。','回去再抄一遍算复习吧。'],
- [1,2,'Jo','我在看晚上那班过海巴士。上次睡醒已经过了三站。','今天我设了两个闹钟。'],
- [2,2,'一禾','你觉得这个字体大不大？我们组光挑字体就开了两次会。','刚收到消息，决定改回第一版。'],
- [3,2,'乐文','别踩到我的耳机。刚刚滚到过道了。','哦，在我耳朵上。谢谢你陪我找。']
+ [1,2,'Jo','我在看晚上那班过海巴士。上次睡醒已经过了三站。','我设了两个闹钟，可一听默认铃声，手就自己去按稍后提醒。'],
+ [2,2,'一禾','你觉得这个字体大不大？我们组光挑字体就开了两次会。','群里又发起投票了。你来得正好，我们还差一票。'],
+ [3,2,'乐文','别踩到我的耳机。刚刚滚到过道了。','奇怪，明明还连着蓝牙，怎么就找不到呢？']
 ];
 classmates.forEach(([col,row,name,first,again],i)=>NPCS.push({id:'peer'+i,name,x:place(col,row).x,y:place(col,row).seatY,first,again,variant:i%5,shirt:['#517690','#b66651','#59826e','#b79759','#866992','#567590'][i%6],hair:['#3f3543','#775143','#493c36','#252c39'][i%4],skin:['#efbf9f','#d6a178','#f3cfae'][i%3],accent:'#efdfba',direction:['up','left','right','up'][i%4]}));
 // 每个学生的课间动作、相位与桌面物件保持一致。
@@ -800,7 +806,7 @@ const listener=()=>teachers.find(t=>t.mode==='listen');
 
 function makeState(){return {
  player:{...arrival,moving:false,running:false,walkCycle:0},exposure:0,hp:100,stamina:100,exhausted:false,afterglow:0,coldBuff:0,heatBuff:0,
- celebration:null,met:new Set(),bag:[null,null,null],selected:0,storage:[],jacketAvailable:true,passAvailable:true,visitedA:false,visitedC:false,drankHot:false,drankIce:false,heldBreath:false,cleanCard:false,
+ celebration:null,met:new Set(),stories:new Map(),bag:[null,null,null],selected:0,storage:[],jacketAvailable:true,passAvailable:true,visitedA:false,visitedC:false,drankHot:false,drankIce:false,heldBreath:false,cleanCard:false,
  clues:{cold:false,hot:false,coffee:false,professor:false,oldPanel:false,windows:false,timetable:false,door:false,pass:false},
  favorite:false,doorUnlocked:false,timeLeft:480,elapsed:0,catches:0,collapses:0,hidden:null,hideEntry:null,oxygen:100,noise:0,breathActive:false,hasExperiencedBreath:false,
  searchProgress:0,searching:false,wrongAttempts:0,passwordOK:false,cardSwiped:false,pin:'',balance:[16,19,29,27],balanceSteps:0,started:false,ended:false,endingName:''
@@ -958,9 +964,9 @@ function standardClose(label='继续探索'){return action(label,()=>closeModal(
 function simpleMessage(title,text){showModal('message',title,'<div class="box">'+text+'</div>',[standardClose()])}
 function showIntro(){
  showModal('intro','HKU ADMIRALTY CAMPUS',
- '<section class="arrivalArt"><img class="campusScene" alt="金钟校区阶梯教室" src="'+artFiles.hall+'"><div class="titleArt"><div class="eyebrow">PERIOD 13　 /　两张报修单</div><h1>OPERATION:<br>SAVE THE<br>CLASSROOM</h1><div class="subline">港大金钟空调大作战</div>'+
+ '<section class="arrivalArt"><img class="campusScene" alt="金钟校区阶梯教室" src="'+artFiles.hall+'"><div class="titleArt"><div class="eyebrow">PERIOD 14　 /　两张报修单</div><h1>OPERATION:<br>SAVE THE<br>CLASSROOM</h1><div class="subline">港大金钟空调大作战</div>'+
 
- '<p>离下课还有 <strong class="gold">8 分钟</strong>。<br>同一间教室，有人冷得发抖，有人热得直扇风。你能解开空调锁吗？</p></div></section>'+
+ '<div class="prologue"><p>离下课还有 <strong class="gold">8 分钟</strong>，助教收到了两张报修单。</p><div class="slips"><span>「冷得写不了字。」</span><span>「讲义都扇烂了！」</span></div><p>偏偏是同一间教室。空调锁住了，要有<strong class="gold">四位密码</strong>和<strong class="gold">教授的控制卡</strong>才能调温。</p><p>先按 <kbd>E</kbd> 问问后门旁的助教。帮同学解围，赶在铃响前调好全班的温度。</p></div></div></section>'+
  '<div class="guideGrid"><div><kbd>WASD</kbd> / <kbd>方向键</kbd> 移动</div><div><kbd>Shift</kbd> 冲刺</div><div><kbd>E</kbd> 互动 / 躲藏</div><div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 背包</div><div><kbd>N</kbd> 线索笔记本</div><div><kbd>Space</kbd> 屏住呼吸</div><div class="introPause"><kbd>M</kbd> 教室全景　<kbd>P</kbd> 随时暂停　<kbd>Esc</kbd> 关闭弹窗或暂停</div></div><div class="soundRack" id="soundIntro"></div>',
 
  [action('▶ 开始上课',()=>{state.started=true;wakeAudio();closeModal(true)},'primary'),action('成就册',openAlbum)],{fixed:true,wide:true});
@@ -1115,8 +1121,9 @@ function collapse(){
 }
 function thermalLoss(){return state.exposure<2?5:state.exposure<7?10:14}
 function updateSurvival(dt){
+ if((modal==='dialogue'||modal==='notebook')&&$('modalBody').querySelector('.storyStrip'))return;
  state.elapsed+=dt;state.timeLeft=Math.max(0,state.timeLeft-dt);if(state.timeLeft<=0)return finishGame('chaos','下课铃响了，物业已经下班。');
- // 阅读时保留下课计时，冻结体感和防护时间。
+ // 普通对话和阅读笔记时保留下课计时，冻结体感和防护时间。
  if(modal)return;
  state.coldBuff=Math.max(0,state.coldBuff-dt);state.heatBuff=Math.max(0,state.heatBuff-dt);state.afterglow=Math.max(0,state.afterglow-dt);
  const z=currentZone().id,r=dangerType();if(z==='A')state.visitedA=true;if(z==='C')state.visitedC=true;
@@ -1283,7 +1290,7 @@ function showNotebook(){
  [c.door,'助教已开通办公室门禁。总控需要四位密码和教授控制卡。'],
  [c.pass,'已在教授办公桌发现空调控制卡。']];
  showModal('notebook','📒 调查笔记本',leads()+(state.met.has('ta')?'<div class="mentorMemo">'+artImage('ta','memoSprite')+'<p class="note">助教的委托 · 帮一帮受温差困扰的同学，打听空调密码。'+(state.doorUnlocked?'':'了解两边的温度后，回去找助教。')+'</p></div>':'')+(c.professor?'<div class="mentorMemo">'+artImage('prof','memoSprite')+'<p class="note">教授的备用讲义和控制卡放在一起。</p></div>':'')+((state.met.has('hot')&&!c.hot||state.met.has('coffee')&&!c.coffee)?'<p class="note">后门外的走廊有饮料机。装进背包的饮品也可以送人。</p>':'')+'<div class="row"><strong class="gold">已发现线索</strong><span>'+Object.values(c).filter(Boolean).length+' / 9</span></div>'+(entries.filter(([done])=>done).map(([,a])=>'<div class="clue done">✓ '+a+'</div>').join('')||'<p class="note">这一页还是空白。听来的消息和现场发现会记在这里。</p>')+
- '<div class="box">办公室权限：'+(state.doorUnlocked?'✅ 已取得':'🔒 未取得')+'<br>'+(state.favorite?'🌟 教授记住了你的咖啡。<br>':'')+'被抓次数：'+state.catches+'<br>置物台寄存：'+state.storage.length+' 件</div><p class="note">快捷键：WASD / 方向键移动，Shift 冲刺，E 互动，1 / 2 / 3 选择道具，N 关闭笔记本，Space 屏息。</p>',[standardClose('关闭笔记本 [N]')],{wide:true});
+ '<div class="box">办公室权限：'+(state.doorUnlocked?'✅ 已取得':'🔒 未取得')+'<br>'+(state.favorite?'🌟 教授记住了你的咖啡。<br>':'')+'被抓次数：'+state.catches+'<br>置物台寄存：'+state.storage.length+' 件</div><p class="note">快捷键：WASD / 方向键移动，Shift 冲刺，E 互动，1 / 2 / 3 选择道具，N 关闭笔记本，Space 屏息。</p>',[...(state.stories.size?[action('✦ 课间小事 · '+state.stories.size+' 枚贴纸',memoryPage,'chatter')]:[]),standardClose('关闭笔记本 [N]')],{wide:true});
 }
 $('notebookBtn').onclick=showNotebook;drawItemIcon($('bookPixel'),'book');
 // 台词按标点留出停顿，地图角色与头像共用同一节奏，全文始终可读。
@@ -1326,12 +1333,121 @@ function dialogue(id,text,actions=[],emotion=""){
  showModal('dialogue',npc.name,'<div class="dialogueLayout"><canvas id="portrait" width="64" height="64"></canvas><div id="speechText" class="speech"></div></div>',actions.length?actions:[standardClose('知道了')],{wide:true});
  $('modalTitle').style.color=npc.accent;markWords(text);beginSpeech(npc,text);speaker.emotion=emotion||((id==='cold'||id==='hot'||id==='coffee')&&!state.clues[id]?id:'calm');$('portrait').style.setProperty('--rim',npc.accent);drawPortrait(npc);updateHUD();
 }
-// 所有同学展示相同的背包操作，只有玩家提出分享时才判断物品。
+// 课间小事。两种回应、各自的回访和一句传到另一张课桌的消息。
+// 标题 / 搭档 / 追问 / 起因 / 选项 [回应、当场反应、回访、搭档听到的消息] / 婉拒
+const campusStories={
+ peer2:['猫的走位','peer4','放大看看','教授的激光笔一晃，它就像要扑上去。下一张拍谁？',[
+ ['跟着猫拍','嘘……它蹲下了。三、二、一！拍到了，它扑空了，教授把笔收起来了。','我把照片洗成了翻页书。翻快点，猫就能抓到那个红点。','Mia 给我看了猫扑红点的连拍。最后一张，猫一脸不敢相信。'],
+ ['拍教授的手','你看！他每翻一页就停一下，等猫跟上来。原来他一直都知道。','我把这段发给教授了。他问能不能剪掉他学猫叫那两秒。','Mia 拍到教授拿激光笔逗猫了。我还以为他没看见呢。']],'两只手都在稳手机。你先拿着，千万别挡镜头。'],
+ peer4:['猫的实习期','peer2','猫画在哪儿？','教授借了我的平板投屏。我在每页角落画了只猫，现在他问这位组员负责什么。救命。',[
+ ['负责预测股价','好。我把它尾巴翘起来，明天要是跌了，就说它在伸懒腰。','教授说预测要有依据。我在它旁边补了个猫粮价格表。','小满说猫尾巴能预测股价。我翻回去看了，刚才它明明在挠耳朵。'],
+ ['负责点名','我在最后一页画个纸箱，没来上课的人，名字全贴箱子上。','全班都到齐了。那就让猫自己住进去吧。','小满把猫升成了助教。它第一次点名，只叫了三声喵。']],'我的手沾了炭笔灰，碰一下你这东西就长胡子了。'],
+ cold:['颤音独奏','hot','听听笔尖','别笑，我在写「气温平稳」。写到第三个字，笔尖就开始打拍子。你听，像什么？',[
+ ['像雨点','那我轻一点。小时候下雨，外婆就把铁盆放到窗边，叮叮咚咚，哄我睡觉。','刚才那阵雨停了。我在页脚补了一把小伞，留个纪念。','晓晴在用笔尖敲雨声。我把讲义扇慢一点，听着还真像快下雨了。'],
+ ['像爵士鼓','终于有人听懂了。你数四拍，我试试在教授翻页的时候收尾。','刚才全班都在点头。也可能是在打瞌睡，先算他们喜欢吧。','晓晴说她打鼓，让我配个沙锤。你听，讲义揉一揉还挺像。']],'谢谢，我得先把这行字写完。'],
+ hot:['纸扇气象台','cold','给扇子取名','我叠了三道折痕，风力大了一倍。要是给这阵风报个天气预报，叫什么好？',[
+ ['金钟季候风','金钟季候风，预计持续至下课。影响范围嘛……本人的左半张脸。','右脸向气象台投诉了。现在两边轮班，一边吹半分钟。','阿朗说他的扇子叫金钟季候风。我申请把我的座位划到背风面。'],
+ ['讲义台风','一号风球！糟了，刚把第三页吹到教授脚边了。他捡起来开始讲第四页。','我们这组第一次提前下课，靠的竟然是空气动力学。','阿朗吹跑了一页讲义。我给那页画了条航线，终点是讲台。']],'谢谢，你留着吧。'],
+ coffee:['梦里交稿','peer0','梦见什么了？','我梦见自己交完了小组报告。醒来一看，文档里一千八百个字，全是我脸压出来的。',[
+ ['朗读第一句','「啊啊啊啊啊啊……」停。后面还有一千七百多个啊。居然押韵。','我念给组员听了。他们说这段最能反映本组目前的精神状态。','柏言给我发了一整页的「啊」。我看完以后，反而没那么紧张了。'],
+ ['先另存一份','存好了，文件名叫《睡眠对生产力的影响》。作者填我的左脸。','右脸要求共同署名。我让它今晚值班，看看能写几个字。','柏言的左脸已经写完报告了。我决定今晚让右手早点下班。']],'先不用，谢谢。'],
+ peer0:['提前两周','coffee','借我看眼日历','我把截止日期圈了三遍。现在每次翻开本子，都以为今天有三份作业要交。帮我改改？',[
+ ['画成三颗蛋','那今天先孵一颗。我写完标题了！明天这时候，说不定它就长出目录了。','第一颗孵出来了。是只脚注，很小，要凑近才能看清。','可欣说作业得慢慢孵。太好了，趴着不动正是我的强项。'],
+ ['改成放假倒计时','诶，交完就能去看海了。我居然有点盼着它来。借你一支笔，你也圈一天。','我把去海边的车次抄好了。这次日期没抄错，我查了三遍。','可欣约我交完报告去看海。别告诉她，我已经梦到回程了。']],'谢谢！我刚把桌面收拾好，实在不想再给它找个位置。'],
+ peer1:['突然举手','prof','帮你想个开场','我真是在伸懒腰。教授已经朝我点了两次头了，快，给我一句开场白。',[
+ ['「我有个问题。」','我有个问题……为什么我一伸手，前面两个同学也伸手了？好像真的有人在研究这个。','教授说这是模仿行为。前排的人又伸了一次手，这次是来救我的。','子谦问我为什么伸懒腰会传染。我刚要示范，全班的手就都举起来了。'],
+ ['「请看下一页。」','他翻了！下一页写着「谢谢大家」。我从来没做过这么成功的汇报。','大家鼓掌了。我回头一看，原来是最后一页。还是谢谢你。','子谦让我翻到最后一页。论时间管理，我得向他请教。']],'可别！我再伸一次手就要上去讲第二轮了。'],
+ prof:['最后一页','peer1','您也会怯场吗？','第一次给这么多人上课，我在讲稿上写了个「停」。结果念到那里，把「停」也念出来了。你猜后来怎么了？',[
+ ['全班都停了？','连最后一排吃薯片的同学都停了。我想了想，索性又念了一句「继续」。','后来我在讲稿上改画小方块。有一次，还是念成了「小方块」。','教授第一堂课就能让全班同时停下来。我的愿望小一点，让他别看我就好。'],
+ ['有人接「走」？','有个同学还真喊了「走」。现在他也教书了。每年开学，我都给他发一个「停」。','刚收到他的回复，还是那个「走」。二十年了，他连标点都没加。','原来教授也会把提示词念出来。那我把「深呼吸」从讲稿里删了。']],'谢谢。'],
+ peer5:['夹在书里','peer7','翻到哪一页了？','是我的旧借书卡！背面多了一行铅笔字。「请给下一位读者留句话。」我等这本书等了半年，要写点什么呢？',[
+ ['「总算轮到你了。」','好。我还想在后面加一句，你等它的时候，它也在等你。','有人回了个笑脸。字写得特别工整，连笑脸都用尺子画了。','家豪给我看了那句「总算轮到你了」。今天第一次有人跟我说这句话。'],
+ ['「凶手是……」','这是本统计学。凶手是……样本太小？等一下，我得把这页折起来。','有人在「样本太小」下面写了「证据不足」。我认输。','有人在统计学课本里写凶手是样本太小。我给它请了个辩护律师。']],'书是借的，我答应过不让它沾到任何东西。'],
+ peer7:['错本笔记','peer5','这是什么课的本子？','本来是本食谱。现在「大火收汁」下面多了一行「需求下降」。你说还救得回来吗？',[
+ ['给这道菜定价','一碗十五，两碗三十二。别问，多出来的两块是洗第二个碗的工钱。','第一位客人自带饭盒。我的定价模型撑了不到一分钟。','阿南卖饭收洗碗费，我想了想，借了个饭盒。'],
+ ['写个书名','《看不见的手，摸得着的锅》。等印出来了，第一本给你，别垫桌脚就行。','我把目录也写好了。第一章，为什么舍不得倒掉昨天的汤。','阿南的新书我预约了。图书馆回信问我到底要放在哪一层。']],'我得空出手来翻页。谢谢，你先拿着。'],
+ peer6:['三个 Alex','peer9','你们怎么点名？','组里一喊 Alex，三个人一起回头。我们试过按姓叫，两个人都姓陈。今天轮到我想办法。',[
+ ['按座位编号','靠门、靠窗、靠运气。猜我是哪一个？我抽到了负责汇报。','刚换了一次座位。现在我叫靠门的前靠窗，简称 Alex。','思齐给三个 Alex 编了座位号。我刚把名牌做好，他们换座了。'],
+ ['试试不同声调','Ālex、Álex、Àlex。好用！就是刚才教授路过，以为我们在练合唱。','第四声请假了。今天唱和声的时候，总觉得少点什么。','思齐喊了三个声调的 Alex。我试着给他们配了三个音符。']],'我们刚好三个人，分不匀。还是你自己留着吧。'],
+ peer9:['字号公投','peer6','让我投一票','我们开了两次会，终于只剩两个方案了。大字，或者……非常大的字。你投哪个？',[
+ ['大字','好，标题刚好放得下。副标题呢？放到下一页，也算一种悬念。','我试着坐到最后一排。好消息，能看清。坏消息，能看清我打错的字。','一禾把字放大以后，我们才看见标题写的是「小祖报告」。'],
+ ['非常大的字','那一页只能写一个人名。好在我们组三个人都叫 Alex，一页够了。','教授说这页留白很有勇气。我们决定保守这个秘密。','一禾只写了一个 Alex。我们三个都说自己排第一，组内空前团结。']],'我这只手管鼠标，另一只手管撤销。真的腾不出来。'],
+ peer8:['过海巴士','peer10','这次怎么叫醒你？','上次我在车上睡过站，醒来隔壁的阿婆已经把围巾织完了。这回我得设个闹钟，选什么声音？',[
+ ['用报站声','「下一站，交小组报告。」试过了，别说睡觉，我现在手心都出汗了。','我录好了。刚才一放，旁边两个同学也跟着找书包。','Jo 找我录报站。我才说了句「下一站」，她已经站起来了。'],
+ ['让阿婆叫你','我有她的电话！她说今天也坐这班车，还问我喜欢什么颜色。','我选了薄荷绿。她回我一张照片，已经织了半截了。','Jo 给我看了一条织到一半的围巾。那位阿婆还问我耳机怕不怕冷。']],'不了，万一睡着了，我得去巴士总站认领它。'],
+ peer10:['失物广播','peer8','要帮你找耳机吗？','先别笑。左耳里有人在说「耳机已连接」，可我就是找不到左耳机。',[
+ ['摸摸左耳','……找到了。麻烦你替我保密，尤其不能告诉那个坐车总睡过站的人。','我把这件事写进了备忘录。标题叫「找东西之前，先摸摸自己」。','乐文戴着耳机找耳机。别笑，我也试过，拿着手机打电话给自己。'],
+ ['发条寻物广播','「失主请到本人左耳领取。」这条广播我自己听得最清楚。谢谢，已经认领了。','有人来找我录巴士报站了。原来我还挺适合干这个。','乐文刚才播了一条失物广播。声音还挺好听，适合叫人下车。']],'别再给我了，我连身上的东西都数不清。'],
+ peer3:['椅子上的海鸥','ta','能让它再叫一声吗？','我往左一转，它就叫。往右一转，隔壁那把会回一句。你说它们在聊什么？',[
+ ['在点餐','左边要鱼蛋，右边要双拼。好，今天下课我就照这个吃。','刚才右边又叫一声。知道了，走葱。','阿瑜说那两把椅子在点餐。维修单上要不要写一声「走葱」？'],
+ ['在对暗号','吱，吱吱。咦，助教也回了一声。这个班到底有多少只海鸥？','我没动，它又叫了。原来是助教在学，学得还挺像。','阿瑜发现我会学海鸥了。糟糕，这本来是我迎新晚会的压轴节目。']],'一伸手它又得叫。我答应过让它安静一会儿。'],
+ ta:['第三张报修单','peer3','还有别的报修单？','还有张没敢交。故障描述写着「教室里有海鸥」。物业让我填一个设备编号。你说填什么？',[
+ ['填椅子底下的号码','查到了，它上学期也报修过。那次写的是「水壶烧开了」。','师傅问我要不要上点油。我说稍等，班里有人想先录个音。','助教查过这把椅子的档案。它去年还不会学海鸥，只会学水壶。'],
+ ['填「候鸟，座位不定」','我照着写了。物业回得好快，「请确认它有没有旁听证」。','我给它印了张旁听证。照片那栏贴了一颗螺丝。','助教给我的椅子办了旁听证。难怪它上课比我还积极。']],'谢谢。']
+};
+// 每枚贴纸 12×12，按人物保存，和解谜道具分开。
+const storyPrints={
+ peer2:'...YYY....../..YOBOY..GG./.WWWWWWWWWW./.BGBBBBBBBB./.BBBBWWWBBB./.BBBWGGGWBB./.BBBWGWBWBB./.BBBWBBWWBB./.BBBBWWWBBB./.WWWWWWWWWW.',
+ peer4:'..O.....O.../.OYO...OYO../.OYYYYYYYO../.YYYYYYYYY../.YBBYYYBBY../.YBWYYYBWY../.YYYYRYYYY../.RWWWWWWWR../..YYYYYYY...',
+ cold:'....WW....../...WGGW...../..WGGGGW..../.WGGGGGGW.../.GWWGGWWG.../...BWWB...../...BWWB...../...BWWB...../..WWWWW...../.WGGGGGW....',
+ hot:'.....RR...../...RRYYRR.../.RRYWWWWYRR./RYYWGGGGWYYR/.RYWGGGGWYR./..RYWWWWYR../...RYYYYR.../....RYYR..../.....OO...../.....OO.....',
+ coffee:'...W...W..../..W...W...../...W...W..../.WWWWWWWW.../.WOOOOOOWWW./.WOOOOOOW.W./.WOOYYOOWWW./.WOOOOOOW.../..WWWWWW..../.YYYYYYYYYY.',
+ peer0:'..B....B..../.WRWWWWRWW../.RRRRRRRRR../.WWWWWWWWW../.WBBWBBWBW../.WWWWWWWWW../.WBBWRRWBW../.WWWWWWWWW../.YYYYYYYYY..',
+ peer1:'.......Y..../......YRY.../.....YRRRY../....YRRRRY../...YRRRRRY../..WYYYYYYY../.WGW..YY..../.GW....YY.../........Y...',
+ prof:'...YYYYYY.../..YWWWWWWY../.YWWWWWWWWY./.BBBBBBBBBB./.BWWBBBBWWB./.BWWB..BWWB./..BB....BB../....RRRR....',
+ peer5:'.GGGGGGGGGG./.GWWWWWWWWG./.GWBBWRRRWG./.GWBBWOOOWG./.GWWWWWWWWG./.GWBBBBBBWG./.GWWWWWWWWG./.GGGGGGGGGG.',
+ peer7:'...W...W..../..W...W...../...W...W..../....YY....../..BBBBBB..../.GGGGGGGG.../.RRRRRRRRYY./.ROOOOOOR.../..RRRRRR....',
+ peer6:'....YYYY..../...Y....Y.../..RRRRRRRR../..RWWBBWWR../..RWBGGBWR../..RWBBBBWR../..RWBWWBWR../..RWWWWWWR../..RRRRRRRR..',
+ peer9:'..WWWWWWWW../..WWWWWWWW../..BB.WW.BB../.....WW...../.....WW...../.....WW...../....WWWW..../.G........G./.GGGGGGGGGG.',
+ peer8:'..YYYYYYYY../.YRRRRRRRRY./.YGGGYYGGGY./.YGGGYYGGGY./.YBBBYYBBBY./.YYYYYYYYYY./.YWWYRRYWWY./.YYYYYYYYYY./..BB....BB..',
+ peer10:'....WWWW..../..WW....WW../.W........W./.W........W./.W........W./.GGG....GGG./.GYG....GYG./.GYG....GYG./.GGG....GGG.',
+ peer3:'........WWW./.WW....WBWWY/..WW..WWWW../...WWWWWW.../..GWWWWG..../.GG.GG....../....OO....../...O..O.....',
+ ta:'..WWWWWWW.../..WRRRRWW.../..WWWWWWW.../..WBBBBWW.../..WWWWWGW.../..WBBWGGW.../..WWGGWWW.../..WGGWWWW.../..OYYYYYY...'
+};
+const printCache=new Map(),paperStamps=new Map();
+function storyStamp(id){
+ if(!printCache.has(id)){
+  const pic=document.createElement('canvas');pic.width=pic.height=12;const g=pic.getContext('2d'),colors={R:'#ff8178',B:'#152537',G:'#75e6d3',W:'#fff5d8',Y:'#ffcf65',O:'#c77b49'};
+  storyPrints[id].split('/').forEach((row,y)=>[...row].forEach((v,x)=>{if(colors[v]){g.fillStyle=colors[v];g.fillRect(x,y+1,1,1)}}));paperStamps.set(id,pic);printCache.set(id,pic.toDataURL());
+ }
+ return '<img class="littlePrint" alt="" src="'+printCache.get(id)+'">';
+}
+function remembered(id){return state.stories.has(id)?campusStories[id][4][state.stories.get(id)]:null}
+function storyHint(id){const peer=remembered(campusStories[id][1]);return peer?peer[3]:''}
+function storyGreeting(id,text,buttons=[],emotion=''){
+ const data=campusStories[id],past=remembered(id),extra=storyHint(id);
+ const back=()=>storyGreeting(id,text,buttons,emotion),ops=buttons.length?[...buttons]:[standardClose()];
+ const title=past?(extra?'听说了什么？':id.startsWith('peer')?'还记得吗？':'后来呢？'):data[2];
+ ops.splice(id==='ta'&&buttons.length===3?3:Math.max(0,ops.length-1),0,action('✦ '+title,()=>sideScene(id,back),'chatter'));
+ const line=id.startsWith('peer')&&past&&!emotion?past[2]:text;
+ dialogue(id,line+(extra&&!past&&!emotion?'\n\n'+extra:''),ops,emotion||(past&&id.startsWith('peer')?'joy':''));
+}
+function sideScene(id,back,just=false){
+ const [title,,,question,choices]=campusStories[id],past=remembered(id),extra=storyHint(id);
+ const options=past?[]:choices.map(([label],i)=>action(label,()=>{
+  if(state.stories.has(id))return;
+  state.stories.set(id,i);sideScene(id,back,true);reward(id,true);state.celebration.stamp=id;
+  if(id==='peer2'||id==='peer4')state.catStart=elapsedAnimation;
+ }));
+ options.push(action('回到正题',back),standardClose());
+ const text=past?(just?past[1]:id.startsWith('peer')?past[1]:past[2])+(extra&&!just?'\n\n'+extra:''):question;
+ dialogue(id,text,options,past?(just||!extra?'joy':'surprise'):'surprise');
+ const bar=document.createElement('div');bar.className='storyStrip';
+ bar.innerHTML=storyStamp(id)+'<b>'+title+'</b><span>'+(just?(id==='peer2'||id==='peer4'?'贴纸已收好 · 看看讲台两侧的屏幕':'贴纸已收进笔记本'):past?'你的选择 · '+past[0]:'课间小事')+'</span><small>Ⅱ 暂停计时</small>';
+ $('modalBody').prepend(bar);
+}
+function memoryPage(){
+ const rows=[...state.stories.keys()].reverse().map(id=>{
+  const [title,partner,,question]=campusStories[id],past=remembered(id),extra=storyHint(id);
+  return '<details class="keepsake"><summary>'+storyStamp(id)+'<span>'+student(id).name+' · '+title+'</span></summary><div>'+question+'<p class="gold">你的选择 · '+past[0]+'</p>'+past[1]+(extra?'<p class="replyEcho">'+student(partner).name+' 的故事传了过来</p>'+extra:'')+'</div></details>'
+ }).join('');
+ showModal('notebook','课间小事 · 本局贴纸', '<div class="storyStrip"><b>'+state.stories.size+' 枚</b><span>点开贴纸回看对话</span><small>Ⅱ 暂停计时</small></div>'+rows,[action('回到调查笔记',()=>{closeModal();showNotebook()}),standardClose('关闭笔记本 [N]')],{wide:true});
+}
 function talk(id){
  const n=student(id),again=state.met.has(id);state.met.add(id);
  if(id==='ta')return talkTA(again);
  if(id==='prof')return talkProfessor();
- if(state.clues[id])return dialogue(id,{
+ if(state.clues[id])return storyGreeting(id,{
   cold:'空调密码的前两位是教室窗户的总数。只有一位数的话，前面记得补 0。',
   hot:'看课表上最后一节课几点结束。用 24 小时制，只取小时，就是密码的后两位。',
   coffee:'上星期维修师傅在隔壁忙了一下午，回来连这边的开关都没碰。'
@@ -1350,15 +1466,15 @@ function shareChoices(id,line,emotion=""){
   const label={jacket:'🧥 借出外套',ice:'🧊 递冻柠茶',hot:'☕ 递热咖啡',tea:'🫖 递热奶茶'}[item];
   options.push(action(label,()=>offer(id,item)));
  }
- options.push(standardClose('继续探索'));dialogue(id,line,options,emotion);
+ options.push(standardClose('继续探索'));storyGreeting(id,line,options,emotion);
 }
 function offer(id,item){
  if(!hasItem(item)||state.clues[id])return closeModal();
  const match={cold:'jacket',hot:'ice',coffee:'hot'}[id];
  if(item!==match){keySound('no');
   const reply={cold:(item==='hot'||item==='tea')?'谢谢，饮料我自己有。手一离开杯子，风又灌进袖子里了。':'我光看着杯子上的冰就打了个哆嗦……还是你留着吧。',hot:item==='jacket'?'再加一层，我就真要熟了。你自己留着吧。':'还冒着热气呢，我现在都快冒烟了，还是算啦。',coffee:item==='tea'?'上次喝完奶茶，我睡了整整两节课。今天就算啦。':item==='ice'?'上次喝冰的胃疼了一整天。没事，留给别人吧。':'披上它我肯定一觉睡到下课了。谢谢你，先不用啦。'}[id];
-  const peerReplies=['谢谢，我这边还好。你留着吧。','我自己带了东西，心意领了。','先不用啦，留给更需要的人吧。'];
-  return shareChoices(id,reply||peerReplies[NPCS.findIndex(n=>n.id===id)%peerReplies.length],'no');
+
+  return shareChoices(id,reply||campusStories[id][5],'no');
  }
  if(!removeItem(item))return;
  if(id==='cold'){
@@ -1373,7 +1489,10 @@ function offer(id,item){
 }
 function record(id,text){state.clues[id]=true;reward(id,true);dialogue(id,text,[standardClose('记入笔记本')],'joy')}
 
-
+function lastPostcard(){
+ const ids=[...state.stories.keys()];if(!ids.length)return '<p class="note">一间教室，四个气候带，五种不同的命运。</p>';
+ const id=ids[ids.length-1];return '<div class="postcard">'+storyStamp(id)+'<div><b>下课留言 · '+student(id).name+'</b><br>'+remembered(id)[2]+'</div></div>';
+}
 
 
 
@@ -1391,10 +1510,10 @@ function record(id,text){state.clues[id]=true;reward(id,true);dialogue(id,text,[
 
 
 function talkTA(repeat=false){
- if(!repeat)return dialogue('ta','同一间教室，两张报修单，一张嫌冷，一张嫌热。能不能去看看谁需要帮忙？帮他们缓过来，或许就能打听到空调密码。\n\n弄清哪边冷、哪边热，再回来找我。按 N 能翻看线索。',[standardClose('好，我去问问')]);
- if(state.doorUnlocked)return dialogue('ta',clueReminder()||'你已经在访客名单上了。隔壁现在有两位老师值班。');
- if(!state.visitedA||!state.visitedC)return dialogue('ta','两边的情况都了解了吗？我得把这两张报修单对上。');
- dialogue('ta','你回来了。有人写「手指僵得写不了字」，是哪边交的？',[action('后门附近',quizWrong),action('面向讲台的左手边',quizSecond),action('面向讲台的右手边',quizWrong)]);
+ if(!repeat)return storyGreeting('ta','两张单子都没填座位。帮我看看谁需要帮忙，顺便打听一下空调密码？上次师傅设密码时，有同学就在旁边。\n\n弄清哪边冷、哪边热，再回来找我开办公室的门。按 N 可以回看线索。',[standardClose('好，我去问问')]);
+ if(state.doorUnlocked)return storyGreeting('ta',clueReminder()||'你已经在访客名单上了。隔壁现在有两位老师值班。');
+ if(!state.visitedA||!state.visitedC)return storyGreeting('ta','两边的情况都了解了吗？我得把这两张报修单对上。');
+ storyGreeting('ta','你回来了。有人写「手指僵得写不了字」，是哪边交的？',[action('后门附近',quizWrong),action('面向讲台的左手边',quizSecond),action('面向讲台的右手边',quizWrong)]);
 }
 function quizWrong(){keySound('no');dialogue('ta','奇怪，和我这里的记录对不上。',[action('再核对一次',()=>talkTA(true)),standardClose('我再去看看')],'no')}
 function quizSecond(){keySound('yes');dialogue('ta','还有一张被折成了扇子。这张呢？',[action('中间几排',quizWrong),action('左边那列',quizWrong),action('右边那列',grantAccess)],'surprise')}
@@ -1411,10 +1530,10 @@ function grantAccess(){
 
 function talkProfessor(){
  if(!state.clues.professor)reward('prof');state.clues.professor=true;
- if(state.favorite)return dialogue('prof','这杯咖啡很好喝。看来你不仅关心同学，也很关心教授的精神状态。\n\n不过，控制卡还是在隔壁办公室我的桌上。');
+ if(state.favorite)return storyGreeting('prof','这杯咖啡很好喝。看来你不仅关心同学，也很关心教授的精神状态。\n\n不过，控制卡还是在隔壁办公室我的桌上。');
  const actions=[];
  if(hasItem('hot'))actions.push(action('☕ 请教授喝热咖啡',()=>{if(!removeItem('hot'))return;state.favorite=true;reward('prof',true);dialogue('prof','哦？居然还记得给我带咖啡。很有心嘛！我记住你了。\n\n至于空调的事情……希望你能找到一个让所有同学都满意的方案。',[action('谢谢教授！',()=>{closeModal();toast("教授在点名册上画了一颗星。")},'primary')],'joy')},'primary'));
- actions.push(standardClose('明白了'));dialogue('prof','空调的卡？上课前我把它和备用讲义一起放进办公室的抽屉了。咳，先听课。',actions);
+ actions.push(standardClose('明白了'));storyGreeting('prof','空调的卡？上课前我把它和备用讲义一起放进办公室的抽屉了。咳，先听课。',actions);
 }
 // 办公室视野遮挡和路径规划。线段与扩展矩形求交。
 function segmentBoxHit(a,b,box,padding=0){
@@ -1635,7 +1754,7 @@ function finishGame(id,reason){
  if(state.ended)return;state.ended=true;state.endingName=id;clearStealth();keys.clear();toastLeft=0;$('toast').hidden=$('alertHUD').hidden=$('prompt').hidden=true;const reportText=saveEnding(id);
  const [icon,title,subtitle,story,quote,col]=endings[id],temps=state.balance.map((t,i)=>'ABCD'[i]+' '+t+'°C').join('　');
  const stats=[['实际游戏耗时',formatTime(state.elapsed)],['剩余上课时间',formatTime(state.timeLeft)],['办公室被抓',state.catches+' 次'],['体力耗尽',state.collapses+' 次'],['教授好感',state.favorite?'🌟 已点亮':'未点亮'],['已发现线索',Object.values(state.clues).filter(Boolean).length+' / 9']];
- showModal('ending','MISSION REPORT / 结局报告','<div class="ending"><div class="endingIcon">'+(id==='favorite'&&sprites.profStar?artImage('profStar','starTeacher'):icon)+'</div><h1 style="color:'+col+'">'+title+'</h1><h3 style="color:'+col+'">'+subtitle+'</h3><p class="gold">'+reportText+'</p><p>'+reason+'</p><p>'+story+'</p><div class="box"><strong>'+quote+'</strong></div><div class="box">'+stats.map(([k,v])=>'<div class="row"><span>'+k+'</span><strong>'+v+'</strong></div>').join('')+(id!=='chaos'?'<div class="note">'+temps+'</div>':'')+'</div><p class="note">一间教室，四个气候带，五种不同的命运。</p></div>',[action('↻ 重新开始',restartGame,'primary'),action('成就册',openAlbum)],{fixed:true,wide:true});updateHUD();if(id==='chaos')chime(state.wrongAttempts>=3?'no':'miss');else sparkle(id==='perfect'||id==='favorite'?'win':'clue');
+ showModal('ending','MISSION REPORT / 结局报告','<div class="ending"><div class="endingIcon">'+(id==='favorite'&&sprites.profStar?artImage('profStar','starTeacher'):icon)+'</div><h1 style="color:'+col+'">'+title+'</h1><h3 style="color:'+col+'">'+subtitle+'</h3><p class="gold">'+reportText+'</p><p>'+reason+'</p><p>'+story+'</p><div class="box"><strong>'+quote+'</strong></div><div class="box">'+stats.map(([k,v])=>'<div class="row"><span>'+k+'</span><strong>'+v+'</strong></div>').join('')+(id!=='chaos'?'<div class="note">'+temps+'</div>':'')+'</div>'+lastPostcard()+'</div>',[action('↻ 重新开始',restartGame,'primary'),action('成就册',openAlbum)],{fixed:true,wide:true});updateHUD();if(id==='chaos')chime(state.wrongAttempts>=3?'no':'miss');else sparkle(id==='perfect'||id==='favorite'?'win':'clue');
 }
 function restartGame(){hallView=false;$('badgePop').hidden=true;toastLeft=0;burst=null;beatIndex=nextTick=0;closeModal(true);state=makeState();teachers=makeTeachers();keys.clear();camera.x=state.player.x;camera.y=state.player.y;accumulator=hudAccumulator=0;lastBagSignature='';$('breathPanel').hidden=$('searchBox').hidden=$('toast').hidden=$('alertHUD').hidden=true;updateHUD();showIntro()}
 // 暂停是覆盖在原界面之上的独立对话框，恢复时保留原来的对话或输入进度。
@@ -2345,14 +2464,36 @@ function drawReward(){
   const phi=i*TAU/9,rad=16+Math.min(t*55,32),cx=x+Math.cos(phi)*rad,cy=y+Math.sin(phi)*rad+t*t*8;
   const size=2+Math.round(Math.abs(Math.sin(t*7+i))*3);F(cx-size,cy-1,2*size,3,i%2?'#fff3a5':'#6af3bd');F(cx-1,cy-size,3,2*size,'#fffbd1');
  }
- tokenAt(x,y,r.heart?'heart':'ok',true);ctx.restore();
+ if(r.stamp&&paperStamps.has(r.stamp)){
+  const X=Math.round(x),Y=Math.round(y);F(X-18,Y-18,36,36,'#122336');F(X-16,Y-16,32,32,'#ffd899');F(X-14,Y-14,28,28,'#284052');ctx.imageSmoothingEnabled=false;ctx.drawImage(paperStamps.get(r.stamp),X-12,Y-12,24,24);
+ }else tokenAt(x,y,r.heart?'heart':'ok',true);ctx.restore();
+}
+// Mia 和小满的故事在两块投影屏上接力。角色只在屏内活动，不参与碰撞。
+function projectorCat(){
+ if(state.catStart==null||!sprites.screen)return;
+ const t=quietMotion.matches?0:(elapsedAnimation-state.catStart)%8,phase=t%4,turn=t>=4;
+ const rush=clamp((phase-.9)/1.65,0,1),u=rush*rush*(3-2*rush),jump=Math.max(0,1-Math.abs(phase-2.6)*3);
+ const paw=phase>1&&phase<2.5&&Math.floor(phase*11)%2?2:0;
+ const pounce=state.stories.get('peer2')===1?10:16;
+ for(const left of [191,863]){
+  ctx.save();ctx.translate(left+103,184);if((left===863)!==turn)ctx.scale(-1,1);
+  const dot=Math.round(-34+111*clamp((phase-.25)/1.7,0,1)),dy=-9-Math.round(2*Math.sin(t*6)+jump*16);
+  if(phase<2.65||phase>3.55){F(dot-4,dy-4,9,9,'#ff494769');F(dot-2,dy-2,5,5,'#f42e48');F(dot,dy-1,2,2,'#fff1d1')}
+  ctx.translate(Math.round(-65+124*u),Math.round(-jump*pounce));
+  const edge='#382135',fur='#ffbf63',light='#fff2ce';
+  const tail=phase<1?Math.round(2*Math.sin(t*7)):0;
+  F(-15,-8,9,4,edge);F(-16,-14+tail,4,9-tail,edge);F(-15,-13+tail,2,7-tail,fur);F(-14,-7,7,2,fur);
+  F(-10,-12,18,10,edge);F(-9,-11,16,7,fur);F(-7,-11,2,4,'#c37343');F(-3,-11,2,3,'#c37343');
+  F(-9+paw,-5,5,5,edge);F(3-paw,-5,5,5,edge);F(-8+paw,-3,3,2,light);F(4-paw,-3,3,2,light);
+  ctx.translate(0,phase>.63&&phase<1?3:0);F(0,-18,13,11,edge);F(0,-21,4,5,edge);F(9,-21,4,5,edge);F(1,-17,11,9,fur);F(1,-19,2,3,fur);F(10,-19,2,3,fur);F(3,-12,9,4,light);F(5,-14,2,3,edge);F(10,-14,2,3,edge);F(8,-11,2,1,'#de7466');ctx.restore();
+ }
 }
 function render(){
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,screenW,screenH);F(0,0,screenW,screenH,hallView?'#191522':'#1c1a27');
 
  ctx.save();ctx.translate(screenW/2,screenH/2);ctx.scale(zoom,zoom);ctx.translate(-camera.x,-camera.y);
  if(hallView){ctx.beginPath();ctx.rect(0,0,1252,952);ctx.rect(40,-169,1180,169);ctx.clip()}
- ctx.drawImage(floorCache,0,0);drawWalls();drawWindows();drawChairs();drawVent();for(const t of teachers)drawVisionCone(t);for(const o of furniture)drawFurniture(o);drawNPCs();for(const a of seatsAll)chairBack(a);for(const t of teachers)drawTeacher(t);drawPlayer();drawInteractionHighlight();drawReward();ctx.restore();drawScreenEffects();drawMinimap();updateInteractionPrompt();
+ ctx.drawImage(floorCache,0,0);drawWalls();projectorCat();drawWindows();drawChairs();drawVent();for(const t of teachers)drawVisionCone(t);for(const o of furniture)drawFurniture(o);drawNPCs();for(const a of seatsAll)chairBack(a);for(const t of teachers)drawTeacher(t);drawPlayer();drawInteractionHighlight();drawReward();ctx.restore();drawScreenEffects();drawMinimap();updateInteractionPrompt();
  if(modal==='dialogue'&&speaker)drawPortrait(speaker.n);
  drawSparkles();
 }
