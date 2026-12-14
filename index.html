@@ -80,11 +80,11 @@ html,body,button,kbd,table,dialog{font-family:CampusBits,'PingFang SC','Microsof
 #modal:has(.vending){width:min(822px,96vw)}.vending{display:grid;grid-template-columns:31% 1fr;gap:20px;align-items:center}.vending aside{text-align:center;color:#bad5dc;font-size:14px}.vending aside b{color:#ffe18a;font-size:20px;display:block;margin:12px 0 0}.shopArt{width:100%;display:block;filter:drop-shadow(0 6px #091b29)}.vending .box{margin:8px 0;padding:9px 13px}.vending .drinkIcon{flex:none;font-size:45px;line-height:1}.vending .drinkIcon .pxStamp{image-rendering:auto}.vending .drinkRow{font-size:14px;line-height:1.45;gap:10px}#modal .vending h3{margin:1px 0 3px}.vending .actionRow{margin-top:7px}.vending .actionRow button{font-size:14px;padding:8px 4px}.itemInfo{display:flex;align-items:center;gap:18px}.detailDrink{height:90px;max-width:95px;object-fit:contain}.starTeacher{height:124px;vertical-align:middle}.slot canvas[width="80"],.slot canvas[width="96"],#portrait[width="256"]{image-rendering:auto}
 @media(max-width:735px),(max-height:625px){.arrivalArt{grid-template-columns:48% 1fr}.arrivalArt p{font-size:13px;line-height:1.5}.arrivalArt .titleArt .subline{font-size:14px}.arrivalArt .eyebrow{font-size:11px}#modal:has(.arrivalArt) .titleArt h1{font-size:clamp(19px,4vw,30px);line-height:1.08}.vending{grid-template-columns:25% 1fr;gap:12px}#modal:has(.vending){padding:12px}.vending .drinkIcon{font-size:34px}}
 @media(max-width:575px){.arrivalArt{display:block}.campusScene{max-height:23vh}.arrivalArt .titleArt{text-align:center;padding:5px 12px!important}.arrivalArt h1 br{display:none}#modal:has(.arrivalArt) .titleArt h1{font-size:0;margin:5px 0}#modal:has(.arrivalArt) .titleArt h1:after{content:'OPERATION: SAVE THE CLASSROOM';font-size:16px}.arrivalArt p br{display:none}#modal:has(.arrivalArt){padding:12px}#modal:has(.arrivalArt) .guideGrid{grid-template-columns:repeat(2,1fr);font-size:12px}.vending{display:block}.vending aside{display:flex;align-items:center;justify-content:center;gap:12px}.vending aside b{margin:0;font-size:15px}.shopArt{width:40px}.vending .box{padding:8px}.vending .actionRow button{font-size:12px}}
-</style></head>
+.mentorMemo{display:flex;align-items:center;gap:12px}.memoSprite{height:60px;width:37px;object-fit:contain}#portrait[width="80"]{image-rendering:pixelated}#wideView{pointer-events:auto;font-size:13px;width:100%;padding:4px 2px;margin-top:7px;color:#ffdf98}#wideView[aria-pressed="true"]{background:#325451;color:#a6ffdc}#mapBox{display:flex;flex-direction:column}#wideView{order:2}body.pan #prompt{left:auto;right:14px;bottom:25px;transform:none}body.pan #bottomHUD{--slotw:min(15vw,84px);--sloth:69px;--tile:29px;bottom:8px}body.pan #inventory{padding:5px}body.pan .slot .itemName,body.pan .noteKey{font-size:13px}body.pan #notebookBtn{height:82px;min-width:84px}body.pan #bookPixel{height:29px;width:29px}</style></head>
 <body>
 <canvas id="game" aria-label="港大金钟空调大作战游戏地图"></canvas>
 <div id="hud"><div id="leftHUD"><div id="mapBox" class="pixelPanel">
-<div class="eyebrow">CAMPUS / 全局地图</div><canvas id="minimap" width="448" height="266"></canvas>
+<div class="eyebrow">CAMPUS / 全局地图</div><button id="wideView" hidden>教室全景　M</button><canvas id="minimap" width="448" height="266"></canvas>
 <div class="mapLegend"><span style="color:#fff28c">● 玩家</span><span style="color:#eae9db">● 人物</span><span style="color:#ff877c">● 老师</span><span class="cupKey"><i></i>饮品</span></div></div>
 <div id="taskBox" class="pixelPanel"><div class="row" style="margin:0"><span class="eyebrow">⏱ 下课倒计时</span><span id="timer">08:00</span></div><div id="objective" hidden>先和后门旁的助教聊聊。</div><div id="progress5" hidden><span>密码 [N] <b id="halves">◇ ◇</b></span><span>控制卡 <b id="card5">◇</b></span></div><button id="pauseKey" hidden>Ⅱ　暂停 <kbd>P</kbd></button></div></div>
 <div id="rightHUD" class="pixelPanel"><div class="eyebrow">THERMAL MONITOR</div><div class="row"><span id="temperature">20°C</span><span id="zoneName">B 区</span></div><div class="row"><span>❤️ 舒适度</span><strong id="hpValue">100 / 100</strong></div><div class="bar"><div id="hpBar"></div></div>
@@ -104,7 +104,7 @@ html,body,button,kbd,table,dialog{font-family:CampusBits,'PingFang SC','Microsof
  <div id="pauseMain"><button id="resumeBtn" class="primary" autofocus>▶ 继续游戏</button>
  <div class="soundRack"></div><button id="pauseAlbum">成就册</button>
  <button id="instructions" aria-expanded="false">操作说明</button>
- <div id="how" class="box" hidden>WASD / 方向键　移动<br>Shift　冲刺　 ·　 E　互动或藏身<br>1 / 2 / 3　选中背包，再按一次使用<br>N　笔记本　 ·　 空格　屏息<br>P　随时暂停　 ·　 Esc　关闭弹窗或暂停</div>
+ <div id="how" class="box" hidden>WASD / 方向键　移动<br>Shift　冲刺　 ·　 E　互动或藏身<br>1 / 2 / 3　选中背包，再按一次使用<br>M　教室全景 / 跟随视角<br>N　笔记本　 ·　 空格　屏息<br>P　随时暂停　 ·　 Esc　关闭弹窗或暂停</div>
  <button id="againBtn">重新开始</button></div>
  <div id="confirmAgain" hidden><p>重新开始会清空这局进度。</p><button id="keepGame">返回暂停菜单</button><button class="danger" id="resetBtn">确认重新开始</button></div>
 </dialog>
@@ -605,7 +605,7 @@ async function loadCampusArt(){
  const frames={ta:[.32,.095,.36,.81],prof:[.34,.12,.32,.75],profPin:[.30,.06,.4,.41],profStar:[.3,.055,.4,.89],taFace:[.085,0,.79,.986],profFace:[.035,.025,.89,.964],machine:[.067,.008,.866,.99],kiosk:[.083,.02,.84,.978],hot:[.26,.245,.475,.582],tea:[.238,.153,.52,.711],ice:[.282,.145,.43,.717]};
  await Promise.all(Object.entries(artFiles).map(async([key,url])=>{try{
   const img=new Image();img.src=url;await img.decode();sprites[key]=artSlice(img,frames[key],key==='ta');
-  if(key==='staff')for(const [i,[a,b]] of [[79,245],[286,452],[473,628],[644,817],[849,1028]].entries())sprites['turn'+i]=artSlice(img,[a/1086,.707,(b-a)/1086,.287]);
+  if(key==='staff')sprites.facultyID=artSlice(img,[.335,.02,.33,.665]);
   if(key==='hall'){
    sprites.ceiling=artSlice(img,[.045,.032,.91,.208]);sprites.screen=artSlice(img,[.218,.253,.178,.151]);sprites.podium=artSlice(img,[.462,.399,.087,.076]);
    sprites.carpet=artSlice(img,[.239,.45,.091,.054]);
@@ -694,6 +694,9 @@ const items={
 };
 const arrival={x:814,y:808,direction:'right'},keys=new Set(),camera={x:arrival.x,y:arrival.y};
 let screenW,screenH,zoom,dpr,modal=null,elapsedAnimation=0,lastFrame=performance.now(),accumulator=0,hudAccumulator=0,lastBagSignature='';
+let hallView=false;
+function switchHallView(){if(!modal&&!paused&&state.started&&!state.ended&&state.player.x<1220&&state.player.y<925){hallView=!hallView;keySound('tap');$('wideView').blur()}}
+$('wideView').onclick=switchHallView;
 let paused=false,toastLeft=0;
 function resize(){
  screenW=innerWidth;screenH=innerHeight;dpr=Math.min(devicePixelRatio||1,2);
@@ -708,17 +711,37 @@ const officeDoor=rect(1220,728,32,144);
 const windows=Array.from({length:6},(_,i)=>({id:'window'+i,type:'window',x:410+i*75,y:62,w:62,h:47,label:'查看窗户'}));
 const furniture=[];
 function addFurniture(id,type,x,y,w,h,label='',interactive=false){const o={id,type,x,y,w,h,label,interactive};furniture.push(o);return o}
-addFurniture('lectern','lectern',524,157,180,53);
+addFurniture('lectern','lectern',540,157,180,53);
 addFurniture('timetable','timetable',763,151,83,78,'',true);
 addFurniture('oldPanel','oldPanel',44,181,53,72,'',true);
-// 三排座位共用一套坐标，便于按实景调整桌距。
-const seats=[172,386,614,842,1056],rows=[300,456,612];
-for(const [j,y] of rows.entries())for(const [i,x] of seats.entries()){
- const own=j===1&&i===2;
- addFurniture(own?'ownDesk':'desk'+j+i,own?'ownDesk':'desk',x-76,y,152,50,'',own);
+// 每一排同一条抛物线控制桌面、座位、阶沿、小地图与碰撞。坐标以中轴为基准。
+const axis=630, gap=46, deskDepth=46;
+const tiers=[{y:345,span:436,rise:86},{y:515,span:482,rise:99},{y:685,span:526,rise:113}];
+const arch=(r,x)=>r.y-r.rise*((x-axis)/r.span)**2;
+const chairRows=tiers.map((r,j)=>Array.from({length:8},(_,k)=>{
+ const side=k<4?-1:1,slot=k<4?3-k:k-4;
+ const x=axis+side*Math.round(96+slot*(r.span-157)/3),y=Math.round(arch(r,x));
+ return {x,y,row:j,k,side,seatY:y+79,angle:Math.atan(-2*r.rise*(x-axis)/(r.span*r.span))};
+}));
+const places=[[0,2,3,5,7],[0,1,3,5,7],[0,2,4,6,7]],place=(col,j)=>chairRows[j][places[j][col]];
+const ownPlace=place(2,1);
+addFurniture('ownDesk','ownDesk',ownPlace.x-33,ownPlace.y+3,66,41,'',true);
+// 最近十二像素的弧段按桌面法线拓宽，边缘按圆角处理。
+function deskHit(x,y){
+ const u=Math.abs(x-axis);if(u<gap-PLAYER_R)return false;
+ for(const r of tiers){if(u>r.span+PLAYER_R||y<r.y-r.rise-20||y>r.y+deskDepth+20)continue;
+ const dx=clamp(u,gap,r.span),top=arch(r,axis+dx),slope=2*r.rise*dx/(r.span*r.span);
+ const dy=y<top?top-y:Math.max(0,y-top-deskDepth);
+ if((u-dx)**2+dy**2/(1+slope*slope)<PLAYER_R**2)return true}
+ return false;
 }
-addFurniture('grille','vent',128,85,176,69,'',true);
-for(const [id,x,y] of [['fern',1098,126],['fig',100,811],['palm',1040,1105]])addFurniture(id,'plant',x,y,53,55);
+
+
+
+
+
+addFurniture('grille','vent',53,91,130,61,'',true);
+for(const [id,x,y] of [['fern',1103,154],['fig',100,811],['palm',1040,1105]])addFurniture(id,'plant',x,y,53,55);
 
 
 
@@ -739,13 +762,14 @@ for(const [type,x,y,w,h] of [
  ['partition',1540,408,38,106],['partition',1770,693,38,102],['partition',1604,827,40,68],
  ['shelf',1280,922,70,94],['plant',1774,247,49,51],['cooler',2010,906,60,90]
 ])addFurniture(type+x+'_'+y,type,x,y,w,h);
-const officeObstacles=furniture.filter(o=>o.x>=OFFICE_X), classroomColliders=[...structuralWalls,...furniture,...windows];
+const officeObstacles=furniture.filter(o=>o.x>=OFFICE_X), classroomColliders=[...structuralWalls,...furniture.filter(o=>o.type!=='ownDesk'),...windows];
+classroomColliders.push(rect(40,60,360,133),rect(858,60,362,133));
 const NPCS=[
- {id:'cold',name:'晓晴',x:172,y:539,shirt:'#976481',hair:'#493b55',skin:'#f0c5a6',accent:'#9ce3ff',direction:'up'},
- {id:'hot',name:'阿朗',x:1056,y:695,shirt:'#478580',hair:'#744933',skin:'#e8ad83',accent:'#ffbe80',direction:'left'},
- {id:'coffee',name:'柏言',x:842,y:383,shirt:'#70669b',hair:'#3c3030',skin:'#edc2a3',accent:'#f3d199',direction:'up'},
+ {id:'cold',name:'晓晴',x:place(0,1).x,y:place(0,1).seatY,shirt:'#976481',hair:'#493b55',skin:'#f0c5a6',accent:'#9ce3ff',direction:'up'},
+ {id:'hot',name:'阿朗',x:place(4,2).x,y:place(4,2).seatY,shirt:'#478580',hair:'#744933',skin:'#e8ad83',accent:'#ffbe80',direction:'left'},
+ {id:'coffee',name:'柏言',x:place(3,0).x,y:place(3,0).seatY,shirt:'#70669b',hair:'#3c3030',skin:'#edc2a3',accent:'#f3d199',direction:'up'},
  {id:'ta',name:'助教 TA',x:876,y:800,shirt:'#428c75',hair:'#293c40',skin:'#f2c8a0',accent:'#8de9bf',direction:'down'},
- {id:'prof',name:'教授',x:614,y:251,shirt:'#43567d',hair:'#7d8794',skin:'#e0b28f',accent:'#f3db94',direction:'down'}
+ {id:'prof',name:'教授',x:630,y:251,shirt:'#43567d',hair:'#7d8794',skin:'#e0b28f',accent:'#f3db94',direction:'down'}
 ];
 const classmates=[
  [0,0,'可欣','我把今天的日期写成了截止日期。刚刚自己吓自己一跳。','还好还有两周。等一下，是这周日吗？'],
@@ -760,11 +784,11 @@ const classmates=[
  [2,2,'一禾','你觉得这个字体大不大？我们组光挑字体就开了两次会。','刚收到消息，决定改回第一版。'],
  [3,2,'乐文','别踩到我的耳机。刚刚滚到过道了。','哦，在我耳朵上。谢谢你陪我找。']
 ];
-classmates.forEach(([col,row,name,first,again],i)=>NPCS.push({id:'peer'+i,name,x:seats[col],y:rows[row]+83,first,again,variant:i%5,shirt:['#517690','#b66651','#59826e','#b79759','#866992','#567590'][i%6],hair:['#3f3543','#775143','#493c36','#252c39'][i%4],skin:['#efbf9f','#d6a178','#f3cfae'][i%3],accent:'#efdfba',direction:['up','left','right','up'][i%4]}));
+classmates.forEach(([col,row,name,first,again],i)=>NPCS.push({id:'peer'+i,name,x:place(col,row).x,y:place(col,row).seatY,first,again,variant:i%5,shirt:['#517690','#b66651','#59826e','#b79759','#866992','#567590'][i%6],hair:['#3f3543','#775143','#493c36','#252c39'][i%4],skin:['#efbf9f','#d6a178','#f3cfae'][i%3],accent:'#efdfba',direction:['up','left','right','up'][i%4]}));
 // 每个学生的课间动作、相位与桌面物件保持一致。
 const studyModes=['write','type','phone','read','sketch','read','water','write','phone','type','water'];
 NPCS.forEach((n,i)=>{n.activity=n.first?studyModes[Number(n.id.slice(4))]:n.id;n.phase=(i*1.73)%6.28});
-const deskOwners=new Map(NPCS.map(n=>[(n.x-76)+','+(n.y-83),n]));
+const seatsAll=chairRows.flat();for(const a of seatsAll){a.owner=NPCS.find(n=>n.x===a.x&&n.y===a.seatY);if(a.owner)a.owner.seat=a}
 // 两人独立计时。外圈经过上下两端，内圈从中间两条过道切入。
 const routes=[
  [[1403,235],[1944,235],[1944,542],[1944,1060],[1403,1060],[1403,781],[1403,542]],
@@ -934,10 +958,10 @@ function standardClose(label='继续探索'){return action(label,()=>closeModal(
 function simpleMessage(title,text){showModal('message',title,'<div class="box">'+text+'</div>',[standardClose()])}
 function showIntro(){
  showModal('intro','HKU ADMIRALTY CAMPUS',
- '<section class="arrivalArt"><img class="campusScene" alt="金钟校区阶梯教室" src="'+artFiles.hall+'"><div class="titleArt"><div class="eyebrow">PERIOD 11　 /　两张报修单</div><h1>OPERATION:<br>SAVE THE<br>CLASSROOM</h1><div class="subline">港大金钟空调大作战</div>'+
+ '<section class="arrivalArt"><img class="campusScene" alt="金钟校区阶梯教室" src="'+artFiles.hall+'"><div class="titleArt"><div class="eyebrow">PERIOD 12　 /　两张报修单</div><h1>OPERATION:<br>SAVE THE<br>CLASSROOM</h1><div class="subline">港大金钟空调大作战</div>'+
 
  '<p>离下课还有 <strong class="gold">8 分钟</strong>。<br>同一间教室，有人冷得发抖，有人热得直扇风。你能解开空调锁吗？</p></div></section>'+
- '<div class="guideGrid"><div><kbd>WASD</kbd> / <kbd>方向键</kbd> 移动</div><div><kbd>Shift</kbd> 冲刺</div><div><kbd>E</kbd> 互动 / 躲藏</div><div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 背包</div><div><kbd>N</kbd> 线索笔记本</div><div><kbd>Space</kbd> 屏住呼吸</div><div class="introPause"><kbd>P</kbd> 随时暂停　<kbd>Esc</kbd> 关闭弹窗或暂停</div></div><div class="soundRack" id="soundIntro"></div>',
+ '<div class="guideGrid"><div><kbd>WASD</kbd> / <kbd>方向键</kbd> 移动</div><div><kbd>Shift</kbd> 冲刺</div><div><kbd>E</kbd> 互动 / 躲藏</div><div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 背包</div><div><kbd>N</kbd> 线索笔记本</div><div><kbd>Space</kbd> 屏住呼吸</div><div class="introPause"><kbd>M</kbd> 教室全景　<kbd>P</kbd> 随时暂停　<kbd>Esc</kbd> 关闭弹窗或暂停</div></div><div class="soundRack" id="soundIntro"></div>',
 
  [action('▶ 开始上课',()=>{state.started=true;wakeAudio();closeModal(true)},'primary'),action('成就册',openAlbum)],{fixed:true,wide:true});
  refreshAudio();
@@ -1045,7 +1069,7 @@ function openItemMenu(i){
  else if(id==='pass'){state.passAvailable=true;toast('控制卡已放回教授办公桌，可以重新搜查。')}
  else toast('已丢弃饮料，饮料机可以免费重新领取。');closeModal()
  },'danger'),action('返回',()=>closeModal()));
- showModal('item',item.icon+' '+item.full,'<div class="box itemInfo">'+(drinkKeys.includes(id)?artImage(id,'detailDrink'):id==='pass'?artImage('profPin','detailDrink'):'')+item.description+'</div><p class="note">不想丢弃道具？可以前往走廊临时置物台寄存。外套与控制卡丢弃后会回到原来的拾取地点。</p>',actions);
+ showModal('item',item.icon+' '+item.full,'<div class="box itemInfo">'+(drinkKeys.includes(id)?artImage(id,'detailDrink'):id==='pass'?artImage('facultyID','detailDrink'):'')+item.description+'</div><p class="note">不想丢弃道具？可以前往走廊临时置物台寄存。外套与控制卡丢弃后会回到原来的拾取地点。</p>',actions);
 }
 function pickupJacket(){if(state.jacketAvailable&&addItem('jacket')){state.jacketAvailable=false;reward('ownDesk');toast('🧥 拾取了 HKU 厚外套！在背包中时自动提供抗寒保护。')}}
 function consumeDrink(id){
@@ -1086,7 +1110,7 @@ function clearStealth(){Object.assign(state,{hidden:null,hideEntry:null,breathAc
 function teleport(x,y){Object.assign(state.player,{x,y,moving:false,running:false,direction:'up'});camera.x=x;camera.y=y;keys.clear()}
 function subtractTime(seconds){state.timeLeft=Math.max(0,state.timeLeft-seconds);if(state.timeLeft<=0){finishGame('chaos','下课铃响了，你还没能拯救教室。');return true}return false}
 function collapse(){
- if(state.ended)return;const reason=dangerType();state.collapses++;state.hp=100;state.exposure=0;closeModal(true);clearStealth();teachers=makeTeachers();teleport(614,539);
+ if(state.ended)return;const reason=dangerType();state.collapses++;state.hp=100;state.exposure=0;closeModal(true);clearStealth();teachers=makeTeachers();teleport(ownPlace.x,ownPlace.seatY+35);
  if(!subtractTime(20))toast((reason==='hot'?'🥵 你在窗边热晕了！':'🥶 你在风口冻僵了！')+'同学把你扶回中央区。时间 -20 秒。',4200);
 }
 function thermalLoss(){return state.exposure<2?5:state.exposure<7?10:14}
@@ -1122,6 +1146,9 @@ function updateSurvival(dt){
 
 
 function updateHUD(){inspectBadges();
+
+ const pano=$('wideView');pano.hidden=!state.started||state.ended||state.player.y>=925||state.player.x>=1220||screenW<740;
+ if(pano.getAttribute('aria-pressed')!==String(hallView)){pano.setAttribute('aria-pressed',String(hallView));pano.textContent=hallView?'跟随视角　M':'教室全景　M';document.body.classList.toggle('pan',hallView)}
  $('pauseKey').hidden=!state.started||state.ended;
  meterFrame();
  const z=currentZone(),r=dangerType();$('temperature').textContent=z.temp+'°C';$('temperature').style.color=$('zoneName').style.color=z.color;$('zoneName').textContent=z.name;
@@ -1142,6 +1169,7 @@ function updateHUD(){inspectBadges();
 function distanceToBox(p,b){return Math.hypot(p.x-clamp(p.x,b.x,b.x+b.w),p.y-clamp(p.y,b.y,b.y+b.h))}
 function canMoveTo(x,y){
  if(x<40+PLAYER_R||x>2120-PLAYER_R||y<60+PLAYER_R||y>1240-PLAYER_R)return false;
+ if(x<1220&&y<840&&(deskHit(x,y)||seatsAll.some(a=>Math.abs(a.x-x)<36&&Math.hypot(x-a.x,y-a.seatY-2)<33)))return false;
  const p={x,y};for(const b of classroomColliders)if(distanceToBox(p,b)<PLAYER_R)return false;
  if(!state.doorUnlocked&&distanceToBox(p,officeDoor)<PLAYER_R)return false;
  return !NPCS.some(n=>distance(p,n)<29);
@@ -1156,14 +1184,29 @@ function updateMovement(dt){
  state.stamina=clamp(state.stamina+(p.running?-23:17)*dt,0,100);if(state.stamina<=0){state.exhausted=true;p.running=false}
  const speed=p.running?RUN_SPEED:WALK_SPEED;
  if(p.moving){p.walkCycle+=dt*(p.running?16:10);if(state.searching){state.searching=false;state.searchProgress=0;$('searchBox').hidden=true;toast('移动中断了搜查。',1400)}}
- const x=p.x+dx*speed*dt,y=p.y+dy*speed*dt;if(canMoveTo(x,p.y))p.x=x;if(canMoveTo(p.x,y))p.y=y;
+ const dxStep=dx*speed*dt,dyStep=dy*speed*dt,x=p.x+dxStep,y=p.y+dyStep;
+ // 横向沿阶梯行走时顺着弧线，保留上下键自由进出。碰到椅角时向空侧滑动。
+ let followed=false;
+ if(dx&&!dy&&x<1215){for(const r of tiers){const d=p.y-arch(r,p.x);if(d< -45||d>deskDepth+116||Math.abs(p.x-axis)>r.span+5||Math.abs(x-axis)<gap-3)continue;
+  const nextY=p.y+arch(r,x)-arch(r,p.x);if(canMoveTo(x,nextY)){p.x=x;p.y=nextY;followed=true}break}}
+ if(!followed&&dx){if(canMoveTo(x,p.y))p.x=x;else if(!dy&&p.x<1220){for(const flip of [1,-1]){const alt=p.y+flip*Math.abs(dxStep);if(canMoveTo(x,alt)){p.x=x;p.y=alt;break}}}}
+ if(dy&&canMoveTo(p.x,y))p.y=y;
 }
-function updateCamera(dt){const w=Math.min(screenW/zoom*.27,WORLD_W/2),h=Math.min(screenH/zoom*.26,WORLD_H/2),smooth=1-Math.exp(-9*dt);camera.x+=(clamp(state.player.x,w,WORLD_W-w)-camera.x)*smooth;camera.y+=(clamp(state.player.y,h,WORLD_H-h)-camera.y)*smooth}
+function updateCamera(dt){
+ const p=state.player,inside=p.x<1220&&p.y<925;
+ if(!inside||screenW<740)hallView=false;
+ const base=clamp(Math.max(screenW/1360,screenH/810),.66,1.65),a=1-Math.exp(-10*dt),pad=screenW>900?Math.max(236,screenW*.18):180;
+ const fit=clamp(Math.min((screenH-104)/1130,(screenW-2*pad)/1260),.31,1.2);
+ zoom+=((hallView?fit:base)-zoom)*a;
+ const w=Math.min(screenW/zoom*.30,WORLD_W/2),h=Math.min(screenH/zoom*.26,WORLD_H/2);
+ const cx=hallView?axis:clamp(p.x,w,WORLD_W-w),cy=hallView?380+43/fit:clamp(p.y,h,WORLD_H-h);
+ camera.x+=(cx-camera.x)*a;camera.y+=(cy-camera.y)*a;
+}
 function nearestInteraction(){
  const p=state.player;if(state.hidden)return {id:'exitHide',label:'离开藏身处',type:'exitHide'};
  let best=null,min=Infinity;function consider(o,d,limit){if(d<=limit&&d<min){best=o;min=d}}
- if(p.x<1220&&p.y<920){for(const n of NPCS)consider({id:n.id,type:'npc',x:n.x-19,y:n.y-(n.id==='ta'||n.id==='prof'?54:43),w:38,h:n.id==='ta'||n.id==='prof'?73:63},distance(p,n)-16,62);for(const w of windows)consider(w,distanceToBox(p,w),57)}
- for(const o of furniture){if(!o.interactive||(o.x>=OFFICE_X)!==(p.x>=OFFICE_X))continue;if((o.type==='machine'||o.type==='storage')&&p.y<936)continue;if(o.type==='ownDesk'&&!state.jacketAvailable||o.type==='profDesk'&&!state.passAvailable)continue;consider(o,distanceToBox(p,o),o.type==='ownDesk'?48:58)}
+ if(p.x<1220&&p.y<920){for(const n of NPCS)consider({id:n.id,type:'npc',x:n.x-19,y:n.y-(n.seat?49:55),w:38,h:n.seat?69:76},distance(p,n)-16,62);for(const w of windows)consider(w,distanceToBox(p,w),57)}
+ for(const o of furniture){if(!o.interactive||(o.x>=OFFICE_X)!==(p.x>=OFFICE_X))continue;if((o.type==='machine'||o.type==='storage')&&p.y<936)continue;if(o.type==='ownDesk'&&!state.jacketAvailable||o.type==='profDesk'&&!state.passAvailable)continue;consider(o,distanceToBox(p,o),o.type==='ownDesk'?76:58)}
  if(p.y>680&&p.y<920)consider({...officeDoor,id:'door',type:'door',label:state.doorUnlocked?'查看办公室门禁状态':'检查办公室门禁'},distanceToBox(p,officeDoor),53);
  // 窗户与课表之间是窄走道，重叠时优先调查尚未记录的那一项。
  if(best&&(best.type==='window'||best.type==='timetable')){
@@ -1239,7 +1282,7 @@ function showNotebook(){
  [c.oldPanel,'旧面板已断电，维修单上有咖啡渍。'],
  [c.door,'助教已开通办公室门禁。总控需要四位密码和教授控制卡。'],
  [c.pass,'已在教授办公桌发现空调控制卡。']];
- showModal('notebook','📒 调查笔记本',leads()+(state.met.has('ta')?'<p class="note">助教的委托 · 帮一帮受温差困扰的同学，打听空调密码。'+(state.doorUnlocked?'':'了解两边的温度后，回去找助教。')+'</p>':'')+((state.met.has('hot')&&!c.hot||state.met.has('coffee')&&!c.coffee)?'<p class="note">后门外的走廊有饮料机。装进背包的饮品也可以送人。</p>':'')+'<div class="row"><strong class="gold">已发现线索</strong><span>'+Object.values(c).filter(Boolean).length+' / 9</span></div>'+(entries.filter(([done])=>done).map(([,a])=>'<div class="clue done">✓ '+a+'</div>').join('')||'<p class="note">这一页还是空白。听来的消息和现场发现会记在这里。</p>')+
+ showModal('notebook','📒 调查笔记本',leads()+(state.met.has('ta')?'<div class="mentorMemo">'+artImage('ta','memoSprite')+'<p class="note">助教的委托 · 帮一帮受温差困扰的同学，打听空调密码。'+(state.doorUnlocked?'':'了解两边的温度后，回去找助教。')+'</p></div>':'')+(c.professor?'<div class="mentorMemo">'+artImage('prof','memoSprite')+'<p class="note">教授的备用讲义和控制卡放在一起。</p></div>':'')+((state.met.has('hot')&&!c.hot||state.met.has('coffee')&&!c.coffee)?'<p class="note">后门外的走廊有饮料机。装进背包的饮品也可以送人。</p>':'')+'<div class="row"><strong class="gold">已发现线索</strong><span>'+Object.values(c).filter(Boolean).length+' / 9</span></div>'+(entries.filter(([done])=>done).map(([,a])=>'<div class="clue done">✓ '+a+'</div>').join('')||'<p class="note">这一页还是空白。听来的消息和现场发现会记在这里。</p>')+
  '<div class="box">办公室权限：'+(state.doorUnlocked?'✅ 已取得':'🔒 未取得')+'<br>'+(state.favorite?'🌟 教授记住了你的咖啡。<br>':'')+'被抓次数：'+state.catches+'<br>置物台寄存：'+state.storage.length+' 件</div><p class="note">快捷键：WASD / 方向键移动，Shift 冲刺，E 互动，1 / 2 / 3 选择道具，N 关闭笔记本，Space 屏息。</p>',[standardClose('关闭笔记本 [N]')],{wide:true});
 }
 $('notebookBtn').onclick=showNotebook;drawItemIcon($('bookPixel'),'book');
@@ -1264,7 +1307,7 @@ function paintTalking(n,x,y,dir,c,scale=1){
  c.save();c.translate(Math.round(x),Math.round(y));c.scale(scale,scale);
  drawCharacter(c,0,0,{...pose,seated:true,shirt:n.id==='cold'&&state.clues.cold?'#28516a':n.shirt},dir==='up'?'down':dir,false,0);
  for(const d of [-1,1]){
-  const h=d===side?pose.lift:0,body=n.id==='cold'&&state.clues.cold?'#28516a':n.shirt;
+  const h=d===side?pose.lift:0,body=n.id==='cold'&&state.clues.cold?'#28516a':portraits[n.id][5];
   fill(c,d*14-4,-10,8,13,'#273c47');fill(c,d*14-3,-9,6,11,body);
   const x0=d*(15+Math.round(h*.54));fill(c,d>0?10:x0-4,-2,Math.abs(x0)-6,7,'#273c47');fill(c,d>0?11:x0-3,-1,Math.abs(x0)-8,5,body);fill(c,x0-4,-1-h,8,h+6,'#273c47');fill(c,x0-3,-h,6,h+4,body);fill(c,x0-3,1-h,7,6,n.skin);
  }
@@ -1594,7 +1637,7 @@ function finishGame(id,reason){
  const stats=[['实际游戏耗时',formatTime(state.elapsed)],['剩余上课时间',formatTime(state.timeLeft)],['办公室被抓',state.catches+' 次'],['体力耗尽',state.collapses+' 次'],['教授好感',state.favorite?'🌟 已点亮':'未点亮'],['已发现线索',Object.values(state.clues).filter(Boolean).length+' / 9']];
  showModal('ending','MISSION REPORT / 结局报告','<div class="ending"><div class="endingIcon">'+(id==='favorite'&&sprites.profStar?artImage('profStar','starTeacher'):icon)+'</div><h1 style="color:'+col+'">'+title+'</h1><h3 style="color:'+col+'">'+subtitle+'</h3><p class="gold">'+reportText+'</p><p>'+reason+'</p><p>'+story+'</p><div class="box"><strong>'+quote+'</strong></div><div class="box">'+stats.map(([k,v])=>'<div class="row"><span>'+k+'</span><strong>'+v+'</strong></div>').join('')+(id!=='chaos'?'<div class="note">'+temps+'</div>':'')+'</div><p class="note">一间教室，四个气候带，五种不同的命运。</p></div>',[action('↻ 重新开始',restartGame,'primary'),action('成就册',openAlbum)],{fixed:true,wide:true});updateHUD();if(id==='chaos')chime(state.wrongAttempts>=3?'no':'miss');else sparkle(id==='perfect'||id==='favorite'?'win':'clue');
 }
-function restartGame(){$('badgePop').hidden=true;toastLeft=0;burst=null;beatIndex=nextTick=0;closeModal(true);state=makeState();teachers=makeTeachers();keys.clear();camera.x=state.player.x;camera.y=state.player.y;accumulator=hudAccumulator=0;lastBagSignature='';$('breathPanel').hidden=$('searchBox').hidden=$('toast').hidden=$('alertHUD').hidden=true;updateHUD();showIntro()}
+function restartGame(){hallView=false;$('badgePop').hidden=true;toastLeft=0;burst=null;beatIndex=nextTick=0;closeModal(true);state=makeState();teachers=makeTeachers();keys.clear();camera.x=state.player.x;camera.y=state.player.y;accumulator=hudAccumulator=0;lastBagSignature='';$('breathPanel').hidden=$('searchBox').hidden=$('toast').hidden=$('alertHUD').hidden=true;updateHUD();showIntro()}
 // 暂停是覆盖在原界面之上的独立对话框，恢复时保留原来的对话或输入进度。
 const pauseBox=$('pauseBox');
 function readyPause(){
@@ -1643,7 +1686,7 @@ window.addEventListener('keydown',e=>{
  }
  if(!state.started||state.ended)return;
  if(state.breathActive){if(code==='Space')keys.add('Space');if(code==='KeyE'&&!e.repeat)exitHiding();return}
- if(movementCodes.has(code))keys.add(code);if(e.repeat)return;if(code==='KeyE')return interact();if(code==='KeyN')return showNotebook();if(/^(Digit|Numpad)[123]$/.test(code))selectSlot(Number(code.slice(-1))-1);
+ if(movementCodes.has(code))keys.add(code);if(e.repeat)return;if(code==='KeyM')return switchHallView();if(code==='KeyE')return interact();if(code==='KeyN')return showNotebook();if(/^(Digit|Numpad)[123]$/.test(code))selectSlot(Number(code.slice(-1))-1);
 });
 window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>keys.clear());document.addEventListener('visibilitychange',()=>{keys.clear();lastFrame=performance.now();accumulator=0});
 // 像素占位美术。更换正式贴图时可独立替换以下绘制函数。
@@ -1665,11 +1708,13 @@ function drawFloor(){
  for(const [x,y,w,h,color] of zones){
   f(x,y,w,h,color);fc.save();fc.beginPath();fc.rect(x,y,w,h);fc.clip();
   const wood=x===40&&y===60,tw=wood?144:48,th=wood?24:48;
-  if(wood&&sprites.carpet){
-   fc.fillStyle=fc.createPattern(sprites.carpet,'repeat');fc.fillRect(x,y,w,h);f(x,y,w,h,'#2c243b44');
+  if(wood){
+   fc.fillStyle=sprites.carpet?fc.createPattern(sprites.carpet,'repeat'):'#554551';fc.fillRect(x,y,w,h);f(x,y,w,h,'#2c243b44');
    const glow=fc.createRadialGradient(614,550,40,614,550,690);glow.addColorStop(0,'#f3a56c22');glow.addColorStop(.76,'#43324a12');glow.addColorStop(1,'#130f24aa');fc.fillStyle=glow;fc.fillRect(x,y,w,h);
-   for(const r of [300,456,612]){for(let j=0;j<6;j++){f(44,r+122+j,1170,1,['#281f2c80','#281f2c70','#38283880','#b38b7f80','#92747260','#d3ab8e55'][j])}}
-   for(const col of [56,1188])for(const yy of [285,442,598,761,886]){f(col-5,yy-3,25,10,'#201b2c');f(col,yy,15,4,'#f9c387');f(col+2,yy,11,2,'#fff4d8')}
+   for(const [cx,cy,size] of [[630,875,200],[225,224,183],[1034,221,212],[630,222,268]]){const halo=fc.createRadialGradient(cx,cy,2,cx,cy,size);halo.addColorStop(0,'#ffc98052');halo.addColorStop(1,'#ffd29000');fc.fillStyle=halo;fc.fillRect(cx-size,cy-size,size*2,size*2)}
+   drawTerraces(fc);
+   for(const col of [56,1188])for(const yy of [270,424,580,742,893]){f(col-5,yy-3,25,10,'#201b2c');f(col,yy,15,4,'#f9c387');f(col+2,yy,11,2,'#fff4d8')}
+   for(const side of [40,1220]){const strip=fc.createLinearGradient(side,0,side+(side===40?104:-104),0);strip.addColorStop(0,'#0e061a87');strip.addColorStop(1,'#16092400');fc.fillStyle=strip;fc.fillRect(side===40?40:1116,60,104,860)}
    fc.restore();continue;
   }
   for(let j=0;j*th<h;j++)for(let i=-1;i*tw<w;i++){
@@ -1682,7 +1727,7 @@ function drawFloor(){
  f(540,918,180,36,'#beac90');f(1220,728,32,144,'#9daead');
  // 窗框投下斜光，温度仅由角色附近的传感器显示。
  for(const {x,y,w,h} of windows){for(let i=0;i<82;i++){
-  const a=x+4+i*3,b=y+h+5+i*3;fc.globalAlpha=(1-i/82)*.31;
+  const a=x+4+i*3,b=y+h+5+i*3;fc.globalAlpha=(1-i/82)*.15;
   f(a,b,w/2-6,3,'#fffbe0');f(a+w/2,b,w/2-6,3,'#fffbe0');
  }}fc.globalAlpha=1;
  for(let i=0;i<90;i++){fc.globalAlpha=.17*(1-i/90);f(1220-4*(i+1),146+i*2,4,490,'#ffeb99')}fc.globalAlpha=1;
@@ -1702,11 +1747,21 @@ drawFloor();
 function drawWalls(){
  for(const {x,y,w,h} of structuralWalls){F(x,y,w,h,'#344b59');F(x,y,w,6,'#738b97');F(x,y+h-7,w,7,'#253944');O(x,y,w,h,'#253743');if(w>h){for(let a=x+48;a<x+w;a+=72)F(a,y+6,2,h-13,'#263c49')}else{for(let b=y+48;b<y+h;b+=72)F(x+4,b,w-8,2,'#263c49')}}
  if(sprites.screen){
-  F(40,55,1180,63,'#967767');for(let x=40;x<1220;x+=47){F(x,59,43,52,'#b59888');F(x+1,60,3,50,'#c0a493');F(x,111,45,5,'#705968')}
-  for(let x=51;x<1206;x+=133){F(x,40,114,13,'#2c2736');F(x+5,43,104,7,'#ffcf9b');F(x+9,44,96,4,'#fffcdf')}
-  for(const x of [324,871]){F(x+4,132,174,97,'#190f264d');F(x-3,122,178,100,'#261e35');paintFit(ctx,'screen',x,122,172,99);F(x+66,115,41,8,'#f0dac4');F(x+77,116,18,5,'#473950')}
+  F(40,55,1180,63,'#967767');for(const x of [40,858]){F(x,111,362,84,'#604555');for(let i=0;i<358;i+=9){F(x+i,113,8,75,'#b58a73');F(x+i+1,113,2,74,'#e3bc94')}F(x,187,360,4,'#3b2e40');F(x,191,360,7,'#170f265a')}for(let x=40;x<1190;x+=47){F(x,59,43,52,'#b59888');F(x+1,60,3,50,'#c0a493');F(x,111,45,5,'#705968')}
+  for(let x=51;x<1140;x+=133){F(x,40,114,13,'#2c2736');F(x+5,43,104,7,'#ffcf9b');F(x+9,44,96,4,'#fffcdf')}
+  for(const x of [191,863]){F(x+4,75,208,127,'#190f2666');F(x-3,60,212,134,'#261e35');paintFit(ctx,'screen',x,61,206,131);F(x+83,50,41,13,'#443346');F(x+85,51,37,9,'#e8ceb5');F(x+98,54,12,6,'#473950')}
  }
  if(sprites.ceiling){ctx.save();ctx.imageSmoothingEnabled=true;ctx.drawImage(sprites.ceiling,40,-168,1180,205);ctx.restore();F(40,33,1180,6,'#292332')}
+ // 两面吸音木墙与后门台沿，门口范围不遮挡。
+ for(const left of [true,false]){
+  const x=left?0:1220,w=left?40:32;for(const [top,end] of (left?[[60,920]]:[[60,728],[872,920]])){
+   F(x,top,w,end-top,'#261e32');F(x+4,top,w-8,end-top,'#685261');for(let y=top+4;y<end-9;y+=11){F(x+5,y,w-10,8,'#937364');F(x+5,y,w-10,2,'#e2af85')}
+   F(x+(left?w-6:3),top,3,end-top,'#ffdbab');
+  }
+ }
+ for(const [x,w] of [[40,494],[726,494]]){F(x,920,w,32,'#282032');F(x,922,w,19,'#554152');F(x,922,w,4,'#c59472');F(x,927,w,3,'#896757');F(x,940,w,3,'#160f20')}
+ for(const x of [535,716]){F(x,916,10,36,'#653d36');F(x+2,917,5,32,'#deb68d')}
+ F(545,925,171,4,'#eabf95');
  F(534,911,10,47,'#796448');F(716,911,10,47,'#796448');F(1212,718,48,13,'#344955');F(1212,869,48,13,'#344955');
  if(!state.doorUnlocked){F(1220,728,32,144,'#6f4d41');O(1220,728,32,144,'#442f32',3);for(let y=740;y<=850;y+=20)F(1226,y,18,5,'#9b7554');}
 
@@ -1718,20 +1773,14 @@ function drawWindows(){
 
 }
 function drawVent(){
- const x=128,y=85;F(x+4,y+7,176,69,'#466c82');F(x,y,176,69,'#d0e2e8');O(x,y,176,69,'#587888',3);F(x+8,y+8,160,53,'#203e53');for(let i=0;i<6;i++)F(x+11,y+12+i*8,154,4,'#a7c8d8');
+ ctx.save();ctx.translate(53,91);ctx.scale(130/176,61/69);const x=0,y=0;F(x+4,y+7,176,69,'#466c82');F(x,y,176,69,'#d0e2e8');O(x,y,176,69,'#587888',3);F(x+8,y+8,160,53,'#203e53');for(let i=0;i<6;i++)F(x+11,y+12+i*8,154,4,'#a7c8d8');
+ ctx.restore();
  for(let i=0;i<28;i++){
- const t=elapsedAnimation*(31+i%6*4),px=130+i*47%174+Math.sin(elapsedAnimation*1.6+i)*17,py=152+(i*31+t)%295,a=.6*(1-(py-152)/295);
+ const t=elapsedAnimation*(31+i%6*4),px=65+i*47%153+Math.sin(elapsedAnimation*1.6+i)*17,py=161+(i*31+t)%295,a=.6*(1-(py-152)/295);
  F(px,py,4,9,'rgba(217,248,255,'+a+')');if(i%3===0)F(px-3,py+3,10,3,'rgba(149,219,255,'+a+')')}
 }
 // 桌椅、书本、冷饮机和储物柜，可按 type 替换像素图
 function drawWoodDesk(o,office=false){
- if(o.type==='desk'||o.type==='ownDesk'){
-  const {x,y,w,h}=o;pixelShadow(x,y,w,h);for(const p of [x+12,x+w-22]){F(p,y+h-6,11,15,'#342c39');F(p+2,y+h-5,6,12,'#55424a')}
-  // 桌沿由浅色木条拼接，保留每列间的可行走通道。
-  for(let i=0;i<w;i+=4){const u=(i-w/2)/(w/2),d=Math.round(2-2*u*u+u*(614-x-w/2)*.008),a=x+i,b=y+d;F(a,b-2,5,h+3,'#503849');F(a,b,5,h-1,'#bb866c');F(a,b,5,h-9,'#ffdfb5');F(a,b,5,3,'#fff2d9');F(a,b+h-11,5,4,'#ffefcf');F(a,b+h-7,5,3,'#d8a282')}
-  if(o.type==='desk'){F(x+10,y+9,29,26,'#9c7260');F(x+11,y+8,26,24,'#fffaea');F(x+13,y+10,2,19,'#eda597');for(let i=0;i<4;i++)F(x+17,y+12+i*4,14-i,1,'#8e8892');F(x+w-23,y+12,4,23,'#4e4f70');F(x+w-23,y+11,4,5,'#cc7867')}
-  return;
- }
  const {x,y,w,h}=o;pixelShadow(x,y,w,h);F(x,y,w,h,office?'#6d5548':'#825e43');F(x+3,y+3,w-6,h-13,office?'#bc9f7b':'#d2a36e');F(x+5,y+5,w-10,5,'#e9c594');F(x+4,y+h-11,w-8,6,'#916748');O(x,y,w,h,'#624b3d',3);
  for(let i=0;i<3;i++)F(x+12,y+16+i*10,w-24,1,'#8d67433d');
  if(office){for(let i=0;i<Math.max(1,Math.floor(w/125));i++){const px=x+24+i*126;F(px,y+16,41,28,'#e4e2d2');F(px+6,y+22,24,3,'#9bb1b5');F(px+6,y+29,30,3,'#9bb1b5');F(px+56,y+12,45,28,'#344f61');F(px+60,y+16,37,17,'#8cb6c3');F(px+72,y+40,12,5,'#405463')}}
@@ -1753,8 +1802,8 @@ function drawFurniture(o){
  case 'partition':pixelShadow(x,y,w,h);F(x,y,w,h,'#344951');F(x+4,y+5,w-8,h-12,'#578184');F(x+6,y+5,5,h-10,'#a6ccbf');for(let j=12;j<h-8;j+=16)F(x+12,y+j,w-18,2,'#426867');break;
  case 'copier':pixelShadow(x,y,w,h);F(x,y,w,h,'#34465a');F(x+5,y+3,w-10,h-12,'#94a8ac');F(x+6,y+3,63,32,'#edf1eb');F(x+72,y+9,19,11,'#28404c');F(x+74,y+11,15,6,'#6ad4c1');F(x+14,y+42,w-28,18,'#273d48');F(x+28,y+45,43,20,'#fcf9e9');break;
  case 'shelf':pixelShadow(x,y,w,h);F(x,y,w,h,'#705443');for(let r=6;r<h-22;r+=28){F(x+5,y+r,w-10,24,'#463f3d');for(let j=7;j<w-13;j+=10){let k=(j+r)%5;F(x+j,y+r+3+k,8,21-k,['#568084','#bb7458','#d0b778','#7d909f','#6f997c'][k]);F(x+j+1,y+r+14,6,3,'#f0e7c9')}}break;
- case 'desk':drawWoodDesk(o);drawStudyDesk(deskOwners.get(x+','+y));break;
- case 'ownDesk':drawWoodDesk(o);if(state.jacketAvailable){const cx=x+82,cy=y+8;F(cx-23,cy+6,46,38,'#264a5b');F(cx-34,cy+9,13,30,'#326577');F(cx+21,cy+9,13,30,'#326577');F(cx-11,cy,22,11,'#173d4c');F(cx-1,cy+10,3,32,'#efda94');}break;
+
+ case 'ownDesk':if(state.jacketAvailable)drawJacket(x+33,y+19);break;
  case 'lectern':if(sprites.podium){F(x-12,y-5,w+24,h+14,'#332c40');O(x-10,y-4,w+20,h+12,'#d3a99a',3);paintFit(ctx,'podium',x,y-28,w,h+31);break}drawWoodDesk(o);F(x+47,y+10,86,29,'#256754');F(x+60,y+15,37,19,'#fff9d9');F(x+103,y+15,5,21,'#d6a454');F(x+146,y+10,11,10,'#273f49');F(x+150,y+1,3,13,'#253440');break;
  case 'timetable':pixelShadow(x,y,w,h);F(x,y,w,h,'#f3efde');O(x,y,w,h,'#705f4c',3);F(x+6,y+6,w-12,17,'#477791');for(let i=0;i<4;i++)F(x+8,y+30+i*11,w-16,3,'#9eada4');F(x+39,y+27,2,48,'#a7b1ac');break;
  case 'oldPanel':case 'mainPanel':{
@@ -1768,30 +1817,80 @@ function drawFurniture(o){
  }
 }
 // 角色动画与头像共用造型，正式美术可按 direction 和 cycle 切换帧。
-function drawCharacter(c,x,y,config,direction,moving,cycle,scale=1){
+// 同一套 2 px 像素骨架，衣着、配饰和发型分别取角色设定。四肢动作仍由上层控制。
+const tones=new Map();
+function shadeSprite(hex,d){const k=hex+d;if(!tones.has(k))tones.set(k,'rgb('+[1,3,5].map(i=>clamp(parseInt(hex.slice(i,i+2),16)+d,0,255)).join(',')+')');return tones.get(k)}
+function drawCharacter(c,x,y,n,dir,moving,cycle,scale=1){
+ const id=n.id,ta=id==='ta',prof=id==='prof',guard=id==='guard',hero=id==='player',up=dir==='up',side=dir==='left'?-1:dir==='right'?1:0;
+ const [cut,access,neck,accent,inkHair,uniform]=portraits[id]||[hero?'mess':'crop',guard?'specs':'','', '#f5c675',n.hair,n.shirt];
+ const hair=ta?'#714536':prof?'#30293b':inkHair,skin=n.skin,coat=hero&&hasItem('jacket')||id==='cold'&&state.clues.cold;
+ const body=ta?'#ead3b9':prof?'#353346':coat?'#325273':uniform,ink='#251d30',deep=shadeSprite(body,-32),lit=shadeSprite(body,24),lo=shadeSprite(hair,-21),hi=shadeSprite(hair,32),warm=shadeSprite(skin,-35);
+ const step=moving?Math.round(Math.sin(cycle)*3):0,bob=moving?Math.round(Math.abs(Math.sin(cycle))*2):0;
  c.save();c.translate(Math.round(x),Math.round(y));c.scale(scale,scale);
- const f=(...a)=>fill(c,...a),{shirt:body,hair,skin,id}=config,foot=moving?Math.round(Math.sin(cycle)*3):0,bounce=moving?Math.abs(Math.round(Math.sin(cycle)*2)):0;
- f(-15,12,30,6,'#243a4550');c.translate(0,-bounce);
- f(-10,5+foot,8,11,'#263945');f(2,5-foot,8,11,'#263945');f(-12,12+foot,10,5,'#384552');f(2,12-foot,10,5,'#384552');
- f(-13,-13,26,23,'#263c47');f(-11,-12,22,20,body);if(!config.seated){if(!config.wipe)f(-17,-10+foot,6,15,body);f(11,-10-foot,6,15,body);if(!config.wipe)f(-17,2+foot,6,6,skin);f(11,2-foot,6,6,skin);}
- c.save();c.translate(config.headX||0,config.headY||0);
- f(-13,-35,26,24,'#283b43');f(-11,-33,22,21,skin);f(-14,-37,28,8,hair);f(-11,-40,20,5,hair);f(-14,-30,5,9,hair);f(9,-30,5,9,hair);
- if(id==='cold'){f(-15,-29,5,23,hair);f(10,-29,5,23,hair);f(-12,-14,24,5,'#91c9e6');f(-7,-10,5,13,'#91c9e6')}
- if(direction==='up'){f(-11,-32,22,17,hair);f(-10,-15,20,3,skin)}else{
- const offset=direction==='left'?-4:direction==='right'?4:0,glasses=['prof','ta','guard'].includes(id)||config.variant===2;
- for(const eye of [-6+offset,3+offset]){if(config.closed)f(eye-1,-23,6,2,'#453b39');else{f(eye,-25,4,5,'#23333d');f(eye,-25,2,2,'#fff')}if(glasses)outline(c,eye-2,-27,8,8,'#324652',1.5)}
- if(config.mouth){const w=config.mouth===2?7:5;f(offset-(w>>1),-18,w,config.mouth===2?5:3,'#673844');f(offset-1,-16,3,2,'#fc9381');if(config.mouth===2)f(offset-2,-18,5,1,'#ffe8cb')}else f(-2+offset,-17,5,2,'#a96051');if(glasses)f(-1+offset,-24,3,2,'#324652')}
- if(config.variant===0){f(-15,-31,5,26,hair);f(10,-31,5,26,hair);f(8,-42,9,9,hair)}
- if(config.variant===1){f(-14,-39,28,7,body);f(-17,-34,26,4,body)}
- if(config.variant===3){f(-13,-15,26,5,'#f6e7c9');f(-2,-12,4,12,'#eddeb7')}
- if(config.variant===4){f(-16,-35,32,4,'#e7b282');f(-17,-31,5,12,'#485268');f(12,-31,5,12,'#485268')}
- if(config.yawn)f(-3,-18,6,5,'#7b443a');
- c.restore();
- if(id==='ta'){f(-6,-11,3,9,'#d5e1cd');f(4,-11,3,9,'#d5e1cd');f(-5,-4,11,9,'#f7ead0')}
- if(id==='prof'){f(-5,-11,10,14,'#f6eee0');f(-2,-10,4,15,'#aa4a52')}
- if(id==='guard'){f(-11,-10,22,4,'#e5c479');f(3,-5,7,7,'#fff2c0')}
- if(id==='player'){f(-9,-8,18,5,'#ffedb7');if(hasItem('jacket')){f(-11,-11,22,20,'#204e65');f(-1,-11,3,20,'#e1c58a');f(-13,-13,26,5,'#477b8c')}}c.restore();
+ const f=(a,b,w,h,col)=>fill(c,a,b,w,h,col),edge=(a,b,w,h,col)=>{f(a,b,w,h,ink);f(a+2,b+2,w-4,h-4,col)};
+ if(!n.seated){f(-16,13,32,6,'#21152d55');f(-12,12,24,9,'#21152d44')}
+ c.translate(0,-bob);
+ for(const d of [-1,1]){const x=d<0?-10:1,y=step*d;edge(x,1+y,10,16,guard?'#283752':'#474052');f(x+2,6+y,3,6,'#625667');edge(x-1+side,12+y,12,8,ta||hero?'#f3dcc1':'#342c42');f(x+2+side,14+y,5,2,ta||hero?'#fff8e2':'#786574')}
+ edge(-12,-15,24,24,deep);f(-9,-13,18,17,body);f(-8,2,16,2,lit);f(-9,-12,4,12,lit);f(-8,-15,16,4,warm);
+ if(!n.seated)for(const d of [-1,1]){if(n.wipe&&d===-1)continue;const xx=d<0?-18:10,yy=-11-d*step;edge(xx,yy,9,17,body);f(xx+2,yy+3,3,6,lit);f(xx+2,yy+11,5,2,prof||guard?'#fff0de':deep);f(xx+2,yy+14,5,5,ink);f(xx+2,yy+13,5,4,skin)}
+ if(!up){
+  f(-8,-13,16,4,'#ffecd9');f(-5,-9,10,3,lit);if(hero||neck==='stripe'){f(-9,-5,18,4,'#ffefcf');f(4,0,4,3,deep)}
+  if(prof||guard){f(-5,-13,10,6,'#fff6ee');f(-3,-10,6,11,'#f5e5d6');f(-2,-11,4,15,'#314e75');for(let j=-10;j<4;j+=5){f(-2,j,2,2,'#94c5eb');f(0,j-1,2,2,'#94c5eb')}f(-9,-9,3,7,'#57526c');f(6,-9,3,7,'#57526c');if(guard){f(4,-4,7,6,'#fff4d8');f(4,-4,7,2,'#cd8a58')}}
+  if(neck==='hood'||ta||coat){f(-11,-14,22,5,lit);f(-6,-10,12,3,deep);for(const d of [-5,4])f(d,-9,2,8,'#fff3da');if(ta){f(-11,-12,4,18,'#493747');f(7,-12,4,18,'#493747');f(3,-5,3,5,'#718496')}}
+  if(coat)f(-1,-10,2,17,'#ecbb63');if(neck==='sailor'){f(-6,-10,12,3,accent);f(-2,-8,4,6,'#db7270')}
+ }else if(hero||ta){edge(-11,-14,22,23,'#52445a');f(-8,-11,16,5,'#83614d');edge(-9,-3,18,10,'#635060');f(-5,-1,9,2,'#eca95e');f(1,-9,3,3,'#ffe1a0')}
+ c.save();c.translate(n.headX||0,n.headY||0);
+ const long=cut==='long'||cut==='braid'||cut==='bob',tuft=cut==='mess'||cut==='tuft'||ta;
+ if(long){f(-16,-34,32,27,ink);f(-14,-31,28,22,lo);if(cut==='braid')for(let j=0;j<3;j++)edge(-16+j%2*2,-21+j*6,8,10,hair)}
+ // 阶梯状外轮廓、发旋和刘海
+ f(-9,-47,18,34,ink);f(-13,-44,26,29,ink);f(-16,-40,32,21,ink);f(-17,-36,34,12,ink);f(-13,-41,26,20,hair);f(-14,-37,28,16,lo);
+ if(!up){
+  f(-10,-34,20,19,warm);f(-7,-16,14,3,ink);f(-6,-17,12,3,warm);f(-11,-32,22,13,warm);f(-9+side*2,-33,18,16,skin);f(-6+side,-20,13,4,skin);
+  for(const d of [-1,1]){f(12*d-2,-25,4,6,warm);f(12*d-1,-24,2,3,skin)}
+  c.save();c.translate(3*side,0);
+  const specs=ta||prof||access==='round'||access==='specs',closed=n.closed||(!n.seated&&(elapsedAnimation+(n.phase||0))%4.2<.13);
+  for(const a of [-7,4]){f(a-1,-31,6,2,lo);if(closed)f(a,-25,5,2,ink);else{f(a-1,-27,6,5,'#fff9f0');f(a,-28,4,6,'#392539');f(a+1,-25,2,3,'#71483b');f(a,-28,2,2,'#fff5dc')}f(a-1,-21,5,2,'#de8975');if(specs){outline(c,a-3,-29,10,9,'#30263b',2);f(a-2,-28,3,1,'#b7afab')}}
+  if(specs)f(-1,-27,3,2,ink);
+  if(ta){f(-10,-21,20,5,'#d5c5bd');f(-7,-22,14,8,'#f8f4e9');f(-4,-15,9,2,'#e8dcd4');f(-6,n.mouth?-17:-18,12,1,'#c9bdba')}
+  else if(n.yawn||n.mouth){f(-3,-20,6,n.yawn?6:2+n.mouth,'#733442');f(-2,-18,4,2,'#fb9895')}else{f(-2,-18,5,1,'#9d4d47');f(3,-19,1,1,'#9d4d47')}
+  c.restore();
+ }else{f(-13,-33,26,16,hair);f(-11,-22,22,6,lo);f(-8,-17,16,3,long?hair:lo);if(long){f(-13,-23,26,13,hair);f(-10,-19,3,8,hi);f(7,-22,2,9,lo)}}
+ f(-9,-45,18,9,hair);f(-12,-42,24,9,hair);f(-14,-39,28,6,hair);f(-14,-34,4,8,hair);f(10,-34,4,7,hair);
+ f(-10,-41,8,3,hi);f(-6,-43,9,2,hi);f(-12,-39,4,3,hi);f(7,-39,5,2,hi);
+ if(up){f(-13,-32,26,4,hair);f(-11,-29,5,8,hi);f(-8,-27,3,9,hair);f(-5,-30,3,11,hi);f(-2,-30,4,8,hair);f(6,-27,5,8,lo);f(5,-26,3,6,hair);f(-9,-19,4,4,lo);f(2,-21,4,6,lo);f(7,-20,4,4,lo);f(-5,-16,8,2,lo);if(hero){f(-7,-24,4,3,hi);f(9,-35,5,6,lo)}}
+ if(!up){for(let j=0;j<5;j++){const a=-10+j*4;f(a,-37,4,prof?5+j%2:5+(j*7+(n.variant||0))%4,hair)}}
+ if(tuft){for(const [a,b] of [[-15,-43],[-6,-49],[5,-46],[12,-40],[-18,-36]]){f(a,b,6,6,ink);f(a+1,b+2,5,5,hair);f(a+1,b+2,3,2,hi)}}
+ if(ta){f(-16,-37,20,5,hair);f(-11,-41,13,4,hi);f(-15,-38,6,4,hi);f(6,-43,4,6,hi);f(-11,-34,9,4,hair);f(-7,-38,10,3,hi);f(-4,-41,9,3,hi);f(-16,-33,6,5,hair)}
+ if(cut==='bun'){edge(5,-51,12,11,hair);f(6,-44,9,3,accent)}
+ if(access==='cap'){f(-14,-41,28,7,deep);f(-12,-43,24,6,body);f(-16+3*side,-37,32,4,lit)}
+ if(access==='phones'){for(const a of [-18,12])edge(a,-33,7,13,'#9781ad');f(-11,-45,22,2,accent)}
+ if(access==='pin'||access==='bow'||id==='cold'){f(-14,-35,8,3,accent);f(-11,-37,3,7,accent)}
+ if(neck==='scarf'){f(-12,-14,24,5,accent);f(4,-10,5,10,accent);f(-7,-13,13,1,'#fff0ce')}
+ c.restore();c.restore();
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // 对话专用的 64×64 半身像，独立于地图人物。每人单独指定发型、饰物、领口和配色。
 const portraits={
  cold:['long','snow','scarf','#9edffc','#4a3459','#352d49'],hot:['tuft','stud','sport','#ffd384','#733b30','#274d57'],coffee:['mess','round','hood','#cfbafa','#473042','#514674'],
@@ -1802,7 +1901,7 @@ const portraits={
 function drawPortrait(n){
  const canvas=$('portrait'),c=canvas.getContext('2d'),p=speechPose(n);if(!p)return;
  if((n.id==='ta'||n.id==='prof')&&sprites[n.id+'Face']){
-  const ta=n.id==='ta',face=sprites[n.id+'Face'];if(canvas.width!==256)canvas.width=canvas.height=256;
+  const ta=n.id==='ta',face=sprites[n.id+'Face'];if(canvas.width!==80)canvas.width=canvas.height=80;c.save();c.scale(80/256,80/256);
   const grad=c.createLinearGradient(0,0,0,256);grad.addColorStop(0,ta?'#224749':'#243a5d');grad.addColorStop(1,ta?'#629a87':'#727da2');c.fillStyle=grad;c.fillRect(0,0,256,256);
   for(let y=9;y<256;y+=20)for(let x=8+(y%40===9?0:10);x<256;x+=20)fill(c,x,y,3,3,'#ffffff26');
   const w=ta?223:220,h=Math.round(w*face.height/face.width),x=(256-w)/2+p.headX,y=258-h+p.headY;
@@ -1812,7 +1911,7 @@ function drawPortrait(n){
    const [ex,ey]=point(u,v);fill(c,ex-10,ey-4,20,9,ta?'#f9c89f':'#ffcea9');fill(c,ex-9,ey,18,2,'#4c302c');fill(c,ex-6,ey+2,12,1,'#744332');
   }
   if(p.mouth){if(ta){const [mx,my]=point(.524,.441);fill(c,mx-16,my,31,2,'#d8c7c2');fill(c,mx-11,my+2,24,2,'#f5eeeb')}else{const [mx,my]=point(.547,.466);fill(c,mx-10,my,20,3,'#71322f');fill(c,mx-7,my+2,14,p.mouth*3,'#612934');fill(c,mx-5,my+2+p.mouth*3,10,2,'#e18979')}}
-  c.restore();return;
+  c.restore();for(const [a,b] of [[12,12],[216,240]]){fill(c,a,b,28,4,n.accent);fill(c,a===12?12:240,a===12?12:216,4,28,n.accent)}c.restore();return;
  }
  const [style,addon,collar,accent,hair,base]=portraits[n.id],m=speaker.emotion,joy=m==='joy',refuse=m==='no',wide=m==='surprise',sleepy=m==='coffee',frozen=m==='cold',hot=m==='hot',prof=n.id==='prof';
  const ink='#241f35',paper='#fff1d4',skin=n.skin,coat=n.id==='cold'&&state.clues.cold,shirt=coat?'#254871':base;
@@ -1915,7 +2014,7 @@ function studyCup(x,y,full){
 }
 function drawStudyDesk(n){
  if(!n)return;const m=studyMode(n),t=elapsedAnimation+n.phase;
- ctx.save();ctx.translate(n.x,n.y);
+ ctx.save();ctx.translate(n.x,n.y-79);ctx.rotate(n.seat.angle*.72);ctx.translate(0,79);
  if(m==='type'){
   F(-26,-78,52,29,'#384453');F(-23,-75,46,22,'#75a8be');F(-21,-73,42,4,'#dceef0');
   for(let i=0;i<3;i++)F(-20,-66+i*4,i===2?6+(t*13)%30:30-i*7,2,'#e6f6eb');
@@ -1943,7 +2042,7 @@ function drawStudent(n,near,look){
  const headX=round(sleep?-6*nod:writing?2*sin(t*3):cold?shiver:hot?2*sin(9*t):0);
  const headY=round(sleep?10*nod:cold?2*sin(37*t):sin(2.5*t));
  const dir=active?(hot?'left':'down'):near?look:(m==='water'||m==='ice'||m==='phone')?'right':m==='read'?'left':'up';
- const shirt=n.id==='cold'&&!cold?'#28516a':n.shirt;
+ const shirt=n.id==='cold'&&!cold?'#28516a':portraits[n.id][5];
  ctx.save();ctx.translate(n.x+shiver,n.y);
  drawCharacter(ctx,0,0,{...n,shirt,seated:true,headX,headY,closed:blink||nod>.4||cold&&sin(t*3)>0,yawn:sleep&&drift<1.1},dir,false,t);
  function arm(side,x,y,ex=side*17,ey=-3){
@@ -1998,12 +2097,8 @@ function drawStudent(n,near,look){
 function drawNPCs(){
  for(const n of NPCS){
  const d=distance(state.player,n),dir=d<126?facing(state.player.x-n.x,state.player.y-n.y):n.direction;
- if((n.id==='prof'||n.id==='ta')&&sprites[n.id]){
-  const pose=speechPose(n),ta=n.id==='ta',dx=state.player.x-n.x,dy=state.player.y-n.y;
-  let id=n.id;if(!ta&&d<125&&sprites.turn1){const tilt=Math.round(Math.atan2(Math.abs(dx),dy)*4/Math.PI);if(tilt)id='turn'+tilt}
-  const y=n.y+17,h=(ta?67:71)+(pose?pose.headY:0);
-  ctx.save();ctx.translate(n.x,y);F(-16,-4,32,6,'#241d2b55');F(-11,-6,22,8,'#241d2b60');
-  paintFit(ctx,id,-19,-h,38,h,dx<0);if(!ta&&state.favorite)paintFit(ctx,'hot',dx<0?-19:7,-32,13,17);ctx.restore();continue;
+ if(n.id==='ta'||n.id==='prof'){
+  const pose=speechPose(n);drawCharacter(ctx,n.x,n.y,pose||n,dir,false,elapsedAnimation);if(n.id==='prof'&&state.favorite)paintFit(ctx,'hot',n.x+10,n.y-13,14,20);continue;
  }
  if(paintTalking(n,n.x,n.y,dir,ctx))continue;
  if(n.id!=='ta'&&n.id!=='prof'){drawStudent(n,d<85,dir);continue}
@@ -2045,7 +2140,7 @@ function drawPlayer(){
   for(let i=0;i<2;i++){const q=short ? .3:(t*1.22+i*.49)%1,x=sx+15+i*6,y=sy-36+Math.round(q*22);ctx.save();ctx.globalAlpha=Math.min(1,(1-q)*5);F(x,y,3,7,'#347598');F(x-1,y+3,5,5,'#347598');F(x,y+2,3,5,'#82dfff');F(x,y+3,1,3,'#fff');ctx.restore()}
   if(!short)for(let j=0;j<2;j++){const q=(t*.85+j*.5)%1;ctx.save();ctx.globalAlpha=.78*(1-q);for(let i=0;i<4;i++)F(sx-20+j*35+Math.round(Math.sin(t*7+i)*2),sy-39-i*3-10*q,3,4,'#ff903e');ctx.restore()}
  }
- triangle(ctx,p.x,p.y-52+Math.sin(elapsedAnimation*4)*2,Math.PI/2,7,'#fff181');
+ triangle(ctx,p.x,p.y-61+Math.sin(elapsedAnimation*4)*2,Math.PI/2,7,'#fff181');
  const held=state.bag[state.selected];if(drinkKeys.includes(held)&&!paintFit(ctx,held,p.x+11,p.y-13,14,20)){F(p.x+15,p.y-12,8,12,held==='ice'?'#82dff4':held==='tea'?'#e4b47c':'#b97143');F(p.x+14,p.y-14,10,3,'#f4edda')}
 }
 // 巡逻教师的可见扇形按办公桌和墙壁裁剪。
@@ -2061,7 +2156,7 @@ function drawVisionCone(teacher){
  ctx.closePath();ctx.fillStyle=chase?'rgba(255,64,60,.34)':'rgba(255,221,74,.35)';ctx.fill();ctx.strokeStyle=chase?'rgba(225,53,50,.8)':'rgba(192,147,23,.8)';ctx.lineWidth=2;ctx.stroke();ctx.restore();
 }
 function drawTeacher(teacher){const {x,y,angle,mode,moving}=teacher,chase=mode==='chase';drawCharacter(ctx,x,y,teacher.index?{...guardStyle,shirt:'#663e56',hair:'#64514a'}:guardStyle,facing(Math.cos(angle),Math.sin(angle)),moving,elapsedAnimation*(chase?15:8));
- if(chase||mode==='listen'){circle(ctx,x,y-62,17,chase?'#a72e32':'#d69f33');T(chase?'!':'?',x,y-61,27,'#fff4dd')}
+ if(chase||mode==='listen'){circle(ctx,x,y-70,17,chase?'#a72e32':'#d69f33');T(chase?'!':'?',x,y-69,27,'#fff4dd')}
  else if(teacher.speechTime>0)label(teacher.speech,x,y-61,'#ffecb0',14);
 }
 // 全局小地图，使用世界坐标而非摄像机坐标。
@@ -2072,7 +2167,8 @@ function drawMinimap(){
  fill(mc,540,920,180,32,'#9fb8a6');fill(mc,1220,728,32,144,'#96b6a9');
  for(const w of structuralWalls)fill(mc,w.x,w.y,w.w,w.h,'#1b303f');
  const palette={desk:'#5b5650',ownDesk:'#5b5650',officeDesk:'#354b5b',locker:'#354b5b',hideDesk:'#354b5b',profDesk:'#354b5b',mainPanel:'#354b5b',storage:'#354b5b'};
- for(const o of furniture)fill(mc,o.x,o.y,o.w,o.h,palette[o.type]||'#2f4859');for(const w of windows)fill(mc,w.x,w.y,w.w,w.h,'#d4f0ff');
+ for(const r of tiers)for(const d of [-1,1])for(let u=gap;u<r.span;u+=8){const x=axis+d*u;fill(mc,x-4,arch(r,x),10,deskDepth,'#e2c39b')}
+ for(const o of furniture)if(o.type!=='ownDesk')fill(mc,o.x,o.y,o.w,o.h,palette[o.type]||'#2f4859');for(const w of windows)fill(mc,w.x,w.y,w.w,w.h,'#d4f0ff');
  fill(mc,officeDoor.x-5,officeDoor.y,42,officeDoor.h,state.doorUnlocked?'#71f1a9':'#f56d63');mc.restore();
  // 走廊设施常驻地图，无导航箭头，学生的标记保持一致。
  const cup=center(vendingMachine),mx=Math.round(cup.x*sx),my=Math.round(cup.y*sy);
@@ -2126,9 +2222,54 @@ function drawInteractionHighlight(){
  ctx.save();ctx.setLineDash([7,5]);ctx.lineDashOffset=-elapsedAnimation*13;
  for(const [color,width] of [['#28363cbb',4],['#fff3ae',2]]){ctx.strokeStyle=color;ctx.lineWidth=width;if(o.type==='machine'&&sprites.machine)ctx.strokeRect(o.x+3,o.y-32,o.w-6,o.h+36);else ctx.strokeRect(o.x-4,o.y-4,o.w+8,o.h+8)}ctx.restore()
 }
-function drawChairs(){for(const x of seats)for(const y of rows){
- F(x-24,y+72,48,37,'#2119276e');F(x-4,y+93,8,15,'#282233');F(x-22,y+107,44,4,'#2a2330');F(x-22,y+66,44,36,'#322939');F(x-19,y+68,38,31,'#95818a');F(x-17,y+69,34,25,'#6e6275');F(x-17,y+69,34,3,'#b8a3a3');F(x-19,y+97,38,3,'#b49e9a');
+// 先烘焙阶梯与长桌，逐帧仅绘制人物、椅子与桌面互动。
+function drawTerraces(g){
+ const f=(...args)=>fill(g,...args);
+ for(const [j,r] of tiers.entries()){
+  const edge=axis-r.span;
+  // 过道地面有三道台阶，踏面与立面使用不同明度。
+  for(let x=40;x<1220;x+=2){
+   const u=clamp(Math.abs(x-axis),0,r.span),y=Math.round(arch(r,axis+u)),stair=u<gap||u>r.span;
+   const height=j===2?920-y+22:169;
+   f(x,y-24,2,height,['#311c3138','#9b74751c','#ffc98e10'][j]);
+   if(stair){for(let step=0;step<3;step++){
+    const sy=y-26+step*21;f(x,sy,2,20,'#463645');f(x,sy,2,11,'#796068');f(x,sy,2,2,'#c59476');f(x,sy+3,2,2,'#907372');f(x,sy+12,2,3,'#2b2234');f(x,sy+16,2,4,'#675460');
+   }}else{
+    f(x,y-26,2,24,'#251c2e');f(x,y-24,2,15,'#493345');f(x,y-21,2,6,'#5e4350');f(x,y-26,2,2,'#aa8477');f(x,y-10,2,3,'#342637');f(x,y-6,2,2,'#967a74');
+   }
+  }
+  for(const side of [-1,1]){
+   const start=axis+side*gap,end=axis+side*r.span;
+   for(const x of [start+side*9,end-side*9]){const y=Math.round(arch(r,x))-21;f(x-7,y-1,14,7,'#251b29');f(x-4,y,8,3,'#ffc173');f(x-2,y,4,2,'#fff3c7')}
+   for(const x of [start-side*36,end+side*15])for(let i=0;i<3;i++){const y=Math.round(arch(r,x===start-side*36?axis:end)-25)+i*21;f(x-3,y+1,6,3,'#ffd494')}
+   for(let u=gap;u<r.span;u+=2){const x=axis+side*u-(side<0?2:0),y=Math.round(arch(r,x));f(x+3,y+13,2,66,'#1a10266b');f(x,y+20,2,52,'#2c182e80')}
+   for(let u=gap+9;u<r.span;u+=104){const x=axis+side*u,y=arch(r,x);f(x-7,y+36,14,38,'#201b2a');f(x-5,y+39,9,32,'#49404b');f(x-4,y+42,3,26,'#655561');f(x-9,y+70,18,5,'#181722')}
+   for(let u=gap;u<r.span;u++){
+    const x=axis+side*u-(side<0?1:0),y=Math.round(arch(r,x));
+    f(x,y-2,1,58,'#432f39');f(x,y+43,1,11,'#986753');f(x,y+44,1,6,'#bf8565');f(x,y+45,1,2,'#edb383');f(x,y,1,44,'#ffdeae');f(x,y+2,1,38,'#f5cfa2');f(x,y+4,1,27,'#ffdbb2');f(x,y,1,3,'#fff4de');f(x,y+39,1,5,'#ffebc9');f(x,y+41,1,2,'#fff8e4');
+    if(u<gap+3||u>=r.span-3)f(x,y+1,1,43,'#fff0d9');if(u%108===0)f(x,y+3,1,37,'#b67c5a4a');
+   }
+  }
+ }
+}
+function drawJacket(x,y){ctx.save();ctx.translate(x,y);const f=F;f(-28,-12,56,27,'#362a38');f(-22,-18,44,38,'#201f31');for(const s of [-1,1]){f(22*s-5,-10,10,23,'#42717b');f(22*s-4,-10,7,16,'#61949b');f(22*s-5,10,10,4,'#29414f')}f(-19,-15,38,33,'#37536a');f(-15,-12,30,27,'#517d86');f(-11,-16,22,9,'#172835');f(-8,-16,16,5,'#37536a');f(-1,-7,3,26,'#e7bc76');f(7,-3,6,5,'#ffdf94');f(-15,10,10,3,'#2f485a');f(5,10,10,3,'#2f485a');ctx.restore()}
+function drawChairs(){for(const a of seatsAll){
+ const {x,seatY:y,angle}=a;ctx.save();ctx.translate(x,y);ctx.rotate(angle*.56);
+ F(-25,13,50,10,'#160f2655');F(-4,9,8,19,'#261e32');F(-22,23,44,5,'#342737');F(-18,24,36,2,'#82747c');for(const d of [-1,1])F(19*d-4,25,8,6,'#221d2e');
+ F(-23,-18,46,35,'#261c30');F(-20,-17,40,31,'#ae9292');F(-19,-15,38,27,'#635667');F(-16,-15,32,19,'#897681');F(-19,10,38,4,'#b39487');
+ for(const d of [-1,1]){F(22*d-3,-10,6,22,'#302535');F(22*d-3,-10,6,14,'#8d7882');F(22*d-3,-10,6,3,'#e1c4b3')}
+ ctx.restore();
+ if(a.owner){drawStudyDesk(a.owner)}else if(a!==ownPlace){
+ ctx.save();ctx.translate(x,a.y+25);ctx.rotate(angle);
+ if((a.k+a.row)%3===2){F(-15,-13,30,22,'#876654');F(-13,-12,27,18,'#fff8dd');for(let j=0;j<3;j++)F(-9,-9+4*j,17,2,'#ba9894');F(18,-10,4,23,'#354d71');F(18,-12,4,3,'#df8342')}
+ if((a.k+a.row)%3===0){F(-15,-13,30,26,'#81463b');F(-13,-12,26,20,'#c07852');F(-11,10,23,3,'#ffe6b8');F(-7,-7,15,4,'#f3cc86')}
+ if((a.k+a.row)%3===1){F(-7,-11,14,26,'#323449');F(-5,-10,10,23,'#51969e');F(-5,-17,10,8,'#1d364f');F(-5,-3,10,9,'#eeece1');F(-4,-9,2,19,'#ffffff70')}
+ ctx.restore()}
 }}
+function chairBack(a){ctx.save();ctx.translate(a.x,a.seatY);ctx.rotate(a.angle*.5);const occupied=!!a.owner,top=occupied?1:-12;
+ F(-21,top,42,18-top,'#302534');F(-19,top+2,38,14-top,'#a08587');F(-17,top+3,34,10-top,'#66566a');F(-17,top+2,34,2,'#c7a597');F(-15,top+5,30,3,'#7f697a');F(-16,14,32,2,'#4a3b51');ctx.restore()}
+
+
 // 只在完成交互后播放短暂反馈。
 const student=id=>NPCS.find(n=>n.id===id),objectAt=id=>furniture.find(o=>o.id===id);
 function reward(id,heart=false){
@@ -2166,10 +2307,11 @@ function drawReward(){
  tokenAt(x,y,r.heart?'heart':'ok',true);ctx.restore();
 }
 function render(){
- ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,screenW,screenH);F(0,0,screenW,screenH,'#172a37');
- for(let x=0;x<screenW;x+=48)F(x,0,1,screenH,'#213846');for(let y=0;y<screenH;y+=48)F(0,y,screenW,1,'#213846');
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,screenW,screenH);F(0,0,screenW,screenH,hallView?'#191522':'#1c1a27');
+
  ctx.save();ctx.translate(screenW/2,screenH/2);ctx.scale(zoom,zoom);ctx.translate(-camera.x,-camera.y);
- ctx.drawImage(floorCache,0,0);drawWalls();drawWindows();drawChairs();drawVent();for(const t of teachers)drawVisionCone(t);for(const o of furniture)drawFurniture(o);drawNPCs();for(const t of teachers)drawTeacher(t);drawPlayer();drawInteractionHighlight();drawReward();ctx.restore();drawScreenEffects();drawMinimap();updateInteractionPrompt();
+ if(hallView){ctx.beginPath();ctx.rect(0,0,1252,952);ctx.rect(40,-169,1180,169);ctx.clip()}
+ ctx.drawImage(floorCache,0,0);drawWalls();drawWindows();drawChairs();drawVent();for(const t of teachers)drawVisionCone(t);for(const o of furniture)drawFurniture(o);drawNPCs();for(const a of seatsAll)chairBack(a);for(const t of teachers)drawTeacher(t);drawPlayer();drawInteractionHighlight();drawReward();ctx.restore();drawScreenEffects();drawMinimap();updateInteractionPrompt();
  if(modal==='dialogue'&&speaker)drawPortrait(speaker.n);
  drawSparkles();
 }
