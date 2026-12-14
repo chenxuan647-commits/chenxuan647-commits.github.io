@@ -55,13 +55,27 @@ button{line-height:1.4;transition:none;box-shadow:inset 0 3px #ffffff12,inset 0 
 @media(max-height:480px){#bottomHUD{--sloth:56px;--tile:22px}.itemPixel{margin-top:2px}#prompt,#searchBox{bottom:82px}#rightHUD{padding:5px}#buffText,#temperatureStatus{margin-top:3px}}
 @media(prefers-reduced-motion:reduce){button:active:not(:disabled),.slot:hover .itemPixel,#notebookBtn:hover #bookPixel{transform:none}}
 .pxStamp{display:inline-block;width:1.23em;height:1.23em;vertical-align:-.26em;white-space:nowrap;overflow:hidden;color:transparent!important;background-size:contain;background-position:center;background-repeat:no-repeat;image-rendering:pixelated;pointer-events:none;text-shadow:none}.drinkIcon .pxStamp,.endingIcon .pxStamp{width:1.2em;height:1.2em}#modalActions .pxStamp{vertical-align:-.28em}#modal:has(.drinkRow) .box{padding:10px 14px;margin:9px 0}#modal:has(.drinkRow) .drinkRow h3{margin:0 0 3px}#modal:has(.drinkRow) .actionRow{margin-top:7px}#modal:has(.drinkRow) .actionRow button{padding:8px 5px}#modal:has(.drinkRow) #modalBody p{margin:6px 0}#modal:has(.drinkRow) #modalActions{margin-top:10px}#modal:has(.drinkRow) #modalBody{margin-top:7px}#modal:has(.drinkRow){padding-top:15px;padding-bottom:17px}#modal:has(.drinkRow) #modalHeader{padding-bottom:6px}#rightHUD .row{white-space:nowrap}.slot .itemName,.speech,.clue,#modalBody p{letter-spacing:.025em}
+/* 中文使用系统完整轮廓，英文与数字沿用 CampusBits。 */
+html,body,button,kbd,table,dialog{font-family:CampusBits,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','Source Han Sans SC',system-ui,sans-serif;font-weight:500}
+.slot .itemName,#notebookBtn,#modalActions button,#objective,#modalTitle,#temperatureStatus,#rightHUD .row{font-weight:600}
+.speech,.clue,#how{line-height:1.8;letter-spacing:.03em;overflow-wrap:anywhere}
+#pauseKey{pointer-events:auto;width:100%;margin:9px 0 2px;padding:4px;font-size:14px;line-height:1.35;color:#c6e8e4;background:#223e4b;border-color:#54747f;box-shadow:0 2px #081723}
+#pauseKey kbd{padding:1px 4px;font-size:11px}#pauseKey:hover{color:#ffe89e;border-color:#ffe89e}
+#pauseBox{box-sizing:border-box;width:min(410px,92vw);max-height:92dvh;padding:23px;background:#152f3e;border:4px solid #82acb0;box-shadow:inset 0 0 0 4px #233e50,0 8px #102431;color:var(--text);text-align:center}
+#pauseBox::backdrop{background:#091724b8}#pauseTitle{margin:11px 0;color:#ffe599;font-size:28px;letter-spacing:3px}#freezeTime{color:#97eac0;font-size:16px;border-block:2px dashed #43626f;padding:12px 0;margin-bottom:8px}
+#pauseMain>button,#confirmAgain button{display:block;width:100%;margin:12px 0 4px}#pauseMain .soundRack button{font-size:15px;padding:9px 3px}#how{text-align:left;font-size:14px;margin-bottom:0}
+.introPause{grid-column:1/-1;text-align:center;color:#bfd5dd;font-size:14px}#modal:has(.titleArt) .guideGrid{margin:12px 0;gap:10px}#modal:has(.titleArt) #modalActions{margin-top:13px}
+#overlay.dialogue #modal{width:min(914px,96vw);padding:19px 23px 21px}#overlay.dialogue #modalBody{margin-top:15px}.dialogueLayout{align-items:center;gap:24px}#portrait{--face:clamp(144px,25vh,192px);flex:0 0 var(--face);width:var(--face);height:var(--face);border:3px solid var(--rim,#7db9ba);box-shadow:0 0 0 3px #102532,0 5px #0e212d;image-rendering:pixelated}#overlay.dialogue .speech{font-size:18px;line-height:1.8}#overlay.dialogue #modalActions{margin-top:18px}
+@media(max-height:705px){#modal:has(.titleArt) .titleArt{padding:8px}#modal:has(.titleArt) .titleArt h1{font-size:clamp(19px,3.8vw,31px);line-height:1.24}#modal:has(.titleArt){padding:15px}#pauseKey{margin-top:6px;padding:1px 4px}}
+@media(max-width:680px),(max-height:570px){#overlay.dialogue #modal{padding:14px}#portrait{--face:120px}.dialogueLayout{gap:14px}#overlay.dialogue .speech{font-size:16px;line-height:1.65}#overlay.dialogue #modalActions{margin-top:10px}}
+@media(max-width:500px){#portrait{--face:96px}.dialogueLayout{align-items:flex-start}#overlay.dialogue .speech{font-size:15px}#pauseKey{font-size:12px}#pauseBox{padding:16px}}
 </style></head>
 <body>
 <canvas id="game" aria-label="港大金钟空调大作战游戏地图"></canvas>
 <div id="hud"><div id="leftHUD"><div id="mapBox" class="pixelPanel">
 <div class="eyebrow">CAMPUS / 全局地图</div><canvas id="minimap" width="448" height="266"></canvas>
 <div class="mapLegend"><span style="color:#fff28c">● 玩家</span><span style="color:#eae9db">● 人物</span><span style="color:#ff877c">● 老师</span></div></div>
-<div id="taskBox" class="pixelPanel"><div class="row" style="margin:0"><span class="eyebrow">⏱ 下课倒计时</span><span id="timer">08:00</span></div><div id="objective" hidden>先和后门旁的助教聊聊。</div><div id="progress5" hidden><span>密码线索 <b id="halves">◇ ◇</b></span><span>控制卡 <b id="card5">◇</b></span></div></div></div>
+<div id="taskBox" class="pixelPanel"><div class="row" style="margin:0"><span class="eyebrow">⏱ 下课倒计时</span><span id="timer">08:00</span></div><div id="objective" hidden>先和后门旁的助教聊聊。</div><div id="progress5" hidden><span>密码线索 <b id="halves">◇ ◇</b></span><span>控制卡 <b id="card5">◇</b></span></div><button id="pauseKey" hidden>Ⅱ　暂停 <kbd>P</kbd></button></div></div>
 <div id="rightHUD" class="pixelPanel"><div class="eyebrow">THERMAL MONITOR</div><div class="row"><span id="temperature">20°C</span><span id="zoneName">B 区</span></div><div class="row"><span>❤️ 舒适度</span><strong id="hpValue">100 / 100</strong></div><div class="bar"><div id="hpBar"></div></div>
 <div class="row"><span>⚡ 冲刺耐力</span><strong id="staminaValue">100%</strong></div><div class="bar"><div id="staminaBar"></div></div><div id="buffText"></div><div id="temperatureStatus"></div><div class="soundRack" id="soundHUD"></div></div>
 <div id="alertHUD" hidden></div><div id="bottomHUD"><div id="inventory" class="pixelPanel"><button class="slot" id="slot0"></button><button class="slot" id="slot1"></button><button class="slot" id="slot2"></button></div>
@@ -73,12 +87,22 @@ button{line-height:1.4;transition:none;box-shadow:inset 0 3px #ffffff12,inset 0 
 <div class="row"><span>呼吸噪音</span><strong id="noiseValue">0%</strong></div><div class="bar"><div id="noiseBar"></div></div><canvas id="wave" width="360" height="56"></canvas><div id="breathStatus"></div><div class="note">按住 SPACE 屏息 · 松开恢复氧气</div></div>
 <div id="overlay" hidden><section id="modal" class="pixelPanel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div id="modalHeader"><h2 id="modalTitle"></h2><button id="closeBtn" aria-label="关闭">×</button></div><div id="modalBody"></div><div id="modalActions"></div></section></div>
 <canvas id="sparkLayer" aria-hidden="true" hidden></canvas>
+<dialog id="pauseBox" aria-labelledby="pauseTitle">
+ <div class="eyebrow">HKU　/　INTERMISSION</div>
+ <h2 id="pauseTitle">课间暂停</h2><div id="freezeTime"></div>
+ <div id="pauseMain"><button id="resumeBtn" class="primary" autofocus>▶ 继续游戏</button>
+ <div class="soundRack"></div>
+ <button id="instructions" aria-expanded="false">操作说明</button>
+ <div id="how" class="box" hidden>WASD / 方向键　移动<br>Shift　冲刺　 ·　 E　互动或藏身<br>1 / 2 / 3　选中背包，再按一次使用<br>N　笔记本　 ·　 空格　屏息<br>P　随时暂停　 ·　 Esc　关闭弹窗或暂停</div>
+ <button id="againBtn">重新开始</button></div>
+ <div id="confirmAgain" hidden><p>重新开始会清空这局进度。</p><button id="keepGame">返回暂停菜单</button><button class="danger" id="resetBtn">确认重新开始</button></div>
+</dialog>
 <script>
 'use strict';
 (()=>{
 // OPERATION: SAVE THE CLASSROOM — HTML5 Canvas 2D
 // 所有素材都由本页绘制。正式美术的替换入口见各 draw 函数。
-// 5×7 手绘英数与符号。中文在本机按 16×16 采样，合成仅供当前页使用的像素字体。
+// 英文与数字沿用手绘点阵，中文使用浏览器完整字形，避免低分辨率重采样丢笔画。
 async function campusFont(){
  if(!window.FontFace)return;
  const az='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!?+/-:.%';
@@ -86,9 +110,9 @@ async function campusFont(){
  '0e11111f111111','1e11111e11111e','0f10101010100f','1e11111111111e','1f10101e10101f','1f10101e101010','0f10101711110f','1111111f111111','0e04040404040e','0702020212120c','11121418141211','1010101010101f','111b1515111111','11191513111111','0e11111111110e','1e11111e101010','0e11111115120d','1e11111e141211','0f10100e01011e','1f040404040404','1111111111110e','11111111110a04','1111111515150a','11110a040a1111','11110a04040404','1f01020408101f',
  '0e11131519110e','040c040404040e','0e11010204081f','1e01010e01011e','02060a121f0202','1f10101e01011e','0e10101e11110e','1f010204080808','0e11110e11110e','0e11110f01010e',
  '04040404040004','0e110102040004','0004041f040400','01010204081010','0000001f000000','00040000040000','00000000000606','19190204081313'];
- const glyphs=[0,...new Set([...az+'abcdefghijklmnopqrstuvwxyz '+document.body.textContent].filter(ch=>/[a-zA-Z0-9!?+/:.% 　，。「」『』（）！？、，：；…㐀-鿿-]/.test(ch)).map(ch=>ch.charCodeAt(0)).sort((a,b)=>a-b))];
- const tile=document.createElement('canvas');tile.width=tile.height=16;
- const pen=tile.getContext('2d',{willReadFrequently:true});pen.textAlign='center';pen.textBaseline='middle';pen.font='500 15px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
+ const glyphs=[0,...new Set([...az+'abcdefghijklmnopqrstuvwxyz '].map(ch=>ch.charCodeAt(0)).sort((a,b)=>a-b))];
+
+
  function cells(code){
   const ch=String.fromCharCode(code),idx=az.indexOf(ch.toUpperCase()),out=[];
   if(!code||ch===' '||ch==='　')return out;
@@ -96,14 +120,14 @@ async function campusFont(){
    const bits=parseInt(patterns[idx].slice(y*2,y*2+2),16);
    for(let x=0;x<5;x++)if(bits&(16>>x))out.push([1+x*2,1+y*2,2,2]);
   }return out}
-  pen.clearRect(0,0,16,16);pen.fillText(ch,8,8);const px=pen.getImageData(0,0,16,16).data;
-  for(let y=0;y<16;y++){let start=-1;
-   for(let x=0;x<=16;x++){
-    const ink=x<16&&px[(y*16+x)*4+3]>=124;
-    if(ink&&start<0)start=x;
-    if(!ink&&start>=0){out.push([start,y,x-start,1]);start=-1}
-   }
-  }return out;
+
+
+
+
+
+
+
+  return out;
  }
  // TrueType 简单轮廓，每段水平像素是一条闭合矩形路径。
  const word=(...v)=>v.flatMap(n=>[n>>>8&255,n&255]),dword=(...v)=>v.flatMap(n=>word(n>>>16,n)),ascii=s=>Array.from(s,c=>c.charCodeAt(0));
@@ -153,7 +177,8 @@ const items={
  pass:{name:'控制卡',icon:'💳',full:"Professor's Pass · 教授空调控制卡",description:'真正的空调总控面板需要这张控制卡进行身份验证。'}
 };
 const arrival={x:814,y:808,direction:'right'},keys=new Set(),camera={x:arrival.x,y:arrival.y};
-let screenW,screenH,zoom,dpr,modal=null,toastTimer,elapsedAnimation=0,lastFrame=performance.now(),accumulator=0,hudAccumulator=0,lastBagSignature='';
+let screenW,screenH,zoom,dpr,modal=null,elapsedAnimation=0,lastFrame=performance.now(),accumulator=0,hudAccumulator=0,lastBagSignature='';
+let paused=false,toastLeft=0;
 function resize(){
  screenW=innerWidth;screenH=innerHeight;dpr=Math.min(devicePixelRatio||1,2);
  canvas.width=Math.round(screenW*dpr);canvas.height=Math.round(screenH*dpr);
@@ -234,7 +259,7 @@ const chasing=()=>teachers.some(t=>t.mode==='chase');
 const listener=()=>teachers.find(t=>t.mode==='listen');
 
 function makeState(){return {
- player:{...arrival,moving:false,running:false,walkCycle:0},exposure:0,hp:100,stamina:100,exhausted:false,coldBuff:0,heatBuff:0,
+ player:{...arrival,moving:false,running:false,walkCycle:0},exposure:0,hp:100,stamina:100,exhausted:false,afterglow:0,coldBuff:0,heatBuff:0,
  celebration:null,met:new Set(),bag:[null,null,null],selected:0,storage:[],jacketAvailable:true,passAvailable:true,visitedA:false,visitedC:false,
  clues:{cold:false,hot:false,coffee:false,professor:false,oldPanel:false,windows:false,timetable:false,door:false,pass:false},
  favorite:false,doorUnlocked:false,timeLeft:480,elapsed:0,catches:0,collapses:0,hidden:null,hideEntry:null,oxygen:100,noise:0,breathActive:false,hasExperiencedBreath:false,
@@ -280,7 +305,7 @@ function mixAudio(){
  if(!audio)return;
  const now=audio.currentTime;
  const volume=modal==='dialogue'||state.breathActive ? .28:modal ? .46:.74;
- musicBus.gain.setTargetAtTime(audioOn.music&&state.started&&!state.ended?volume:0,now,.055);
+ musicBus.gain.setTargetAtTime(audioOn.music&&state.started&&!paused&&!state.ended?volume:0,now,.055);
  fxBus.gain.setTargetAtTime(audioOn.fx?1:0,now,.016);
 }
 function wakeAudio(preview=false){
@@ -328,7 +353,7 @@ function playTick(i,t){
  if(m){tone(m,t,.61,.075,'triangle');tone(m,t,.27,.011,'square');tone(m+12,t+.008,.18,.012,'sine');tone(m,t+.489,.32,.015,'sine')}
 }
 function scheduleMusic(){
- if(!audio||audio.state!=='running'||document.hidden||!audioOn.music||!state.started||state.ended)return;
+ if(paused||!audio||audio.state!=='running'||document.hidden||!audioOn.music||!state.started||state.ended)return;
  const now=audio.currentTime;if(nextTick<now)nextTick=now+.03;
  for(let n=0;nextTick<now+.24&&n<3;n++){
   playTick(beatIndex,nextTick);nextTick+=(beatIndex%2 ? .91:1.09)*30/92;beatIndex=(beatIndex+1)%256;
@@ -378,7 +403,7 @@ function chime(key){
 document.addEventListener('visibilitychange',()=>{if(!audio)return;if(document.hidden)audio.suspend().catch(()=>{});else wakeAudio()});
 for(const event of ['pointerdown','keydown'])document.addEventListener(event,()=>{if(audio&&audio.state!=='running')wakeAudio()},{capture:true});
 // 通用弹窗与操作
-function toast(message,duration=2800){clearTimeout(toastTimer);$('toast').textContent=message;pixelIcons($('toast'));$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,duration)}
+function toast(message,duration=2800){$('toast').textContent=message;pixelIcons($('toast'));$('toast').hidden=false;toastLeft=duration/1000}
 function action(label,handler,style='',disabled=false){return {label,handler,style,disabled}}
 function showModal(type,title,html,actions=[],options={}){
  keys.clear();state.player.moving=state.player.running=false;modal=type;mixAudio();
@@ -393,10 +418,10 @@ function standardClose(label='继续探索'){return action(label,()=>closeModal(
 function simpleMessage(title,text){showModal('message',title,'<div class="box">'+text+'</div>',[standardClose()])}
 function showIntro(){
  showModal('intro','HKU ADMIRALTY CAMPUS',
- '<div class="titleArt"><div class="eyebrow" style="color:#daf4e7">PERIOD 08　/　两张报修单</div><h1>OPERATION:<br>SAVE THE CLASSROOM</h1><div style="color:#f8e7b5">港大金钟空调大作战</div></div>'+
+ '<div class="titleArt"><div class="eyebrow" style="color:#daf4e7">PERIOD 09　/　两张报修单</div><h1>OPERATION:<br>SAVE THE CLASSROOM</h1><div style="color:#f8e7b5">港大金钟空调大作战</div></div>'+
 
  '<p>下课前还有 <strong class="gold">8 分钟</strong>。空调锁住了，教室里却有人嫌冷，有人嫌热。</p>'+
- '<div class="guideGrid"><div><kbd>WASD</kbd> / <kbd>方向键</kbd> 移动</div><div><kbd>Shift</kbd> 冲刺</div><div><kbd>E</kbd> 互动 / 躲藏</div><div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 背包</div><div><kbd>N</kbd> 线索笔记本</div><div><kbd>Space</kbd> 屏住呼吸</div></div><div class="soundRack" id="soundIntro"></div>',
+ '<div class="guideGrid"><div><kbd>WASD</kbd> / <kbd>方向键</kbd> 移动</div><div><kbd>Shift</kbd> 冲刺</div><div><kbd>E</kbd> 互动 / 躲藏</div><div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 背包</div><div><kbd>N</kbd> 线索笔记本</div><div><kbd>Space</kbd> 屏住呼吸</div><div class="introPause"><kbd>P</kbd> 随时暂停　<kbd>Esc</kbd> 关闭弹窗或暂停</div></div><div class="soundRack" id="soundIntro"></div>',
 
  [action('▶ 开始上课',()=>{state.started=true;wakeAudio();closeModal(true)},'primary')],{fixed:true,wide:true});
  refreshAudio();
@@ -537,7 +562,7 @@ function getZone(x,y){
 
 }
 const currentZone=()=>getZone(state.player.x,state.player.y);
-function dangerType(){const z=currentZone().id;if(z==='A'&&!hasItem('jacket')&&state.coldBuff<=0)return 'cold';if(z==='C'&&!hasItem('ice')&&state.heatBuff<=0)return 'hot';return ''}
+function dangerType(){const z=currentZone().id;if(z==='A'&&!hasItem('jacket')&&state.coldBuff<=0&&state.afterglow<=0)return 'cold';if(z==='C'&&!hasItem('ice')&&state.heatBuff<=0)return 'hot';return ''}
 function formatTime(seconds){const t=Math.max(0,Math.ceil(seconds));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
 function clearStealth(){Object.assign(state,{hidden:null,hideEntry:null,breathActive:false,noise:0,oxygen:100,searching:false,searchProgress:0});mixAudio();$('breathPanel').hidden=$('searchBox').hidden=true}
 function teleport(x,y){Object.assign(state.player,{x,y,moving:false,running:false,direction:'up'});camera.x=x;camera.y=y;keys.clear()}
@@ -551,7 +576,7 @@ function updateSurvival(dt){
  state.elapsed+=dt;state.timeLeft=Math.max(0,state.timeLeft-dt);if(state.timeLeft<=0)return finishGame('chaos','下课铃响了，物业已经下班。');
  // 阅读时保留下课计时，冻结体感和防护时间。
  if(modal)return;
- state.coldBuff=Math.max(0,state.coldBuff-dt);state.heatBuff=Math.max(0,state.heatBuff-dt);
+ state.coldBuff=Math.max(0,state.coldBuff-dt);state.heatBuff=Math.max(0,state.heatBuff-dt);state.afterglow=Math.max(0,state.afterglow-dt);
  const z=currentZone().id,r=dangerType();if(z==='A')state.visitedA=true;if(z==='C')state.visitedC=true;
  // 无防护时先轻后重，短暂跨过边界不会清空累积暴露。
  const before=state.hp;
@@ -579,11 +604,12 @@ function updateSurvival(dt){
 
 
 function updateHUD(){
+ $('pauseKey').hidden=!state.started||state.ended;
  meterFrame();
  const z=currentZone(),r=dangerType();$('temperature').textContent=z.temp+'°C';$('temperature').style.color=$('zoneName').style.color=z.color;$('zoneName').textContent=z.name;
  $('hpValue').textContent=Math.ceil(state.hp)+' / 100';$('hpBar').style.width=state.hp+'%';$('hpBar').style.background=state.hp>55?'#80e8ae':state.hp>25?'#ffd276':'#ff7771';
  $('staminaValue').textContent=Math.ceil(state.stamina)+'%';$('staminaBar').style.width=state.stamina+'%';$('staminaBar').style.background=state.exhausted?'#d88b6d':'#e6c169';
- const buffs=[];if(hasItem('jacket'))buffs.push('🧥 外套抗寒');if(hasItem('ice'))buffs.push('🧊 携带冰饮防暑');if(state.coldBuff>0)buffs.push('🔥 抗寒 '+Math.ceil(state.coldBuff)+'s');if(state.heatBuff>0)buffs.push('❄ 散热 '+Math.ceil(state.heatBuff)+'s');
+ const buffs=[];if(hasItem('jacket'))buffs.push('🧥 外套抗寒');if(hasItem('ice'))buffs.push('🧊 携带冰饮防暑');if(state.afterglow>0)buffs.push('余温 '+Math.ceil(state.afterglow)+'s');if(state.coldBuff>0)buffs.push('🔥 抗寒 '+Math.ceil(state.coldBuff)+'s');if(state.heatBuff>0)buffs.push('❄ 散热 '+Math.ceil(state.heatBuff)+'s');
  hudText($('buffText'),buffs.join(' · ')||'✨ 暂无温度保护');
  const status=r?(r==='cold'?'❄ 受冻':'☀ 过热')+(modal?' · 体感暂停':' · 每秒 −'+thermalLoss()+' HP'):z.id==='B'?'舒适环境 · 恢复 HP':'✓ 当前体感安全';
  hudText($('temperatureStatus'),status);$('temperatureStatus').style.color=colors[r]||colors.normal;
@@ -668,8 +694,8 @@ function showNotebook(){
  if(modal==='notebook')return closeModal();if(modal||!inventoryAllowed())return;
  const c=state.clues,first=c.cold&&c.windows?'06':'??',last=c.hot&&c.timetable?'18':'??';
  const entries=[
- [c.cold,'晓晴：密码前两位等于教室窗户总数，以两位数表示。'],
- [c.hot,'阿朗：密码后两位等于课表中最晚的结束整点。'],
+ [c.cold,'晓晴：空调密码的前两位是教室窗户的总数。只有一位数时，在前面补 0。'],
+ [c.hot,'阿朗：密码后两位是课表上最后一节课结束的小时数，用 24 小时制。'],
  [c.coffee,'柏言：真总控与教授控制卡在教师办公室。'],
  [c.professor,'教授：控制卡放在隔壁办公室自己的桌上。'],
  [c.windows,'环境调查：教室里一共有 6 扇窗户。'],
@@ -708,10 +734,10 @@ function paintTalking(n,x,y,dir,c,scale=1){
  }
  c.restore();return true;
 }
-function dialogue(id,text,actions=[]){
+function dialogue(id,text,actions=[],emotion=""){
  const npc=NPCS.find(n=>n.id===id);
- showModal('dialogue',npc.name,'<div class="dialogueLayout"><canvas id="portrait" width="108" height="108"></canvas><div id="speechText" class="speech"></div></div>',actions.length?actions:[standardClose('知道了')],{wide:true});
- $('modalTitle').style.color=npc.accent;$('speechText').textContent=text;beginSpeech(npc,text);drawPortrait(npc);updateHUD();
+ showModal('dialogue',npc.name,'<div class="dialogueLayout"><canvas id="portrait" width="64" height="64"></canvas><div id="speechText" class="speech"></div></div>',actions.length?actions:[standardClose('知道了')],{wide:true});
+ $('modalTitle').style.color=npc.accent;$('speechText').textContent=text;beginSpeech(npc,text);speaker.emotion=emotion||((id==='cold'||id==='hot'||id==='coffee')&&!state.clues[id]?id:'calm');$('portrait').style.setProperty('--rim',npc.accent);drawPortrait(npc);updateHUD();
 }
 // 所有同学展示相同的背包操作，只有玩家提出分享时才判断物品。
 function talk(id){
@@ -719,8 +745,8 @@ function talk(id){
  if(id==='ta')return talkTA(again);
  if(id==='prof')return talkProfessor();
  if(state.clues[id])return dialogue(id,{
-  cold:'字终于不抖了。记得师傅说的开头两格吗？他当时正逐扇点着窗户。',
-  hot:'最后一堂课结束，保安就会来催人。每次都是那个钟点。',
+  cold:'空调密码的前两位是教室窗户的总数。只有一位数的话，前面记得补 0。',
+  hot:'看课表上最后一节课几点结束。用 24 小时制，只取小时，就是密码的后两位。',
   coffee:'上星期维修师傅在隔壁忙了一下午，回来连这边的开关都没碰。'
  }[id]);
  const line=n.first?(again?n.again:n.first):{
@@ -730,14 +756,14 @@ function talk(id){
  }[id];
  shareChoices(id,line);
 }
-function shareChoices(id,line){
+function shareChoices(id,line,emotion=""){
  const options=[];
  for(const item of new Set(state.bag)){
   if(!item||item==='pass')continue;
   const label={jacket:'🧥 借出外套',ice:'🧊 递冻柠茶',hot:'☕ 递热咖啡',tea:'🫖 递热奶茶'}[item];
   options.push(action(label,()=>offer(id,item)));
  }
- options.push(standardClose('继续探索'));dialogue(id,line,options);
+ options.push(standardClose('继续探索'));dialogue(id,line,options,emotion);
 }
 function offer(id,item){
  if(!hasItem(item)||state.clues[id])return closeModal();
@@ -745,20 +771,20 @@ function offer(id,item){
  if(item!==match){keySound('no');
   const reply={cold:(item==='hot'||item==='tea')?'谢谢，饮料我自己有。手一离开杯子，风又灌进袖子里了。':'我光看着杯子上的冰就打了个哆嗦……还是你留着吧。',hot:item==='jacket'?'再加一层，我就真要熟了。你自己留着吧。':'还冒着热气呢，我现在都快冒烟了，还是算啦。',coffee:item==='tea'?'上次喝完奶茶，我睡了整整两节课。今天就算啦。':item==='ice'?'上次喝冰的胃疼了一整天。没事，留给别人吧。':'披上它我肯定一觉睡到下课了。谢谢你，先不用啦。'}[id];
   const peerReplies=['谢谢，我这边还好。你留着吧。','我自己带了东西，心意领了。','先不用啦，留给更需要的人吧。'];
-  return shareChoices(id,reply||peerReplies[NPCS.findIndex(n=>n.id===id)%peerReplies.length]);
+  return shareChoices(id,reply||peerReplies[NPCS.findIndex(n=>n.id===id)%peerReplies.length],'no');
  }
  if(!removeItem(item))return;
  if(id==='cold'){
-  state.coldBuff=Math.max(state.coldBuff,60);
-  return record(id,'暖宝宝给你！师傅设密码时数了墙上那排窗，说开头要写两位，不够就补零。'+(state.clues.hot?'':'他刚说到后半段，我就去走廊接热饮了。'));
+  state.afterglow=5;state.exposure=0;
+  return record(id,'谢谢！手指终于能动了。\n\n师傅说，空调密码的前两位就是这间教室的窗户总数。如果只有一位数，就在前面补个 0。');
  }
  if(id==='hot'){
   state.heatBuff=Math.max(state.heatBuff,12);
-  return record(id,'舒服多了。师傅说密码的后两位，就是课表上最后一节课结束的钟点，按二十四小时算。'+(state.clues.cold?'':'开头那段，坐在冷风里的同学听得更清楚。'));
+  return record(id,'呼，终于凉快了！师傅说，空调密码的后两位要看课表。找出最后一节课的结束时间，用 24 小时制，只取小时。');
  }
  record(id,'想起来了。师傅拔了这边的线，说以后只用隔壁办公室那台亮绿灯的。教授拿着张印着风扇的卡跟了进去。');
 }
-function record(id,text){state.clues[id]=true;reward(id,true);dialogue(id,text,[standardClose('记入笔记本')])}
+function record(id,text){state.clues[id]=true;reward(id,true);dialogue(id,text,[standardClose('记入笔记本')],'joy')}
 
 
 
@@ -783,11 +809,11 @@ function talkTA(repeat=false){
  if(!state.visitedA||!state.visitedC)return dialogue('ta','两边的情况都了解了吗？我得把这两张报修单对上。');
  dialogue('ta','你回来了。有人写「手指僵得写不了字」，是哪边交的？',[action('后门附近',quizWrong),action('面向讲台的左手边',quizSecond),action('面向讲台的右手边',quizWrong)]);
 }
-function quizWrong(){keySound('no');dialogue('ta','奇怪，和我这里的记录对不上。',[action('再核对一次',()=>talkTA(true)),standardClose('我再去看看')])}
-function quizSecond(){keySound('yes');dialogue('ta','还有一张被折成了扇子。这张呢？',[action('中间几排',quizWrong),action('左边那列',quizWrong),action('右边那列',grantAccess)])}
+function quizWrong(){keySound('no');dialogue('ta','奇怪，和我这里的记录对不上。',[action('再核对一次',()=>talkTA(true)),standardClose('我再去看看')],'no')}
+function quizSecond(){keySound('yes');dialogue('ta','还有一张被折成了扇子。这张呢？',[action('中间几排',quizWrong),action('左边那列',quizWrong),action('右边那列',grantAccess)],'surprise')}
 function grantAccess(){
  state.doorUnlocked=state.clues.door=true;reward('ta',true);
- dialogue('ta','对上了，我给你开了隔壁办公室的门。总控要用四位密码和教授的控制卡。'+(state.clues.professor?'':'教授上课前好像把卡收起来了。'),[standardClose('谢谢助教')]);
+ dialogue('ta','对上了，我给你开了隔壁办公室的门。总控要用四位密码和教授的控制卡。'+(state.clues.professor?'':'教授上课前好像把卡收起来了。'),[standardClose('谢谢助教')],'joy');
 }
 
 
@@ -800,7 +826,7 @@ function talkProfessor(){
  if(!state.clues.professor)reward('prof');state.clues.professor=true;
  if(state.favorite)return dialogue('prof','这杯咖啡很好喝。看来你不仅关心同学，也很关心教授的精神状态。\n\n不过，控制卡还是在隔壁办公室我的桌上。');
  const actions=[];
- if(hasItem('hot'))actions.push(action('☕ 请教授喝热咖啡',()=>{if(!removeItem('hot'))return;state.favorite=true;reward('prof',true);dialogue('prof','哦？居然还记得给我带咖啡。很有心嘛！我记住你了。\n\n至于空调的事情……希望你能找到一个让所有同学都满意的方案。',[action('谢谢教授！',()=>{closeModal();toast("教授在点名册上画了一颗星。")},'primary')])},'primary'));
+ if(hasItem('hot'))actions.push(action('☕ 请教授喝热咖啡',()=>{if(!removeItem('hot'))return;state.favorite=true;reward('prof',true);dialogue('prof','哦？居然还记得给我带咖啡。很有心嘛！我记住你了。\n\n至于空调的事情……希望你能找到一个让所有同学都满意的方案。',[action('谢谢教授！',()=>{closeModal();toast("教授在点名册上画了一颗星。")},'primary')],'joy')},'primary'));
  actions.push(standardClose('明白了'));dialogue('prof','空调的卡？上课前我把它和备用讲义一起放进办公室的抽屉了。咳，先听课。',actions);
 }
 // 办公室视野遮挡和路径规划。线段与扩展矩形求交。
@@ -980,16 +1006,40 @@ const endings={
  chaos:['🚨','Chaos Mode','全面混乱结局','物业系统停止响应，全班同学同时举手投诉。助教打开了下一份满意度问卷，教授则默默关掉了投影仪。','助教：“好消息，今天的课堂调查样本量终于够了。”','#ff8981']
 };
 function finishGame(id,reason){
- if(state.ended)return;state.ended=true;state.endingName=id;clearStealth();keys.clear();clearTimeout(toastTimer);$('toast').hidden=$('alertHUD').hidden=$('prompt').hidden=true;
+ if(state.ended)return;state.ended=true;state.endingName=id;clearStealth();keys.clear();toastLeft=0;$('toast').hidden=$('alertHUD').hidden=$('prompt').hidden=true;
  const [icon,title,subtitle,story,quote,col]=endings[id],temps=state.balance.map((t,i)=>'ABCD'[i]+' '+t+'°C').join('　');
  const stats=[['实际游戏耗时',formatTime(state.elapsed)],['剩余上课时间',formatTime(state.timeLeft)],['办公室被抓',state.catches+' 次'],['体力耗尽',state.collapses+' 次'],['教授好感',state.favorite?'🌟 已点亮':'未点亮'],['已发现线索',Object.values(state.clues).filter(Boolean).length+' / 9']];
  showModal('ending','MISSION REPORT / 结局报告','<div class="ending"><div class="endingIcon">'+icon+'</div><h1 style="color:'+col+'">'+title+'</h1><h3 style="color:'+col+'">'+subtitle+'</h3><p>'+reason+'</p><p>'+story+'</p><div class="box"><strong>'+quote+'</strong></div><div class="box">'+stats.map(([k,v])=>'<div class="row"><span>'+k+'</span><strong>'+v+'</strong></div>').join('')+(id!=='chaos'?'<div class="note">'+temps+'</div>':'')+'</div><p class="note">一间教室，四个气候带，五种不同的命运。</p></div>',[action('↻ 重新开始',restartGame,'primary')],{fixed:true,wide:true});updateHUD();if(id==='chaos')chime(state.wrongAttempts>=3?'no':'miss');else sparkle(id==='perfect'||id==='favorite'?'win':'clue');
 }
-function restartGame(){burst=null;beatIndex=nextTick=0;closeModal(true);state=makeState();teachers=makeTeachers();keys.clear();camera.x=state.player.x;camera.y=state.player.y;accumulator=hudAccumulator=0;lastBagSignature='';$('breathPanel').hidden=$('searchBox').hidden=$('toast').hidden=$('alertHUD').hidden=true;updateHUD();showIntro()}
+function restartGame(){toastLeft=0;burst=null;beatIndex=nextTick=0;closeModal(true);state=makeState();teachers=makeTeachers();keys.clear();camera.x=state.player.x;camera.y=state.player.y;accumulator=hudAccumulator=0;lastBagSignature='';$('breathPanel').hidden=$('searchBox').hidden=$('toast').hidden=$('alertHUD').hidden=true;updateHUD();showIntro()}
+// 暂停是覆盖在原界面之上的独立对话框，恢复时保留原来的对话或输入进度。
+const pauseBox=$('pauseBox');
+function readyPause(){
+ $('pauseMain').hidden=false;$('confirmAgain').hidden=true;$('how').hidden=true;$('instructions').setAttribute('aria-expanded','false');
+}
+function togglePause(){
+ if(!state.started||state.ended)return;
+ paused=!paused;keys.clear();accumulator=0;lastFrame=performance.now();
+ if(paused){
+  readyPause();$('freezeTime').textContent='剩余 '+formatTime(state.timeLeft)+'　·　HP '+Math.ceil(state.hp);
+  pauseBox.showModal();$('resumeBtn').focus();
+ }else{pauseBox.close();document.activeElement?.blur()}
+ mixAudio();
+}
+$('pauseKey').onclick=$('resumeBtn').onclick=togglePause;
+pauseBox.addEventListener('cancel',e=>{e.preventDefault();if(paused)togglePause()});
+$('instructions').onclick=()=>{$('how').hidden=!$('how').hidden;$('instructions').setAttribute('aria-expanded',String(!$('how').hidden))};
+$('againBtn').onclick=()=>{$('pauseMain').hidden=true;$('confirmAgain').hidden=false;$('keepGame').focus()};
+$('keepGame').onclick=()=>{readyPause();$('resumeBtn').focus()};
+$('resetBtn').onclick=()=>{togglePause();restartGame()};
 // 按键分发。密码输入、屏息、普通弹窗与世界操作互斥。
 const movementCodes=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight','Space']);
 window.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;const code=e.code;
+ if(state.started&&!state.ended&&(code==='KeyP'||(code==='Escape'&&(paused||!modal)))){
+  e.preventDefault();if(!e.repeat){keySound('tap');togglePause()}return;
+ }
+ if(paused)return;
  if(!e.repeat&&code==='Enter'&&document.activeElement?.tagName==='BUTTON'){e.preventDefault();document.activeElement.click();return}
  if(!e.repeat&&state.started&&!state.ended){
   if(!modal&&/^(Digit|Numpad)[123]$/.test(code)&&inventoryAllowed())pressStart($('slot'+(Number(code.slice(-1))-1)));
@@ -1136,7 +1186,100 @@ function drawCharacter(c,x,y,config,direction,moving,cycle,scale=1){
  if(id==='guard'){f(-11,-10,22,4,'#e5c479');f(3,-5,7,7,'#fff2c0')}
  if(id==='player'){f(-9,-8,18,5,'#ffedb7');if(hasItem('jacket')){f(-11,-11,22,20,'#204e65');f(-1,-11,3,20,'#e1c58a');f(-13,-13,26,5,'#477b8c')}}c.restore();
 }
-function drawPortrait(npc){const c=$('portrait').getContext('2d');c.imageSmoothingEnabled=false;fill(c,0,0,108,108,'#2c4657');for(let y=0;y<108;y+=12)for(let x=0;x<108;x+=12)if((x/12+y/12)%2===0)fill(c,x,y,12,12,'#355467');paintTalking(npc,54,83,'down',c,1.85)}
+// 对话专用的 64×64 半身像，独立于地图人物。每人单独指定发型、饰物、领口和配色。
+const portraits={
+ cold:['long','snow','scarf','#9edffc','#4a3459','#352d49'],hot:['tuft','stud','sport','#ffd384','#733b30','#274d57'],coffee:['mess','round','hood','#cfbafa','#473042','#514674'],
+ ta:['part','specs','lanyard','#91efd7','#21384b','#226b65'],prof:['sweep','brow','tie','#efc97c','#626980','#394c78'],
+ peer0:['bun','bow','sailor','#ffc5cd','#51374d','#476483'],peer1:['crop','cap','hood','#ffaf80','#6b4438','#ac5644'],peer2:['bob','round','sailor','#b9e7bd','#674739','#397060'],peer3:['braid','pin','scarf','#ffcd92','#35344e','#937044'],peer4:['bob','phones','hood','#ffc687','#53354a','#825680'],
+ peer5:['part','stud','stripe','#94d3ed','#8b513b','#476783'],peer6:['long','cap','sport','#b4d4ff','#49383e','#486687'],peer7:['mess','specs','stripe','#ffa886','#252c40','#ad5843'],peer8:['bun','pin','scarf','#9de6cd','#493747','#457365'],peer9:['sweep','phones','sport','#fcda94','#834a39','#906135'],peer10:['tuft','round','sailor','#bba6ee','#503d3a','#775d9a']
+};
+function drawPortrait(n){
+ const canvas=$('portrait'),c=canvas.getContext('2d'),p=speechPose(n);if(!p)return;
+ const [style,addon,collar,accent,hair,base]=portraits[n.id],m=speaker.emotion,joy=m==='joy',refuse=m==='no',wide=m==='surprise',sleepy=m==='coffee',frozen=m==='cold',hot=m==='hot',prof=n.id==='prof';
+ const ink='#241f35',paper='#fff1d4',skin=n.skin,coat=n.id==='cold'&&state.clues.cold,shirt=coat?'#254871':base;
+ const tint=(hex,d)=>'rgb('+[1,3,5].map(i=>clamp(parseInt(hex.slice(i,i+2),16)+d,0,255)).join(',')+')';
+ const shine=tint(hair,42),shadow=tint(hair,-21),blush=tint(skin,-31),fabric=tint(shirt,30),dark=tint(shirt,-28);
+ const age=elapsedAnimation-speaker.start,beat=Math.floor(age*6),talk=p.mouth;
+ const r=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)};
+ // 用整像素水平扫描线构成有台阶的轮廓。
+ function shape(color,...pts){const rows=pts.filter((_,i)=>i%2);for(let y=Math.min(...rows);y<Math.max(...rows);y++){
+   const cross=[];for(let i=0,j=pts.length-2;i<pts.length;j=i,i+=2){const a=pts[i+1],b=pts[j+1];if((a>y)!==(b>y))cross.push(Math.round(pts[i]+(y-a)*(pts[j]-pts[i])/(b-a)))}
+   cross.sort((a,b)=>a-b);for(let k=0;k+1<cross.length;k+=2)r(cross[k],y,cross[k+1]-cross[k],1,color);
+ }}
+ function star(x,y,col){r(x-2,y,5,1,col);r(x,y-2,1,5,col);r(x,y,1,1,paper)}
+ c.imageSmoothingEnabled=false;r(0,0,64,64,tint(base,-35));r(0,27,64,37,tint(base,-18));r(0,47,64,17,base);
+ for(let y=0;y<64;y+=4)for(let x=(y%8?0:4);x<64;x+=8)r(x,y,1,1,'#ffffff32');
+ r(3,3,7,1,accent);r(3,3,1,7,accent);r(54,60,7,1,accent);r(60,54,1,7,accent);
+ const long=['long','braid','bob'].includes(style),bottom=style==='bob'?46:57;
+ if(long){r(12,23,39,bottom-23,ink);r(14,25,35,bottom-27,shadow);r(15,28,4,bottom-30,hair);r(45,25,3,bottom-26,hair)}
+ // 肩部、领子及各自的制服细节。
+ shape(ink,4,65,8,55,14,51,26,47,27,40,38,40,39,47,53,52,58,56,61,65);
+ shape(shirt,6,65,10,55,27,49,38,49,54,55,59,65);
+ shape(fabric,8,61,11,55,23,51,17,55,15,62);r(14,60,2,4,dark);r(50,60,2,4,dark);
+ r(28,43,10,10,blush);r(30,48,7,5,skin);shape(skin,27,52,38,52,33,58);
+ if(collar==='scarf'){
+  shape(ink,20,47,32,50,44,47,46,54,40,56,43,65,34,65,32,59,21,55);
+  shape(accent,21,48,31,51,43,48,44,53,38,55,41,64,35,64,33,57,22,54);r(26,52,9,2,paper);r(35,59,5,2,paper);r(23,55,6,1,fabric);
+  if(coat){r(6,60,9,4,'#466d91');r(46,56,5,3,'#ffcd68');r(29,58,2,6,paper)}
+ }else if(collar==='hood'){
+  for(const x of [23,40])r(x,54,2,9,paper);
+  shape(fabric,12,53,17,47,24,47,32,57,21,55,17,57);shape(fabric,34,57,41,47,49,49,53,54,44,54);r(24,56,2,2,accent);r(39,56,2,2,accent);
+ }else if(collar==='sport'||collar==='stripe'){
+  for(const k of [0,4]){r(8,58+k,9,2,accent);r(49,58+k,9,2,accent)}
+  shape(paper,22,50,26,49,33,56,39,49,43,50,33,60);r(44,57,4,4,accent);
+ }else{
+  shape(paper,22,49,27,47,33,54,39,47,44,49,38,57,33,55,28,57);
+  if(collar==='tie'){r(31,54,5,10,'#b44448');r(30,54,7,3,'#e6715c');r(44,58,5,1,accent)}
+  if(collar==='sailor'){r(27,55,12,4,accent);r(31,54,4,7,'#ef7170')}
+  if(collar==='lanyard'){for(let i=0;i<9;i++){r(21+i,51+i,2,2,accent);r(43-i,51+i,2,2,accent)}r(28,59,10,6,paper);r(29,60,8,2,'#339085')}
+ }
+ const dx=quietMotion.matches?0:refuse&&age<.7?Math.round(2*Math.sin(age*21)):frozen?beat%2:p.headX;
+ c.save();c.translate(dx,quietMotion.matches?0:joy&&age<.5?-Math.round(3*Math.sin(age*6)):Math.round(p.headY*.55));
+ if(style==='bun'){r(7,6,15,14,ink);r(10,4,9,18,ink);r(9,8,11,11,hair);r(11,6,7,3,shine)}
+ if(style==='braid')for(let j=0;j<5;j++){r(10+j%2,33+5*j,8,8,ink);r(11+j%2,34+5*j,6,5,hair);r(12+j%2,35+5*j,4,2,shine)}
+ shape(ink,12,34,11,20,14,13,22,7,36,5,45,8,52,16,53,27,49,37,42,38,18,38);
+ shape(hair,13,31,13,20,17,13,23,9,36,7,44,10,50,17,51,29,48,35,17,35);
+ for(const ex of [14,46]){r(ex,29,6,9,ink);r(ex+1,30,4,6,skin);r(ex+2,32,2,3,blush)}
+ shape(ink,17,20,47,19,49,37,45,43,38,48,29,48,21,44,17,38);
+ shape(blush,18,20,46,20,47,37,44,42,37,47,29,47,22,43,18,37);
+ shape(skin,20,20,46,21,47,36,44,41,37,45,29,45,22,41,20,37);
+ const part=style==='part'||style==='sweep';
+ if(part){shape(hair,14,16,32,9,46,14,49,29,39,17,28,23,18,25,17,32,13,29);shape(shine,17,20,25,12,39,10,32,13,26,17);r(38,13,6,2,shine);r(17,24,2,7,shadow);r(46,23,2,8,shadow);if(prof){r(16,22,3,7,'#b1bfcc');r(46,22,2,6,'#b1bfcc')}}
+ else if(style==='tuft'||style==='mess'){
+  shape(hair,12,18,17,9,15,5,26,9,32,3,33,8,45,6,44,10,50,14,52,27,43,19,44,24,35,19,32,25,28,20,19,26,17,32,14,27);
+  shape(shine,15,17,23,11,30,12,24,14,20,18);r(32,10,8,2,shine);r(38,13,5,2,shine);
+  if(style==='mess'){r(26,19,3,6,hair);r(32,3,3,6,ink);r(35,2,5,2,ink);r(38,4,3,2,ink)}
+ }else{
+  const fringe=style==='bob'?24:22;
+  shape(hair,13,18,29,10,47,16,51,29,48,40,45,37,44,fringe,38,fringe,36,18,34,fringe,27,fringe,25,19,24,fringe+2,20,fringe+2,19,36,15,40,13,31);
+  r(19,14,8,3,shine);r(24,12,8,2,shine);r(29,14,3,2,shine);r(39,13,5,2,shine);r(15,24,2,8,shine);
+  if(style==='long'){r(15,35,4,14,hair);r(45,33,4,15,hair);r(16,39,1,7,shine);r(46,36,1,6,shine)}
+ }
+ if(addon==='cap'){r(12,13,39,7,ink);r(15,9,32,8,ink);r(17,8,27,9,shirt);r(14,14,35,5,shirt);r(25,17,31,4,ink);r(26,17,28,2,accent);r(31,10,6,5,accent);r(33,11,2,3,paper)}
+ if(addon==='phones'){r(13,14,36,3,accent);for(const x of [11,48]){r(x,25,6,14,ink);r(x+1,26,4,10,accent);r(x+2,28,2,8,shirt)}}
+ if(addon==='snow'){star(16,20,accent);star(20,16,paper)}
+ if(addon==='pin'){r(15,18,7,2,accent);r(15,22,6,1,paper)}
+ if(addon==='bow'){r(9,13,5,7,accent);r(16,13,5,7,accent);r(13,15,4,4,'#ef6673')}
+ if(addon==='stud')r(15,36,3,3,'#ffd56a');
+ const glasses=['specs','round','brow'].includes(addon);
+ for(const [x,side] of [[22,-1],[37,1]]){
+  const y=wide?23:26;
+  r(x,y,7,1,prof?ink:shadow);if(refuse||frozen)r(side===1?x:x+4,y-1,3,1,shadow);
+  if(p.closed||joy){r(x,32,7,2,ink);if(joy){r(x+1,31,5,2,ink);r(x+2,33,3,1,skin)}}
+  else{const top=sleepy?31:wide?28:29;const h=35-top;r(x,top,7,h,'#fff3df');r(x+2,top,4,h,ink);r(x+2,34,4,1,base);r(x-1,top-1,8,2,ink);r(x+3,top+1,2,2,'#ffffff');if(sleepy)r(x+1,36,5,1,blush)}
+  if(glasses){const round=addon==='round';r(x-2,27,11,1,ink);r(x-2,36,11,1,ink);r(x-3,28,1,8,ink);r(x+9,28,1,8,ink);r(x-1,28,2,1,paper);if(round){for(const a of [x-2,x+8]){r(a,28,1,1,ink);r(a,35,1,1,ink)}}}
+  if(!prof){r(x-1,37,6,2,hot?'#ef7964':joy?'#f2847e':'#eb9a83');r(x,37,1,1,'#ffccc0')}
+ }
+ if(glasses)r(31,30,4,1,ink);r(33,35,2,2,blush);
+ if(talk||wide){const h=talk===2?4:3;r(31,39,6,h,'#713543');r(32,39+h-1,4,1,'#f58080');if(joy)r(31,39,6,1,paper)}
+ else if(refuse||frozen||sleepy){r(31,40,6,1,'#783941');r(30,41,1,1,'#783941');r(37,41,1,1,'#783941')}
+ else{r(31,41,6,1,'#7a4040');r(30,40,2,1,'#7a4040');r(36,40,2,1,'#7a4040')}
+ c.restore();
+ if(joy){star(7,24+beat%2,'#ffe07d');star(54,13,'#ffe07d');star(56,42+beat%2,paper)}
+ if(hot||refuse){const y=21+(beat%7);r(53,y,2,6,'#b1eeff');r(52,y+3,4,3,'#b1eeff');r(53,y+3,1,2,paper)}
+ if(frozen){const k=beat%6;r(49+k,40-k,5,3,'#e2faff');r(52+k,39-k,3,2,paper)}
+ if(sleepy){const y=15-beat%4;r(52,y,6,1,accent);r(52,y+5,6,1,accent);for(let i=1;i<5;i++)r(57-i,y+i,1,1,accent)}
+}
 function facing(dx,dy){return Math.abs(dx)>Math.abs(dy)?dx>0?'right':'left':dy>0?'down':'up'}
 // 桌上物品与手部合用座位局部坐标。屏幕和笔迹随动作推进。
 function studyMode(n){
@@ -1248,7 +1391,21 @@ const playerStyle={id:'player',shirt:'#e9a542',hair:'#3c3535',skin:'#efbd94'},gu
 function drawPlayer(){
  const p=state.player;
  if(state.hidden){const c=center(state.hidden);ctx.save();ctx.globalAlpha=.34;drawCharacter(ctx,c.x,c.y+13,playerStyle,'down',false,0);ctx.restore();return}
- drawCharacter(ctx,p.x,p.y,playerStyle,p.direction,p.moving,p.walkCycle);triangle(ctx,p.x,p.y-52+Math.sin(elapsedAnimation*4)*2,Math.PI/2,7,'#fff181');
+ const freezing=dangerType()==='cold',t=elapsedAnimation;
+ const shake=freezing&&!quietMotion.matches?Math.round(Math.sin(32*t)*(1.4+Math.sin(5*t))):0;
+ drawCharacter(ctx,p.x+shake,p.y,playerStyle,p.direction,p.moving,p.walkCycle);
+ if(freezing){
+  const x=p.x+shake,y=p.y;
+  for(const s of [-1,1]){
+   stitch(x+s*13,y-5,x+s*6,y,7,'#996331');stitch(x+s*13,y-6,x+s*6,y-1,5,'#efad42');
+   F(x+s*6-3,y-5,6,5,playerStyle.skin);
+   const q=x+s*21;stitch(q,y-19,q+s*3,y-14,3,'#b7edff');stitch(q+s*3,y-14,q,y-9,3,'#b7edff');
+  }
+  const d=p.direction==='left'?-1:1;ctx.save();
+  for(let i=0;i<3;i++){const f=(t*.85+i*.13)%1;ctx.globalAlpha=.88*(1-f);F(x+d*(12+f*27)-4,y-18-17*f,6+6*f,4+4*f,'#f1fcff');F(x+d*(15+f*27)-2,y-21-17*f,5,4,'#e7faff')}
+  ctx.restore();
+ }
+ triangle(ctx,p.x,p.y-52+Math.sin(elapsedAnimation*4)*2,Math.PI/2,7,'#fff181');
  const held=state.bag[state.selected];if(held==='ice'||held==='hot'||held==='tea'){F(p.x+15,p.y-12,8,12,held==='ice'?'#82dff4':held==='tea'?'#e4b47c':'#b97143');F(p.x+14,p.y-14,10,3,'#f4edda')}
 }
 // 巡逻教师的可见扇形按办公桌和墙壁裁剪。
@@ -1375,13 +1532,14 @@ function render(){
 }
 // 固定步长更新，限制每帧补算次数。离开页面暂停计时。
 function update(dt){
+ if(toastLeft>0){toastLeft-=dt;if(toastLeft<=0)$('toast').hidden=true}
  elapsedAnimation+=dt;if(!state.started||state.ended){updateCamera(dt);return}
  updateSurvival(dt);if(state.ended)return;
  if(!modal){advanceReward(dt);updateMovement(dt);for(const t of teachers){updateTeacher(t,dt);if(modal||state.ended)break}if(!modal&&!state.ended)updateSearch(dt)}else{state.player.moving=state.player.running=false;state.stamina=Math.min(100,state.stamina+12*dt)}
  updateCamera(dt);hudAccumulator+=dt;if(hudAccumulator>=.08){updateHUD();hudAccumulator=0}
 }
 function frame(now){
- requestAnimationFrame(frame);const delta=clamp((now-lastFrame)/1000,0,.25);lastFrame=now;if(document.hidden)return;accumulator+=delta;
+ requestAnimationFrame(frame);const delta=clamp((now-lastFrame)/1000,0,.25);lastFrame=now;if(document.hidden||paused)return;accumulator+=delta;
  const step=1/60;let iterations=0;while(accumulator>=step&&iterations<15){update(step);accumulator-=step;iterations++}if(iterations>=15)accumulator=0;render();
 }
 for(const id of ['hud','searchBox','breathPanel'])pixelIcons($(id));
