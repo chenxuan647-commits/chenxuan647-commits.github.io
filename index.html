@@ -82,6 +82,7 @@ html,body,button,kbd,table,dialog{font-family:CampusBits,'PingFang SC','Microsof
 #modalActions .chatter{color:#ffe2a2;border-color:#ba9462;background:#453748;box-shadow:inset 0 -4px #312639}#modalActions .chatter:hover{background:#654760}.storyStrip,.postcard,.keepsake summary{display:flex;align-items:center;gap:12px;color:#ffe1a0;text-align:left}.storyStrip,.postcard{background:#102937;border:2px solid #45687a;padding:5px 12px;margin:0 0 14px;flex-wrap:wrap}.storyStrip span{font-size:14px;color:#d0e4ee}.storyStrip small{color:#8eebc3;margin-left:auto}.littlePrint{width:36px;height:36px;image-rendering:pixelated;flex:none}.keepsake{background:#203949;border:2px solid #426274;margin:8px 0}.keepsake summary{padding:7px 14px;cursor:pointer;list-style:none}.keepsake summary:after{content:'+';margin-left:auto;color:#8eebc3}.keepsake[open] summary:after{content:'−'}.keepsake[open] summary,.keepsake summary:hover{background:#335365}.keepsake>div{padding:15px 20px}.replyEcho{border-top:1px dashed #78a7b7;padding-top:10px;color:#8eebc3}.postcard{color:#dfedf1}.postcard b{color:#ffe2a2}.postcard img{width:48px;height:48px}.postcard div{flex:1;min-width:140px}
 @media(max-width:780px),(max-height:680px){.arrivalArt .prologue{font-size:13px;line-height:1.45}.slips span{font-size:12px;padding:1px 4px}.storyStrip{gap:6px;font-size:14px;padding:4px 8px}.storyStrip span{font-size:12px}.storyStrip small{font-size:12px}.littlePrint{width:24px;height:24px}}
 @media(max-width:575px){.slips{justify-content:center}.storyStrip span{flex-basis:100%;order:3}}
+#modal:has(#skit){width:min(658px,96vw);padding:16px 20px;background:#192d3e;border-color:#8aafbd}#modal:has(#skit) #modalHeader{padding-bottom:7px}#modal:has(#skit) #modalActions{margin-top:12px}#skit{display:block;width:100%;height:auto;image-rendering:pixelated;border:3px solid #0b1d2b;box-shadow:0 2px #527284;background:#2c344b}#skitLine{white-space:pre-line;line-height:1.6;font-size:17px;margin:12px 0 0}.interlude{font-size:13px;letter-spacing:1px;color:#8ce4c4;display:flex;justify-content:space-between;margin:0 0 7px}.stepPad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.stepPad button{font:700 26px/1 system-ui;padding:9px;color:#ffdf89;touch-action:manipulation}.stepPad button.lit{background:#91f1c6;color:#143845;transform:translateY(2px)}#stepCue{font-size:17px;color:#ffe697;font-weight:700;letter-spacing:0}#modal:has(#stepCue) #modalActions{display:none}@media(max-height:610px){#modal:has(#skit){padding:9px 14px;width:min(500px,94vw)}#skitLine{font-size:14px;margin:6px 0}#modal:has(#skit) #modalBody{margin-top:6px}}
 @media(min-width:781px) and (max-height:790px){#modal:has(.prologue){padding:11px 18px}#modal:has(.prologue) .guideGrid{margin:8px 0;gap:4px}#modal:has(.prologue) #modalActions{margin-top:9px}.arrivalArt .prologue p{margin:6px 0}#modal:has(.prologue) .titleArt{padding:6px 14px 6px 0}#modal:has(.prologue) .titleArt h1{font-size:clamp(21px,4.25vh,33px)}}
 #modal:has(.vending){width:min(822px,96vw)}.vending{display:grid;grid-template-columns:31% 1fr;gap:20px;align-items:center}.vending aside{text-align:center;color:#bad5dc;font-size:14px}.vending aside b{color:#ffe18a;font-size:20px;display:block;margin:12px 0 0}.shopArt{width:100%;display:block;filter:drop-shadow(0 6px #091b29)}.vending .box{margin:8px 0;padding:9px 13px}.vending .drinkIcon{flex:none;font-size:45px;line-height:1}.vending .drinkIcon .pxStamp{image-rendering:auto}.vending .drinkRow{font-size:14px;line-height:1.45;gap:10px}#modal .vending h3{margin:1px 0 3px}.vending .actionRow{margin-top:7px}.vending .actionRow button{font-size:14px;padding:8px 4px}.itemInfo{display:flex;align-items:center;gap:18px}.detailDrink{height:90px;max-width:95px;object-fit:contain}.starTeacher{height:124px;vertical-align:middle}.slot canvas[width="80"],.slot canvas[width="96"],#portrait[width="256"]{image-rendering:auto}
 @media(max-width:735px),(max-height:625px){.arrivalArt{grid-template-columns:48% 1fr}.arrivalArt p{font-size:13px;line-height:1.5}.arrivalArt .titleArt .subline{font-size:14px}.arrivalArt .eyebrow{font-size:11px}#modal:has(.arrivalArt) .titleArt h1{font-size:clamp(19px,4vw,30px);line-height:1.08}.vending{grid-template-columns:25% 1fr;gap:12px}#modal:has(.vending){padding:12px}.vending .drinkIcon{font-size:34px}}
@@ -747,7 +748,8 @@ function deskHit(x,y){
 
 
 addFurniture('grille','vent',53,91,130,61,'',true);
-for(const [id,x,y] of [['fern',1103,154],['fig',100,811],['palm',1040,1105]])addFurniture(id,'plant',x,y,53,55);
+for(const [id,x,y] of [['fern',1103,154],['fig',100,811],['palm',1040,1105]])addFurniture(id,'plant',x,y,53,55,'',id==='fig');
+addFurniture('parcel','parcel',338,851,62,44,'',true);
 
 
 
@@ -806,7 +808,7 @@ const listener=()=>teachers.find(t=>t.mode==='listen');
 
 function makeState(){return {
  player:{...arrival,moving:false,running:false,walkCycle:0},exposure:0,hp:100,stamina:100,exhausted:false,afterglow:0,coldBuff:0,heatBuff:0,
- celebration:null,met:new Set(),stories:new Map(),bag:[null,null,null],selected:0,storage:[],jacketAvailable:true,passAvailable:true,visitedA:false,visitedC:false,drankHot:false,drankIce:false,heldBreath:false,cleanCard:false,
+ fun:{bug:'',clean:0,delay:0,shout:0,cat:false,catAge:0,catGuess:'',chase:-1,laughed:false,best:-1,scene:null},celebration:null,met:new Set(),stories:new Map(),bag:[null,null,null],selected:0,storage:[],jacketAvailable:true,passAvailable:true,visitedA:false,visitedC:false,drankHot:false,drankIce:false,heldBreath:false,cleanCard:false,
  clues:{cold:false,hot:false,coffee:false,professor:false,oldPanel:false,windows:false,timetable:false,door:false,pass:false},
  favorite:false,doorUnlocked:false,timeLeft:480,elapsed:0,catches:0,collapses:0,hidden:null,hideEntry:null,oxygen:100,noise:0,breathActive:false,hasExperiencedBreath:false,
  searchProgress:0,searching:false,wrongAttempts:0,passwordOK:false,cardSwiped:false,pin:'',balance:[16,19,29,27],balanceSteps:0,started:false,ended:false,endingName:''
@@ -850,7 +852,7 @@ function refreshAudio(){
 function mixAudio(){
  if(!audio)return;
  const now=audio.currentTime;
- const volume=modal==='dialogue'||state.breathActive ? .28:modal ? .46:.74;
+ const volume=state.fun.scene?.mode==='dance' ? .7:modal==='dialogue'||state.breathActive ? .28:modal ? .46:.74;
  musicBus.gain.setTargetAtTime(audioOn.music&&state.started&&!paused&&!state.ended?volume:0,now,.055);
  fxBus.gain.setTargetAtTime(audioOn.fx?1:0,now,.016);
 }
@@ -899,7 +901,7 @@ function playTick(i,t){
  if(m){tone(m,t,.61,.075,'triangle');tone(m,t,.27,.011,'square');tone(m+12,t+.008,.18,.012,'sine');tone(m,t+.489,.32,.015,'sine')}
 }
 function scheduleMusic(){
- if(paused||!audio||audio.state!=='running'||document.hidden||!audioOn.music||!state.started||state.ended)return;
+ if(state.fun.scene?.mode==='dance'||paused||!audio||audio.state!=='running'||document.hidden||!audioOn.music||!state.started||state.ended)return;
  const now=audio.currentTime;if(nextTick<now)nextTick=now+.03;
  for(let n=0;nextTick<now+.24&&n<3;n++){
   playTick(beatIndex,nextTick);nextTick+=(beatIndex%2 ? .91:1.09)*30/92;beatIndex=(beatIndex+1)%256;
@@ -958,13 +960,13 @@ function showModal(type,title,html,actions=[],options={}){
  for(const item of actions){const b=document.createElement('button');b.textContent=item.label;b.className=item.style||'';b.disabled=!!item.disabled;b.onclick=item.handler;$('modalActions').appendChild(b)}
  $('modalActions').hidden=!actions.length;$('modal').scrollTop=0;$('prompt').hidden=$('searchBox').hidden=true;document.activeElement?.blur();pixelIcons($('modal'));
 }
-function closeModal(force=false){if(!force&&['intro','ending'].includes(modal))return;keys.clear();modal=null;mixAudio();$('overlay').hidden=true;$('overlay').classList.remove('dialogue');document.activeElement?.blur();updateHUD()}
+function closeModal(force=false){if(!force&&['intro','ending'].includes(modal))return;if(modal==='extra')state.fun.scene=null;keys.clear();modal=null;mixAudio();$('overlay').hidden=true;$('overlay').classList.remove('dialogue');document.activeElement?.blur();updateHUD()}
 $('closeBtn').onclick=()=>closeModal();
 function standardClose(label='继续探索'){return action(label,()=>closeModal(),'primary')}
 function simpleMessage(title,text){showModal('message',title,'<div class="box">'+text+'</div>',[standardClose()])}
 function showIntro(){
  showModal('intro','HKU ADMIRALTY CAMPUS',
- '<section class="arrivalArt"><img class="campusScene" alt="金钟校区阶梯教室" src="'+artFiles.hall+'"><div class="titleArt"><div class="eyebrow">PERIOD 14　 /　两张报修单</div><h1>OPERATION:<br>SAVE THE<br>CLASSROOM</h1><div class="subline">港大金钟空调大作战</div>'+
+ '<section class="arrivalArt"><img class="campusScene" alt="金钟校区阶梯教室" src="'+artFiles.hall+'"><div class="titleArt"><div class="eyebrow">PERIOD 15　 /　两张报修单</div><h1>OPERATION:<br>SAVE THE<br>CLASSROOM</h1><div class="subline">港大金钟空调大作战</div>'+
 
  '<div class="prologue"><p>离下课还有 <strong class="gold">8 分钟</strong>，助教收到了两张报修单。</p><div class="slips"><span>「冷得写不了字。」</span><span>「讲义都扇烂了！」</span></div><p>偏偏是同一间教室。空调锁住了，要有<strong class="gold">四位密码</strong>和<strong class="gold">教授的控制卡</strong>才能调温。</p><p>先按 <kbd>E</kbd> 问问后门旁的助教。帮同学解围，赶在铃响前调好全班的温度。</p></div></div></section>'+
  '<div class="guideGrid"><div><kbd>WASD</kbd> / <kbd>方向键</kbd> 移动</div><div><kbd>Shift</kbd> 冲刺</div><div><kbd>E</kbd> 互动 / 躲藏</div><div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 背包</div><div><kbd>N</kbd> 线索笔记本</div><div><kbd>Space</kbd> 屏住呼吸</div><div class="introPause"><kbd>M</kbd> 教室全景　<kbd>P</kbd> 随时暂停　<kbd>Esc</kbd> 关闭弹窗或暂停</div></div><div class="soundRack" id="soundIntro"></div>',
@@ -1213,7 +1215,7 @@ function nearestInteraction(){
  const p=state.player;if(state.hidden)return {id:'exitHide',label:'离开藏身处',type:'exitHide'};
  let best=null,min=Infinity;function consider(o,d,limit){if(d<=limit&&d<min){best=o;min=d}}
  if(p.x<1220&&p.y<920){for(const n of NPCS)consider({id:n.id,type:'npc',x:n.x-19,y:n.y-(n.seat?49:55),w:38,h:n.seat?69:76},distance(p,n)-16,62);for(const w of windows)consider(w,distanceToBox(p,w),57)}
- for(const o of furniture){if(!o.interactive||(o.x>=OFFICE_X)!==(p.x>=OFFICE_X))continue;if((o.type==='machine'||o.type==='storage')&&p.y<936)continue;if(o.type==='ownDesk'&&!state.jacketAvailable||o.type==='profDesk'&&!state.passAvailable)continue;consider(o,distanceToBox(p,o),o.type==='ownDesk'?76:58)}
+ for(const o of furniture){if((o.id==='fig'||o.id==='parcel')&&p.y>=920)continue;if(!o.interactive||(o.x>=OFFICE_X)!==(p.x>=OFFICE_X))continue;if((o.type==='machine'||o.type==='storage')&&p.y<936)continue;if(o.type==='ownDesk'&&!state.jacketAvailable||o.type==='profDesk'&&!state.passAvailable)continue;consider(o,distanceToBox(p,o),o.type==='ownDesk'?76:58)}
  if(p.y>680&&p.y<920)consider({...officeDoor,id:'door',type:'door',label:state.doorUnlocked?'查看办公室门禁状态':'检查办公室门禁'},distanceToBox(p,officeDoor),53);
  // 窗户与课表之间是窄走道，重叠时优先调查尚未记录的那一项。
  if(best&&(best.type==='window'||best.type==='timetable')){
@@ -1241,7 +1243,8 @@ function interact(){
  if(state.searching){state.searching=false;state.searchProgress=0;$('searchBox').hidden=true;return toast('已取消搜查。',1300)}
  const o=nearestInteraction();if(!o)return toast('附近没有可互动的物品。',1300);if(chasing()&&!hideTarget(o))return toast('先甩开巡逻老师！',1500);
  switch(o.type){
- case 'npc':talk(o.id);break;case 'ownDesk':pickupJacket();break;case 'machine':showMachine();break;case 'storage':showStorage();break;
+ case 'plant':meetTenant();break;case 'parcel':meetCat();break;
+ case 'npc':if(o.id==='peer1'&&!state.fun.laughed)startLaugh();else talk(o.id);break;case 'ownDesk':pickupJacket();break;case 'machine':showMachine();break;case 'storage':showStorage();break;
  case 'window':inspectWindows();break;case 'timetable':inspectTimetable();break;
  case 'vent':simpleMessage('风声','把手掌凑过去，纸角立刻卷了起来。格栅的旋钮已经拧到底了。');break;
  case 'oldPanel':if(!state.clues.oldPanel)reward('oldPanel');state.clues.oldPanel=true;simpleMessage('⚠ 旧温控面板','电线已经拔了。旁边的维修单上，留着一圈咖啡渍。');break;
@@ -1290,7 +1293,7 @@ function showNotebook(){
  [c.door,'助教已开通办公室门禁。总控需要四位密码和教授控制卡。'],
  [c.pass,'已在教授办公桌发现空调控制卡。']];
  showModal('notebook','📒 调查笔记本',leads()+(state.met.has('ta')?'<div class="mentorMemo">'+artImage('ta','memoSprite')+'<p class="note">助教的委托 · 帮一帮受温差困扰的同学，打听空调密码。'+(state.doorUnlocked?'':'了解两边的温度后，回去找助教。')+'</p></div>':'')+(c.professor?'<div class="mentorMemo">'+artImage('prof','memoSprite')+'<p class="note">教授的备用讲义和控制卡放在一起。</p></div>':'')+((state.met.has('hot')&&!c.hot||state.met.has('coffee')&&!c.coffee)?'<p class="note">后门外的走廊有饮料机。装进背包的饮品也可以送人。</p>':'')+'<div class="row"><strong class="gold">已发现线索</strong><span>'+Object.values(c).filter(Boolean).length+' / 9</span></div>'+(entries.filter(([done])=>done).map(([,a])=>'<div class="clue done">✓ '+a+'</div>').join('')||'<p class="note">这一页还是空白。听来的消息和现场发现会记在这里。</p>')+
- '<div class="box">办公室权限：'+(state.doorUnlocked?'✅ 已取得':'🔒 未取得')+'<br>'+(state.favorite?'🌟 教授记住了你的咖啡。<br>':'')+'被抓次数：'+state.catches+'<br>置物台寄存：'+state.storage.length+' 件</div><p class="note">快捷键：WASD / 方向键移动，Shift 冲刺，E 互动，1 / 2 / 3 选择道具，N 关闭笔记本，Space 屏息。</p>',[...(state.stories.size?[action('✦ 课间小事 · '+state.stories.size+' 枚贴纸',memoryPage,'chatter')]:[]),standardClose('关闭笔记本 [N]')],{wide:true});
+ '<div class="box">'+(state.fun.clean?'教室清洁度 +1<br>':'')+'办公室权限：'+(state.doorUnlocked?'✅ 已取得':'🔒 未取得')+'<br>'+(state.favorite?'🌟 教授记住了你的咖啡。<br>':'')+'被抓次数：'+state.catches+'<br>置物台寄存：'+state.storage.length+' 件</div><p class="note">快捷键：WASD / 方向键移动，Shift 冲刺，E 互动，1 / 2 / 3 选择道具，N 关闭笔记本，Space 屏息。</p>',[...(state.stories.size?[action('✦ 课间小事 · '+state.stories.size+' 枚贴纸',memoryPage,'chatter')]:[]),standardClose('关闭笔记本 [N]')],{wide:true});
 }
 $('notebookBtn').onclick=showNotebook;drawItemIcon($('bookPixel'),'book');
 // 台词按标点留出停顿，地图角色与头像共用同一节奏，全文始终可读。
@@ -1419,7 +1422,9 @@ function storyGreeting(id,text,buttons=[],emotion=''){
  const back=()=>storyGreeting(id,text,buttons,emotion),ops=buttons.length?[...buttons]:[standardClose()];
  const title=past?(extra?'听说了什么？':id.startsWith('peer')?'还记得吗？':'后来呢？'):data[2];
  ops.splice(id==='ta'&&buttons.length===3?3:Math.max(0,ops.length-1),0,action('✦ '+title,()=>sideScene(id,back),'chatter'));
- const line=id.startsWith('peer')&&past&&!emotion?past[2]:text;
+ if(id==='peer9')ops.unshift(action('♫ 偷偷跳一段',danceInvite,'chatter'));
+ if(id==='peer1'&&state.fun.laughed)ops.unshift(action('再笑一个？',startLaugh,'chatter'));
+ const line=(id==='peer1'&&state.fun.laughed&&!emotion?'你刚才什么都没看见。尤其不要告诉教授。\n\n':'')+(id.startsWith('peer')&&past&&!emotion?past[2]:text);
  dialogue(id,line+(extra&&!past&&!emotion?'\n\n'+extra:''),ops,emotion||(past&&id.startsWith('peer')?'joy':''));
 }
 function sideScene(id,back,just=false){
@@ -1720,6 +1725,15 @@ const challenges=[
  ['stealth','💳','来去无声','在第一次被抓前拿到控制卡。',s=>s.cleanCard],
  ['rush','⏱','课间奇迹','四分钟内平衡四区，全程没被抓。',s=>s.elapsed<=240&&!s.catches&&['perfect','favorite'].includes(s.endingName)]
 ];
+const curios=[
+ ['pest','✨','金钟灭害先锋','教室清洁度 +1。',s=>s.fun.clean>0,'有盆植物比你还爱动。'],
+ ['tenant','😮','这间教室归它了','听见了迟到的尖叫。',s=>s.fun.bug==='loose','有时，什么都不做也有后果。'],
+ ['pals','❤️','跨物种友谊','和第一位注册的同学握了手。',s=>s.fun.bug==='friend','向新朋友伸出手。'],
+ ['quantum','📦','量子力学入门','打开纸箱，确认猫的存在。',s=>s.fun.cat,'后排有份会动的包裹。'],
+ ['giggle','🌟','精神状态领先全班','目睹了子谦的憋笑事故。',s=>s.fun.laughed,'有人举手只是为了伸懒腰。'],
+ ['groove','🏆','金钟舞王','和一禾一起踩准至少十一拍。',s=>s.fun.best>=11,'留心后排的耳机。']
+];
+challenges.push(...curios);
 const practiceMode=location.hash==='#practice',albumKey='saveClassroom.collection.v1';
 let badgeStore=null,noticeTimer=0;
 const earned=new Set();
@@ -1744,16 +1758,16 @@ function saveEnding(id){
  unlockStamps([id,...fresh.map(b=>b[0])]);return (first?'新结局入册':'再次达成')+'　·　结局 '+endingCount()+' / 5'+fresh.map(b=>'　·　新成就 '+b[2]).join('');
 }
 function openAlbum(){
- if(badgeStore)syncStamps();
+ if(badgeStore)syncStamps();const regular=challenges.filter(b=>!curios.includes(b));
  const stamp=(id,icon,title,detail)=>'<div class="stamp '+(earned.has(id)?'won':'')+'"><span>'+(earned.has(id)?icon:'🔒')+'</span><span><b>'+title+'</b><small>'+detail+'</small></span></div>';
- $('shelf').innerHTML='<h3>结局收藏　'+endingCount()+' / 5</h3><div class="stamps">'+Object.entries(endings).map(([id,e],i)=>earned.has(id)?stamp(id,e[0],e[1],e[2]):stamp(id,'','结局 0'+(i+1),'尚未发现')).join('')+'</div><h3>课外挑战　'+challenges.filter(b=>earned.has(b[0])).length+' / '+challenges.length+'</h3><div class="stamps">'+challenges.map(b=>stamp(...b)).join('')+'</div><p class="note">'+(!badgeStore?'浏览器存储不可用，记录只保留到本页关闭或刷新。':practiceMode?'练习模式 · 只记录在当前标签页。':'记录保存在此浏览器。重新开始会保留已解锁的成就。')+'</p>';
+ $('shelf').innerHTML='<h3>结局收藏　'+endingCount()+' / 5</h3><div class="stamps">'+Object.entries(endings).map(([id,e],i)=>earned.has(id)?stamp(id,e[0],e[1],e[2]):stamp(id,'','结局 0'+(i+1),'尚未发现')).join('')+'</div><h3>课外挑战　'+regular.filter(b=>earned.has(b[0])).length+' / '+regular.length+'</h3><div class="stamps">'+regular.map(b=>stamp(...b)).join('')+'</div><h3>校园秘闻　'+curios.filter(b=>earned.has(b[0])).length+' / '+curios.length+'</h3><div class="stamps">'+curios.map((b,i)=>earned.has(b[0])?stamp(...b):stamp(b[0],'','秘闻 0'+(i+1),b[5])).join('')+'</div><p class="note">'+(!badgeStore?'浏览器存储不可用，记录只保留到本页关闭或刷新。':practiceMode?'练习模式 · 只记录在当前标签页。':'记录保存在此浏览器。重新开始会保留已解锁的成就。')+'</p>';
  pixelIcons($('shelf'));$('album').showModal();$('album').scrollTop=0;
 }
 $('pauseAlbum').onclick=openAlbum;$('albumClose').onclick=()=>$('album').close();
 function finishGame(id,reason){
  if(state.ended)return;state.ended=true;state.endingName=id;clearStealth();keys.clear();toastLeft=0;$('toast').hidden=$('alertHUD').hidden=$('prompt').hidden=true;const reportText=saveEnding(id);
  const [icon,title,subtitle,story,quote,col]=endings[id],temps=state.balance.map((t,i)=>'ABCD'[i]+' '+t+'°C').join('　');
- const stats=[['实际游戏耗时',formatTime(state.elapsed)],['剩余上课时间',formatTime(state.timeLeft)],['办公室被抓',state.catches+' 次'],['体力耗尽',state.collapses+' 次'],['教授好感',state.favorite?'🌟 已点亮':'未点亮'],['已发现线索',Object.values(state.clues).filter(Boolean).length+' / 9']];
+ const stats=[['实际游戏耗时',formatTime(state.elapsed)],['剩余上课时间',formatTime(state.timeLeft)],['教室清洁度','+'+state.fun.clean],['办公室被抓',state.catches+' 次'],['体力耗尽',state.collapses+' 次'],['教授好感',state.favorite?'🌟 已点亮':'未点亮'],['已发现线索',Object.values(state.clues).filter(Boolean).length+' / 9']];
  showModal('ending','MISSION REPORT / 结局报告','<div class="ending"><div class="endingIcon">'+(id==='favorite'&&sprites.profStar?artImage('profStar','starTeacher'):icon)+'</div><h1 style="color:'+col+'">'+title+'</h1><h3 style="color:'+col+'">'+subtitle+'</h3><p class="gold">'+reportText+'</p><p>'+reason+'</p><p>'+story+'</p><div class="box"><strong>'+quote+'</strong></div><div class="box">'+stats.map(([k,v])=>'<div class="row"><span>'+k+'</span><strong>'+v+'</strong></div>').join('')+(id!=='chaos'?'<div class="note">'+temps+'</div>':'')+'</div>'+lastPostcard()+'</div>',[action('↻ 重新开始',restartGame,'primary'),action('成就册',openAlbum)],{fixed:true,wide:true});updateHUD();if(id==='chaos')chime(state.wrongAttempts>=3?'no':'miss');else sparkle(id==='perfect'||id==='favorite'?'win':'clue');
 }
 function restartGame(){hallView=false;$('badgePop').hidden=true;toastLeft=0;burst=null;beatIndex=nextTick=0;closeModal(true);state=makeState();teachers=makeTeachers();keys.clear();camera.x=state.player.x;camera.y=state.player.y;accumulator=hudAccumulator=0;lastBagSignature='';$('breathPanel').hidden=$('searchBox').hidden=$('toast').hidden=$('alertHUD').hidden=true;updateHUD();showIntro()}
@@ -1787,6 +1801,7 @@ window.addEventListener('keydown',e=>{
   e.preventDefault();if(!e.repeat){keySound('tap');togglePause()}return;
  }
  if(paused)return;
+ if(modal==='extra'&&state.fun.scene?.mode==='dance'&&/^Arrow/.test(code)){e.preventDefault();if(!e.repeat)hitDance(code.slice(5));return}
  if(!e.repeat&&code==='Enter'&&document.activeElement?.tagName==='BUTTON'){e.preventDefault();document.activeElement.click();return}
  if(!e.repeat&&state.started&&!state.ended){
   if(!modal&&/^(Digit|Numpad)[123]$/.test(code)&&inventoryAllowed())pressStart($('slot'+(Number(code.slice(-1))-1)));
@@ -1914,9 +1929,10 @@ function drawMachine(o){
 function drawFurniture(o){
  const {x,y,w,h}=o;
  switch(o.type){
+ case 'parcel':drawParcel(o);break;
  case 'plant':{
   pixelShadow(x+8,y+27,w-16,25);F(x+9,y+29,w-18,22,'#924f39');F(x+6,y+25,w-12,8,'#c88357');F(x+13,y+34,6,13,'#e4a078');
-  for(let i=0;i<8;i++){const px=x+Math.round(w/2+Math.sin(i*2.4)*16),py=y+Math.round(13+Math.cos(i*2.4)*12);F(px-9,py-6,18,14,'#335949');F(px-7,py-9,14,13,i%2?'#59885a':'#79ac68');F(px-4,py-6,7,3,'#aec47f')}break}
+  for(let i=0;i<8;i++){const px=x+(o.id==='fig'&&!state.fun.bug&&!quietMotion.matches&&elapsedAnimation%3.6<.56?Math.round(3*Math.sin(elapsedAnimation*33)):0)+Math.round(w/2+Math.sin(i*2.4)*16),py=y+Math.round(13+Math.cos(i*2.4)*12);F(px-9,py-6,18,14,'#335949');F(px-7,py-9,14,13,i%2?'#59885a':'#79ac68');F(px-4,py-6,7,3,'#aec47f')}break}
  case 'cooler':pixelShadow(x+3,y+23,w-6,h-23);F(x+3,y+24,w-6,h-24,'#536671');F(x+6,y+24,w-12,h-31,'#dee6df');F(x+12,y,36,28,'#448bab');F(x+15,y+4,30,18,'#84cde2');F(x+18,y+5,5,14,'#cfefec');F(x+12,y+36,36,27,'#495e69');F(x+17,y+34,7,10,'#ee7963');F(x+34,y+34,7,10,'#69c0ed');F(x+14,y+61,32,4,'#9daeb4');break;
  case 'partition':pixelShadow(x,y,w,h);F(x,y,w,h,'#344951');F(x+4,y+5,w-8,h-12,'#578184');F(x+6,y+5,5,h-10,'#a6ccbf');for(let j=12;j<h-8;j+=16)F(x+12,y+j,w-18,2,'#426867');break;
  case 'copier':pixelShadow(x,y,w,h);F(x,y,w,h,'#34465a');F(x+5,y+3,w-10,h-12,'#94a8ac');F(x+6,y+3,63,32,'#edf1eb');F(x+72,y+9,19,11,'#28404c');F(x+74,y+11,15,6,'#6ad4c1');F(x+14,y+42,w-28,18,'#273d48');F(x+28,y+45,43,20,'#fcf9e9');break;
@@ -2256,6 +2272,7 @@ function drawStudent(n,near,look){
 }
 function drawNPCs(){
  for(const n of NPCS){
+ if(reactionAtDesk(n))continue;
  const d=distance(state.player,n),dir=d<126?facing(state.player.x-n.x,state.player.y-n.y):n.direction;
  if(n.id==='ta'||n.id==='prof'){
   const pose=speechPose(n);drawCharacter(ctx,n.x,n.y,pose||n,dir,false,elapsedAnimation);if(n.id==='prof'&&state.favorite)paintFit(ctx,'hot',n.x+10,n.y-13,14,20);continue;
@@ -2428,6 +2445,180 @@ function drawChairs(){for(const a of seatsAll){
 }}
 function chairBack(a){ctx.save();ctx.translate(a.x,a.seatY);ctx.rotate(a.angle*.5);const occupied=!!a.owner,top=occupied?1:-12;
  F(-21,top,42,18-top,'#302534');F(-19,top+2,38,14-top,'#a08587');F(-17,top+3,34,10-top,'#66566a');F(-17,top+2,34,2,'#c7a597');F(-15,top+5,30,3,'#7f697a');F(-16,14,32,2,'#4a3b51');ctx.restore()}
+// 校园秘闻使用单独的舞台时钟。暂停、重开与离场都不留下定时器。
+const ink15='#251d34',cream15='#ffebbf';
+function popNote(pitch,dur=.14,slide=0,kind='triangle',vol=.09){if(audio&&audioOn.fx&&!paused&&!document.hidden)note(fxBus,pitch,audio.currentTime+.004,dur,vol,kind,slide)}
+function episode(mode,title,words,buttons,tag='校园秘闻'){
+ const s=state.fun.scene={mode,t:0,step:-1,beat:-1,hits:0,judges:[],flash:0,last:'',dir:''};
+ showModal('extra',title,'<div class="interlude"><span>'+tag+'</span><span>Ⅱ 课堂计时暂停</span></div><canvas id="skit" width="272" height="108" aria-label="'+title+'"></canvas><div id="skitLine"></div>',buttons);
+ $('skitLine').textContent=words;paintEpisode();updateHUD();return s
+}
+function meetTenant(){
+ const f=state.fun;
+ if(f.bug)return f.bug==='friend'?episode('friend','金钟原住民','「握过手的就是同学了。你帮我签到，我帮你……数腿？」',[standardClose()]):simpleMessage('后排盆栽',f.clean?'叶子一动不动。教室清洁度 +1。':f.delay>0?'叶子底下空了。远处传来六只脚的脚步声。':'花盆里留着一张字条。「本人已搬到过道。」');
+ episode('bug','盆栽里传来声音','「……你知道，这间教室第一个注册的学生是谁吗？」',[action('踩死它',()=>{f.bug='gone';f.clean=1;popNote(53,.2,-21,'square',.05);episode('gone','金钟灭害先锋','啪。你连同那份入学申请一起清走了。教室清洁度 +1。',[standardClose()])}),action('假装没看见',()=>{f.bug='away';f.delay=10;closeModal();toast('六只脚悄悄溜进了过道。',1900)}),action('和它握手',()=>{f.bug='friend';episode('friend','跨物种友谊','「你是第一个尊重我的人。」它郑重地伸出一只手。然后换了五次。',[standardClose('幸会，学长')]);keySound('yes')},'primary')],'后排来客　/　01');
+}
+function meetCat(){
+ const f=state.fun;
+ if(f.cat)return episode('cat','旁听生','「喵。」它把自己的名字按在了签到表上。'+(f.chase>=0?' 旁边还有六个更小的脚印。':' 它今天选修了睡眠管理。'),[standardClose('轻轻合上签到表')]);
+ const reveal=i=>{f.cat=true;f.catAge=0;f.catGuess=['有','没有','拒绝观测'][i];if(f.bug==='loose')f.chase=0;
+ episode('reveal','薛定谔的猫',['「喵。猜对了。现在轮到我猜，你包里有没有鱼？」','「喵。那你现在看见的，可能是这门课的助教。」','你转过身去。纸箱自己开了。「喵。这次由我观测你。」'][i]+(state.stories.has('peer2')||state.stories.has('peer4')?'\n它尾巴上的花纹，和投影里的那只一模一样。':''),[standardClose('让它出来旁听')]);};
+ episode('box','一只会动的纸箱','箱子里传来一阵呼噜声。标签写着「请先预测，再开箱」。你觉得里面有猫吗？',[action('有',()=>reveal(0)),action('没有',()=>reveal(1)),action('我拒绝观测',()=>reveal(2))],'观测实验　/　02');
+}
+function littleBug(c,x,y,z,t,pal=false){
+ c.save();c.translate(Math.round(x),Math.round(y));c.scale(z,z);const r=(x,y,w,h,k)=>fill(c,x,y,w,h,k),wave=quietMotion.matches?0:Math.round(Math.sin(t*13));
+ for(const side of [-1,1]){c.save();c.scale(side,1);for(let i=0;i<3;i++){const a=i===0&&pal?-5+wave:wave*(i===1?-1:1);r(4,-9+i*4,4,2,ink15);r(7,-9+i*4+Math.min(0,a),2,2+Math.abs(a),ink15);r(8,-9+i*4+a,3,1,ink15)}r(2,-16,1,5,ink15);r(3,-17,3,1,ink15);r(6,-19+wave,1,3-wave,ink15);r(6,-20+wave,2,2,'#ffce72');c.restore()}
+ r(-5,-12,10,11,ink15);r(-4,-14,8,14,ink15);r(-4,-9,8,6,'#9f5135');r(-3,-8,2,6,'#d98242');r(0,-9,1,7,'#512939');r(-4,-14,8,5,'#754034');for(const x of [-4,1]){r(x,-14,3,4,cream15);r(x+1,-13,2,2,ink15)}r(-1,-10,2,1,'#f79374');if(pal){r(9,-16,5,3,'#ff7289');r(10,-13,3,1,'#ff7289');r(11,-12,1,1,'#ff7289');r(10,-17,1,1,'#ff7289');r(12,-17,1,1,'#ff7289')}
+ c.restore()
+}
+function tabby(c,x,y,z,t,asleep=false,face=1){
+ c.save();c.translate(Math.round(x),Math.round(y));c.scale(z*face,z);const r=(x,y,w,h,k)=>fill(c,x,y,w,h,k),fur='#f2a344',b='#a45133',w='#fff2cf',d=ink15,k=quietMotion.matches?0:Math.round(Math.sin(t*13)*1.6);
+ r(-14,-2,27,3,'#241a3655');r(-16,-7,11,4,d);r(-18,-12+k,4,9-k,d);r(-17,-11+k,2,7-k,fur);r(-16,-6,10,2,fur);r(-17,-11+k,2,2,w);
+ for(const i of [-7,4]){const a=asleep?0:i<0?k:-k;r(i+a,-5,5,5,d);r(i+1+a,-3,3,2,w)}
+ r(-10,-11,17,9,d);r(-8,-12,12,2,d);r(-9,-10,15,7,fur);r(-7,-10,2,4,b);r(-3,-10,2,3,b);r(-4,-5,8,2,w);
+ c.translate(asleep?-1:0,asleep?5:Math.min(0,k));r(0,-17,14,11,d);r(1,-16,12,9,fur);r(2,-11,10,4,w);
+ for(const a of [0,10]){r(a,-21,4,5,d);r(a+1,-19,2,4,'#ffb69d')}
+ for(const a of [4,10])r(a,-13,asleep?3:2,asleep?1:3,d);r(8,-10,2,1,'#95485a');r(6,-16,2,3,b);r(15,-11,2,1,w);r(-1,-11,3,1,w);if(asleep){r(15,-24,5,1,w);r(15,-20,5,1,w);for(let i=1;i<4;i++)r(19-i,-24+i,1,1,w)}c.restore()
+}
+function parcelArt(c,x,y,z,open,t){
+ c.save();c.translate(x,y);c.scale(z,z);const r=(x,y,w,h,k)=>fill(c,x,y,w,h,k);r(-17,-2,34,3,'#291a3455');r(-15,-18,30,18,ink15);r(-14,-17,28,16,'#bb7749');r(-12,-15,25,13,'#e4a962');r(-3,-16,5,15,'#f6d796');r(4,-9,7,5,cream15);r(5,-8,4,1,'#784148');r(5,-6,2,1,'#784148');if(open){r(-14,-18,28,5,'#623e39');for(const a of [-19,7]){r(a,-16,12,5,ink15);r(a+1,-15,10,3,'#fac275')}}else{r(-16,-19,32,6,ink15);r(-15,-18,30,4,'#ffc777');r(-3,-18,5,4,'#fff0c2');r(8,-12,2,2,ink15);r(4,-12,2,2,ink15)}c.restore()
+}
+function drawParcel(o){const f=state.fun,t=elapsedAnimation;parcelArt(ctx,o.x+31,o.y+43,2,f.cat,t);if(!f.cat&&!quietMotion.matches&&t%3<.45){F(o.x+7,o.y-4,3,6,'#ffdf88');F(o.x+13,o.y-8,3,6,'#ffdf88')}}
+function stepCritters(dt){const f=state.fun;
+ if(f.delay>0){f.delay=Math.max(0,f.delay-dt);if(!f.delay){f.shout=2.5;f.bug='loose';if(f.cat)f.chase=0;toast('Jo：「啊啊啊！有蟑螂！！」',3200);popNote(76,.36,16,'triangle',.11);popNote(83,.28,8,'sine',.06);inspectBadges()}}
+ if(f.shout>0)f.shout=Math.max(0,f.shout-dt);if(f.cat)f.catAge+=dt;if(f.chase>=0)f.chase+=dt;
+}
+function drawCritters(){
+ const f=state.fun,t=elapsedAnimation,seat=chairRows[2][3];
+ if(f.bug==='friend')littleBug(ctx,173,855,1,t,true);
+ if(f.delay>0)littleBug(ctx,170+24*(10-f.delay),817+7*Math.sin(t*5),1,t);
+ if(f.shout>0){const n=student('peer8');F(n.x-4,n.y-87,8,14,'#ffde82');F(n.x-4,n.y-69,8,5,'#ffde82')}
+ if(f.bug==='loose'&&f.chase<0)littleBug(ctx,410+25*Math.sin(t*4),816,1,t);
+ if(!f.cat)return;
+ const u=f.chase>=0?f.chase:f.catAge%19,lerp=(a,b,w)=>a+(b-a)*clamp(w,0,1),jump=w=>quietMotion.matches?0:16*Math.sin(Math.PI*clamp(w,0,1));let x,y,nap=false,face=1;
+ if(f.chase>=0&&u<4){const v=u/4;x=lerp(f.startX||370,208,v);y=lerp(f.startY||826,815,v*4);face=-1;littleBug(ctx,lerp(410,154,v*1.5),818+Math.sin(t*8)*4,1,t)}
+ else {const v=f.chase>=0?(u-4)%19:u,from=f.chase>=0&&u<7?208:370;
+ if(v<3){x=lerp(from,seat.x,v/3);y=lerp(818,seat.seatY+1,v-2)-jump(v-2)}
+ else if(v<11){x=seat.x;y=seat.seatY+1;nap=true}
+ else if(v<14){x=lerp(seat.x,370,(v-11)/3);y=lerp(seat.seatY+1,818,v-11)-jump(v-11);face=-1}
+ else{x=370-135*Math.sin((v-14)*Math.PI/5);y=818;face=v<16.5?-1:1}}
+ if(f.chase<0){f.startX=x;f.startY=y}tabby(ctx,x,y,1.35,t,nap,face);
+}
+// 脚底为支点，膝盖、腰、肩、手腕分别运动。舞台和地图共用同一套学生精灵。
+function actor15(c,n,x,y,scale,pose,t,dir=''){
+ const laugh=pose==='laugh',dance=pose==='dance',still=quietMotion.matches;
+ const box=(x,y,w,h,k)=>fill(c,x,y,w,h,k),ink=ink15,skin=n.skin,shirt=portraits[n.id]?.[5]||(hasItem('jacket')?'#325273':n.shirt),lit=shadeSprite(shirt,26);
+ const seg=(a,b,d,e,w,col)=>{const count=Math.max(Math.abs(d-a),Math.abs(e-b),1);for(let i=0;i<=count;i++)box(a+(d-a)*i/count-w/2,b+(e-b)*i/count-w/2,w,w,col)};
+ let tilt=0,bob=0,spread=0,hop=0,fall=0,hx=0,lean=0;const k=still?0:Math.sin(t*29),up=dir==='Up',low=dir==='Down',sway=dir==='Left'?-1:dir==='Right'?1:0;
+ const lift=clamp((t-.12)/.36,0,1),fold=t>=1.12&&t<2.85,thump=t>=2.9&&t<3.85,ha=laugh&&t>.33&&t<5.03;
+ const bend=clamp((t-.94)/.31,0,1)-clamp((t-2.61)/.28,0,1);
+ if(laugh){const p=clamp((t-3.92)/.4,0,1),get=clamp((t-4.93)/.34,0,1);fall=still?0:(p-get);spread=ha?3:0;tilt=still?0:(ha?(.21-.51*bend+k*.047)*(1-fall):0);bob=9*(1-lift)+7*bend+(ha?k*1.6:0);hx=ha?(fold?-3:2):0;lean=fold?4:ha?-2:0}
+ if(dance){tilt=still?0:sway*.28;bob=(low?9:0)+(still?0:Math.abs(Math.cos(t*8.38))*3);spread=low?4:2;hop=up&&!still?7:0}
+ c.save();c.translate(Math.round(x),Math.round(y));c.scale(scale,scale);box(-17,-2,35,4,'#21182f70');
+ if(fall){c.translate(-19*fall,-21*fall);c.rotate(1.57*fall)}
+ c.translate(0,-hop);const waist=-16+bob;
+ for(const side of [-1,1]){const foot=(8+spread)*side+(dance?sway*3:0),knee=foot+side*(low?3:1),step=(dance&&sway===side?4:0)+(fall?side*k*3:0);
+ for(const w of [10,6]){const col=w===10?ink:'#56506a';seg(5*side,waist-1,knee,waist*.6,w,col);seg(knee,waist*.6,foot,-5-step,w,col)}box(foot-6,-7-step,12,7,ink);box(foot-4,-5-step,8,3,n.id==='player'?'#fff2d4':'#bc9d99')}
+ c.translate(0,waist);c.rotate(tilt);c.save();c.beginPath();c.rect(-32,-62,64,65);c.clip();drawCharacter(c,0,-5,{...n,seated:true,headX:hx,headY:lean,mouth:ha?2:0,closed:ha||pose==='clap'},'down',false,t);c.restore();
+ if(ha){c.save();c.translate(hx,lean-5);for(const a of [-6,5]){box(a-2,-26,6,2,ink);box(a,-27,3,2,ink);box(a-1,-22,5,2,'#e57568')}box(-5,-21,11,6,ink);box(-4,-20,9,2,cream15);box(-3,-17,7,2,'#ff7792');if(k>0)box(-2,-15,5,1,'#ff7792');c.restore()}
+ for(const side of [-1,1]){
+ let elbow=side*16,ey=-8,hand=side*16,hy=1,palm=false;
+ if(ha){hand=side*5;hy=-6+k;ey=-8;elbow=side*17;
+ const reach=clamp((t-1.25)/.24,0,1)-clamp((t-2)/.25,0,1);
+ if(reach){hand+=side*5*reach;hy+=(-42-hy)*reach;elbow+=side*6*reach;ey+=(-27+k-ey)*reach}
+ if(thump){hand=-5;hy=side<0?-12-9*Math.abs(Math.sin((t-2.9)*10)):-5;ey=side<0?-18:-4;palm=side>0}}
+ if(dance){const arm=up||sway===side;elbow=side*(low?15:21);ey=low?-6:arm?-24:-9;hand=side*(low?8:arm?24:14);hy=low?1:arm?-35:-3}
+ if(pose==='clap'){hand=side*(5+Math.round(3*(1+k)));hy=-13;ey=-4}
+ for(const w of [9,6]){const col=w===9?ink:shirt;seg(side*10,-15,elbow,ey,w,col);seg(elbow,ey,hand,hy,w,col)}
+ box(elbow-2,ey-2,4,2,lit);box(hand-(palm?6:4),hy-4,palm?13:9,palm?7:9,ink);box(hand-(palm?4:2),hy-2,palm?10:6,palm?4:6,skin);box(hand-2,hy-2,4,1,cream15)
+ }
+ c.restore()
+}
+function startLaugh(){episode('laugh','子谦 · 忍住，别笑','「教授问刚才谁举手……我说，是我的胳膊自己有想法。」',[action('跳过动画',endLaugh)],'前排实况　/　03')}
+function endLaugh(){state.fun.laughed=true;state.fun.scene=null;talk('peer1')}
+const beatDirs=['Left','Up','Down','Right','Left','Right','Down','Up','Right','Down','Left','Up'],arrow15={Left:'←',Right:'→',Up:'↑',Down:'↓'},when15=i=>1.3+.75*i;
+function danceInvite(){episode('invite','一禾 · 耳机分你一边','「你听，投影仪嗡嗡响，刚好卡在鼓点上。来一局？教授转身前结束。」\n12 拍，约 10 秒。箭头到达金框时按方向键，也可以点下方按钮。',[action('开始挑战',startDance,'primary'),standardClose('下次一定')],'后排舞池　/　04')}
+function startDance(){wakeAudio();const s=episode('dance','金钟舞池','',[],'跟着节拍　/　04');$('skitLine').innerHTML='<div class="row"><span id="stepCue">准备</span><span id="stepCount">0 / 12</span></div><div class="stepPad"></div>';const pad=$('skitLine').querySelector('.stepPad');
+ for(const dir of ['Left','Up','Down','Right']){const b=document.createElement('button');b.textContent=arrow15[dir];b.id='tap'+dir;b.onclick=()=>hitDance(dir);pad.appendChild(b)}
+ s.dir='';mixAudio();paintEpisode()
+}
+function hitDance(dir){const s=state.fun.scene;if(paused||modal!=='extra'||s?.mode!=='dance')return;
+ const i=Math.round((s.t-1.3)/.75);if(i<0||i>=12||s.judges[i]||Math.abs(s.t-when15(i))>.34)return;
+ const correct=beatDirs[i]===dir;s.judges[i]=correct?'hit':'miss';if(correct)s.hits++;
+ s.dir=dir;s.flash=.27;s.last=correct?(Math.abs(s.t-when15(i))<.15?'Perfect!':'Good!'):'Miss';popNote(correct?81:48,.1,correct?4:-5);paintEpisode()
+}
+function endDance(s){const f=state.fun;f.best=Math.max(f.best,s.hits);const rank=s.hits>=11?'Perfect':s.hits>=7?'Good':'Miss';
+ const line={Perfect:'全班跟着拍起了手。教授也拍了两下，才想起自己还在上课。',Good:'一禾摘下一只耳机。「有点东西。下次坐我旁边，咱们组个团。」',Miss:'教授突然回头！你们埋头记笔记。教授走近一看，满页都是上下左右。'}[rank];
+ episode(rank,'金钟舞池 · '+rank,'踩中 '+s.hits+' / 12 拍　本局最佳 '+f.best+' 拍\n'+line,[action('再来一局',startDance),standardClose()],'演出结束　/　04');chime(rank==='Miss'?'miss':rank==='Perfect'?'win':'friend')
+}
+function stepEpisode(dt){const s=state.fun.scene;if(!s)return;s.t+=dt;const t=s.t;
+ if(s.mode==='reveal'&&t>.47&&s.step<0){s.step=0;popNote(76,.31,5);popNote(83,.45,-6,'sine',.06)}
+ if(s.mode==='laugh'){
+  if(t>=5.58)return endLaugh();const times=[.32,.54,.77,1.12,1.51,1.79,2.04,2.3,2.5,2.74,3.04,3.33,3.65,3.88,4.18,4.5,4.69];
+  if(s.step+1<times.length&&t>=times[s.step+1]){s.step++;popNote([68,73,70,65][s.step%4],.145,-7,'triangle',.08);if(s.step>=10&&s.step<=12)popNote(53,.065,-10,'square',.039);if(s.step===14)popNote(44,.23,-12)}
+  $('skitLine').textContent=t<1.4?'「教授问刚才谁举手……我说，是我的胳膊自己有想法。」':t<2.9?'「等、等一下……哈哈哈哈哈！」':t<4?'一拳，一掌。后排已经开始跟着打拍子。':t<5?'全班看着他笑倒在过道里。':'「咳。请看下一页。」';
+ }
+ if(s.mode!=='dance')return;s.flash=Math.max(0,s.flash-dt);
+ const ix=Math.floor((t-.55)/.375);if(ix>=0&&ix!==s.beat){s.beat=ix;if(audio&&audioOn.music&&audio.state==='running'){
+ const at=audio.currentTime+.006;if(ix%2===0){note(musicBus,[45,50,43,48][(ix>>2)%4],at,.24,.22,'triangle',-2);note(musicBus,47,at,.1,.15,'sine',-15)}else brush(at,false);
+ note(musicBus,[69,72,76,79,74,77,81,77,71,74,79,74,72,76,79,83][ix%16],at,.22,.08,'square',0,.009)}}
+ for(let i=0;i<12;i++)if(t>when15(i)+.34&&!s.judges[i]){s.judges[i]='miss';s.last='Miss';s.flash=.18;s.dir=''}
+ if(t>=10.03)endDance(s)
+}
+function dancePose(s){const i=Math.round((s.t-1.3)/.75);return i<0||i>11?'':beatDirs[i]}
+function reactionAtDesk(n){const s=state.fun.scene,m=s?.mode,t=s?.t||0;
+ if(m==='laugh'&&n.id==='peer1'){actor15(ctx,n,n.x,n.y+14,1,'laugh',t);return true}
+ if((m==='Perfect'||m==='dance')&&n.id==='peer9'){actor15(ctx,n,n.x,n.y+15,1,'dance',t,m==='dance'?dancePose(s):beatDirs[Math.floor(t*3)%12]);return true}
+ if(m==='laugh'&&t>.6||m==='Perfect'||state.fun.shout>0){const source=student(m==='laugh'?'peer1':m==='Perfect'?'peer9':'peer8');if(m==='Perfect'&&n.id.startsWith('peer'))actor15(ctx,n,n.x,n.y+19,.92,'clap',t);else drawCharacter(ctx,n.x,n.y,{...n,mouth:state.fun.shout>0?2:0},facing(source.x-n.x,source.y-n.y),false,elapsedAnimation);return true}return false
+}
+function paintEpisode(){
+ const s=state.fun.scene,cv=$('skit');if(!s||!cv)return;
+ const c=cv.getContext('2d'),m=s.mode,t=s.t,clock=quietMotion.matches?0:t,k=ink15,w=cream15,amber='#ffcf72',mint='#88f2c5',r=(x,y,a,b,color)=>fill(c,x,y,a,b,color),letter=(msg,x,y,size,color=w)=>{c.font='bold '+size+'px monospace';c.textAlign='center';c.textBaseline='middle';c.fillStyle=color;c.fillText(msg,x,y)},dance=m==='dance',club=['invite','dance','Perfect','Good'].includes(m),animal=['bug','gone','friend','box','cat','reveal'].includes(m);
+ c.imageSmoothingEnabled=false;
+ r(0,0,272,108,club?'#2a234d':animal?'#34514d':'#534254');
+ // 墙板、浅色木台和窗外的金钟天际线
+ for(let i=0;i<18;i++){r(i*16,0,1,76,'#1c192c33');r(i*16+1,0,1,76,'#ffe4bd11')}
+ for(const x of [7,209]){r(x,6,56,53,k);r(x+2,8,52,48,club?'#6c5caa':'#f0a580');r(x+2,25,52,30,club?'#534b89':'#ffce92');for(let i=0;i<7;i++){
+  const top=17+(i*11+x)%22;r(x+2+i*7,top,7,57-top,i%2?'#40536a':'#283951');for(let y=top+3;y<54;y+=5)if((y+i)%3)r(x+4+i*7,y,2,2,club?'#ffc679':'#99c8bb')}
+ r(x+26,7,3,49,k);r(x,55,56,3,k);r(x-2,58,60,3,'#9c7775');r(x+4,10,1,35,'#ffffff6b')}
+ r(0,67,272,4,k);r(0,71,272,37,club?'#453766':'#966c60');for(let i=0;i<5;i++){r(0,72+i*9,272,1,'#241b343e');for(let x=(i%2)*32;x<272;x+=64)r(x,72+i*9,1,9,'#1b102336')}
+ if(club){for(let i=0;i<24;i++){const h=3+Math.round((Math.sin(i*2+clock*8.38)+1)*6);r(76+i*5,64-h,3,h,i%2?'#b985c5':'#6bafaa')}
+ for(let j=0;j<12;j++)r(7+j*23,2,14,2,Math.floor(clock*2.666+j)%3?mint:'#fc8eaf');for(let j=0;j<8;j++)r(6+j*34,77,27,3,j%2?'#695181':'#6f609a')}
+ if(animal){
+  r(68,9,136,48,k);r(71,12,130,42,'#22403f');r(72,51,128,2,'#56827a');if(m==='reveal'||m==='cat'){letter('CAT',94,28,10,mint);letter('100%',179,28,10,amber)}else letter(m==='box'?'P ( CAT )  =  ?':'RESIDENT  001',136,24,11,mint);
+  for(let i=0;i<3;i++){r(13+i*12,53-i*4,8,21+i*4,'#a06957');r(13+i*12,54-i*4,8,2,amber)}
+  if(['bug','friend','gone'].includes(m)){
+   r(25,70,49,25,k);r(27,72,45,21,'#ae5846');r(22,64,55,10,k);r(24,66,51,6,'#ed9557');r(31,75,5,16,'#e08959');
+   for(let i=0;i<10;i++){let x=41+22*Math.sin(i*2.3)+Math.sin(clock*15)*2,y=46+13*Math.cos(i*2.3);r(x-9,y-6,21,15,'#203436');r(x-7,y-5,17,12,i%2?'#5b975e':'#8ec062');r(x-6,y-4,9,3,'#c4df79')}
+   if(m==='gone'){letter('CLEAN  +1',143,65,17,mint);for(let i=0;i<6;i++){const x=102+i*18,y=43+Math.sin(i*4+clock*4)*7;r(x,y,5,1,w);r(x+2,y-2,1,5,w)}}
+   else {littleBug(c,85+61*clamp(clock*2.8+(quietMotion.matches?1:0),0,1),94,3,clock,m==='friend');if(m==='friend'){r(217,58,55,15,k);r(220,61,52,9,'#efb942');r(186,61,46,13,k);r(188,63,42,9,'#ffca9a');r(206,58,10,7,'#ffca9a')}}
+  }else{const a=m==='reveal'?clamp((t-.38)*3,0,1):m==='cat'?1:0;
+   if(a>0){c.save();c.beginPath();c.rect(0,0,272,68);c.clip();tabby(c,132,105-32*a,2.7,clock);c.restore()}
+   parcelArt(c,136+(a?0:Math.sin(clock*18)*2),100,2.45,a>0,t);
+   if(!a)letter('?',135,42+3*Math.sin(clock*4),17,amber);
+  }return
+ }
+ if(m==='laugh'){
+  r(77,6,118,58,k);r(80,9,112,51,'#214046');letter('LECTURE  03',136,18,9,'#72ada4');r(89,27,32,1,'#568384');r(89,31,19,1,'#568384');
+  for(let i=0;i<4;i++){const x=[22,58,213,250][i],n=student(['peer3','peer5','peer7','peer8'][i]);drawCharacter(c,x,72,{...n,mouth:t>.6?2:0},t<.6?'up':x<130?'right':'left',false,t,.83);r(x-21,74,42,14,k);r(x-21,75,42,4,'#f2ca90');r(x-21,79,42,7,'#c5855d');if(t>.72&&t<4.95)letter(i%2?'?':'!',x,19,15,amber)}
+  r(111,72,34,25,k);r(113,75,30,18,'#795f71');actor15(c,student('peer1'),129,99,1.16,'laugh',t);
+  if(t>.38&&t<5){for(let i=0;i<3;i++)letter('HA',i===1?174:92+i*3,21+i*13+Math.sin(clock*13+i)*3,10+i*2,i===1?mint:amber)}return
+ }
+ const npc=student('peer9');if(m==='Miss'){
+  drawCharacter(c,136,60,student('prof'),'down',false,t,.95);letter('?',156,16,14,amber);
+  for(const x of [78,194]){drawCharacter(c,x,74,x===78?playerStyle:npc,'down',false,t,.89);r(x-37,77,74,14,k);r(x-36,78,72,7,'#de9f70');r(x-15,74,30,10,w);letter('LRUD',x,79,8,k);r(x+6+Math.sin(clock*28)*5,70,2,12,k)}return
+ }
+ const phase=Math.floor(clock*2.66)%12,move=dance?dancePose(s):beatDirs[phase];
+ for(const x of [75,196]){const who=x===75?playerStyle:npc;actor15(c,who,x,dance?73:94,dance?.86:1.12,'dance',clock,x===75&&dance?(s.last==='Miss'&&s.flash>0?'':s.dir||''):move)}
+ if(!dance){if(m==='Perfect'){for(const [x,id] of [[24,'peer0'],[246,'peer5']])actor15(c,student(id),x,101,.78,'clap',clock)}letter(m==='invite'?'BPM  80':m,136,22,12,amber);letter('♫',136,48+Math.sin(clock*6)*4,19,mint);return}
+ const i=Math.round((t-1.3)/.75);letter('YOU',75,10,9,amber);letter('P2',196,10,9,mint);letter(s.hits+' / 12',136,12,10,w);
+ const pad=$('stepCue');if(pad){const cue=s.flash>0?s.last:i<0?'准备 · 看金框':i>=12?'收拍':arrow15[beatDirs[i]]+' 第 '+(i+1)+' 拍';if(pad.textContent!==cue)pad.textContent=cue;$('stepCount').textContent='命中 '+s.hits+' / 12';for(const dir of Object.keys(arrow15))$('tap'+dir).classList.toggle('lit',s.dir===dir&&s.flash>0)}
+ const dx=clamp((1.3-t)/1.3,0,1);letter(s.flash>0?s.last:dx>0?'READY':'BEAT',136,44,11,s.last==='Miss'&&s.flash>0?'#ff949e':mint);
+ r(0,77,272,31,'#111c36');r(0,91,272,2,'#374668');r(31,78,29,29,amber);r(33,80,25,25,'#483746');
+ for(let j=0;j<12;j++){
+  const x=Math.round(45+(when15(j)-t)*55);if(x<0||x>288)continue;const col=s.judges[j]==='miss'?'#f06f86':s.judges[j]?'#96efba':Math.abs(x-45)<19?amber:'#a8d4ee';r(x-10,82,21,21,col);c.save();c.translate(x,92);c.rotate(({Left:2,Up:-1,Right:0,Down:1})[beatDirs[j]]*Math.PI/2);r(-7,-1,13,3,k);for(let h=0;h<6;h++){r(5-h,-h-1,3,3,k);r(5-h,h-1,3,3,k)}c.restore()
+ }
+}
 
 
 // 只在完成交互后播放短暂反馈。
@@ -2493,14 +2684,17 @@ function render(){
 
  ctx.save();ctx.translate(screenW/2,screenH/2);ctx.scale(zoom,zoom);ctx.translate(-camera.x,-camera.y);
  if(hallView){ctx.beginPath();ctx.rect(0,0,1252,952);ctx.rect(40,-169,1180,169);ctx.clip()}
- ctx.drawImage(floorCache,0,0);drawWalls();projectorCat();drawWindows();drawChairs();drawVent();for(const t of teachers)drawVisionCone(t);for(const o of furniture)drawFurniture(o);drawNPCs();for(const a of seatsAll)chairBack(a);for(const t of teachers)drawTeacher(t);drawPlayer();drawInteractionHighlight();drawReward();ctx.restore();drawScreenEffects();drawMinimap();updateInteractionPrompt();
+ ctx.drawImage(floorCache,0,0);drawWalls();projectorCat();drawWindows();drawChairs();drawVent();for(const t of teachers)drawVisionCone(t);for(const o of furniture)drawFurniture(o);drawNPCs();for(const a of seatsAll)chairBack(a);for(const t of teachers)drawTeacher(t);drawCritters();drawPlayer();drawInteractionHighlight();drawReward();ctx.restore();drawScreenEffects();drawMinimap();updateInteractionPrompt();
  if(modal==='dialogue'&&speaker)drawPortrait(speaker.n);
+ if(modal==='extra')paintEpisode();
  drawSparkles();
 }
 // 固定步长更新，限制每帧补算次数。离开页面暂停计时。
 function update(dt){
  if(toastLeft>0){toastLeft-=dt;if(toastLeft<=0)$('toast').hidden=true}
  elapsedAnimation+=dt;if(!state.started||state.ended){updateCamera(dt);return}
+ if(modal==='extra'){stepEpisode(dt);updateCamera(dt);return}
+ if(!modal)stepCritters(dt);
  updateSurvival(dt);if(state.ended)return;
  if(!modal){advanceReward(dt);updateMovement(dt);for(const t of teachers){updateTeacher(t,dt);if(modal||state.ended)break}if(!modal&&!state.ended)updateSearch(dt)}else{state.player.moving=state.player.running=false;state.stamina=Math.min(100,state.stamina+12*dt)}
  updateCamera(dt);hudAccumulator+=dt;if(hudAccumulator>=.08){updateHUD();hudAccumulator=0}
