@@ -276,6 +276,14 @@ html:lang(en) #modal:has(#keypad) .row>span{min-width:0}
 @media(max-width:480px){html:lang(en) #modal:has(#keypad) .row{font-size:14px}}
 
 
+/* Keep typewriter positions stable across glyphs and highlights. */
+#overlay.dialogue #speechText,#skitLine{letter-spacing:1px;line-break:strict;text-wrap:pretty}
+html:lang(en) #overlay.dialogue #speechText,html:lang(en) #skitLine{letter-spacing:0;line-break:auto;word-spacing:0;overflow-wrap:normal;word-break:normal;hyphens:none}
+html:lang(en) #overlay.dialogue #modal *,html:lang(en) #modal:has(#skit) *,html:lang(en) #modal .speech,html:lang(en) #modal .speech *{font-family:FP27,monospace!important}
+html:lang(en) #overlay.dialogue #speechText{font-size:clamp(16px,1.65vw,24px);line-height:1.4}
+@media(max-width:720px),(max-height:600px){html:lang(en) #overlay.dialogue #speechText{font-size:17px}}
+#speechText .gold{font-weight:400}
+html:lang(en) #speechText .gold{display:inline-block;max-width:100%;vertical-align:bottom;white-space:normal}
 </style><!-- Fusion Pixel Font 2026.11.10 / https://github.com/TakWolf/fusion-pixel-font 
 Fusion Pixel Font
 https://github.com/TakWolf/fusion-pixel-font
@@ -1713,13 +1721,16 @@ document.addEventListener('visibilitychange',()=>{if(!audio)return;if(document.h
 for(const event of ['pointerdown','keydown'])document.addEventListener(event,()=>{if(audio&&audio.state!=='running')wakeAudio()},{capture:true});
 // 通用弹窗与操作
 function toast(message,duration=2800){$('toast').textContent=message;pixelIcons($('toast'));$('toast').hidden=false;toastLeft=duration/1000}
+function dialogText36(s){
+ return isEnglish33&&typeof s==='string'?s.replace(/([A-Za-z])’(?=[A-Za-z])/g,"$1'").replace(/[“”]/g,'"'):s
+}
 function action(label,handler,style='',disabled=false){return {label,handler,style,disabled}}
 function showModal(type,title,html,actions=[],options={}){endType27();
  document.querySelectorAll('#modalHeader .utility20,#languageGroup33').forEach(el=>el.remove());
  $('notice16').hidden=true;keys.clear();state.player.moving=state.player.running=false;modal=type;mixAudio();
  $('overlay').hidden=false;$('overlay').classList.toggle('dialogue',type==='dialogue');$('modal').classList.toggle('wide',!!options.wide);
  $('modalTitle').style.color='';$('modalTitle').textContent=title;$('modalBody').innerHTML=html;$('modalActions').replaceChildren();$('closeBtn').hidden=!!options.fixed;
- for(const item of actions){const b=document.createElement('button');b.textContent=item.label;b.className=item.style||'';b.disabled=!!item.disabled;b.onclick=item.handler;$('modalActions').appendChild(b)}
+ for(const item of actions){const b=document.createElement('button');b.textContent=dialogText36(item.label);b.className=item.style||'';b.disabled=!!item.disabled;b.onclick=item.handler;$('modalActions').appendChild(b)}
  $('modalActions').hidden=!actions.length;$('modal').scrollTop=0;$('prompt').hidden=$('searchBox').hidden=true;document.activeElement?.blur();pixelIcons($('modal'));
 }
 function closeModal(force=false){if(!force&&modal==='map17'&&state.v.puzzleOnly)return restartGame();if(!force&&(modal==='studio'||modal==='dojo'))return showIntro();if(!force&&['intro','ending'].includes(modal))return;if(modal==='extra')state.fun.scene=null;endType27();const look=state.v.look;state.v.look=null;keys.clear();modal=null;mixAudio();$('overlay').hidden=true;$('overlay').classList.remove('dialogue');document.activeElement?.blur();updateHUD();if(look&&!force&&!state.v.cut&&!state.ended){cut17("peek",look.ta20?3.65:2.35);Object.assign(state.v.cut,look)}}
@@ -2201,6 +2212,7 @@ function paintTalking(n,x,y,dir,c,scale=1){
 }
 function markWords(text){
  const el=$('speechText');el.replaceChildren();
+ text=dialogText36(text);
  const chunks=text.split(isEnglish33?/(a spare jacket|some ice|a jacket|a hot drink|something cold|who needs help|AC code|last two digits|a cold drink|outside the back door|drinks machine|window count|last class|another layer|roasted beans|classmates)/gi:/(谁会多带一件外套呢？|要是有冰块就好了。|有件外套就好了|热饮捂捂手|要是能喝口冰的就好了。|谁需要帮忙|空调密码|密码的后两位|喝口冰的|后门外|饮料机|窗户总数|最后一节课|多穿一件|烘豆的香味|教室里的同学)/g);
  chunks.forEach((s,i)=>{if(!s)return;if(i%2===0){el.append(s);return}
  const span=document.createElement('strong');span.className='gold';span.textContent=s;el.append(span)});
@@ -3376,7 +3388,7 @@ function drawVisionCone(teacher){
 }
 function drawTeacher(teacher){const {x,y,angle,mode,moving}=teacher,chase=mode==='chase';drawCharacter(ctx,x,y,teacher.index?{...guardStyle,shirt:'#663e56',hair:'#64514a'}:guardStyle,facing(Math.cos(angle),Math.sin(angle)),moving,elapsedAnimation*(chase?15:8));
  if(chase||mode==='listen'){circle(ctx,x,y-70,17,chase?'#a72e32':'#d69f33');T(chase?'!':'?',x,y-69,27,'#fff4dd')}
- else if(teacher.watch29>0){F(x-20,y-68,40,7,'#332634');F(x-19,y-67,38*teacher.watch29,5,'#ffd272');T('?',x,y-80,18,'#ffd272')} else if(teacher.speechTime>0)label(teacher.speech,x,y-61,'#ffecb0',14);
+ else if(teacher.watch29>0){F(x-20,y-68,40,7,'#332634');F(x-19,y-67,38*teacher.watch29,5,'#ffd272');T('?',x,y-80,18,'#ffd272')} else if(teacher.speechTime>0)label(dialogText36(teacher.speech),x,y-61,'#ffecb0',14);
 }
 // 全局小地图，使用世界坐标而非摄像机坐标。
 function drawMinimap(){
@@ -3490,7 +3502,7 @@ function popNote(pitch,dur=.14,slide=0,kind='triangle',vol=.09){if(audio&&audioO
 function episode(mode,title,words,buttons,tag=(isEnglish33?'Campus secrets':'校园秘闻')){
  const s=state.fun.scene={mode,t:0,step:-1,beat:-1,hits:0,judges:[],flash:0,last:'',dir:''};
  showModal('extra',title,'<div class="interlude"><span>'+tag+(isEnglish33?'</span><span>Ⅱ Class clock paused</span></div><canvas id="skit" width="272" height="108" aria-label="':'</span><span>Ⅱ 课堂计时暂停</span></div><canvas id="skit" width="272" height="108" aria-label="')+title+'"></canvas><div id="skitLine"></div>',buttons);
- if(['bug','box','laugh','invite'].includes(mode)){popNote(76,.1,4);popNote(88,.18,-3,'sine',.045)}$('skitLine').textContent=words;if(words&&mode!=='dance')speak26(mode==='laugh'?'peer6':'peer8',words,'side');paintEpisode();updateHUD();return s
+ if(['bug','box','laugh','invite'].includes(mode)){popNote(76,.1,4);popNote(88,.18,-3,'sine',.045)}$('skitLine').textContent=dialogText36(words);if(words&&mode!=='dance')speak26(mode==='laugh'?'peer6':'peer8',words,'side');paintEpisode();updateHUD();return s
 }
 function meetTenant(){
  const f=state.fun;
@@ -3879,14 +3891,18 @@ function filmText26(c){
    let g=ctx.createLinearGradient(0,0,w,0);g.addColorStop(0,'#5ecaff80');g.addColorStop(.38,'#52caff00');g.addColorStop(.62,'#ff624300');g.addColorStop(1,'#ff502979');ctx.save();ctx.globalAlpha=p*.65;F(0,0,w,h,g);ctx.restore()
  }
  F(0,0,w,k,'#111526');F(0,h-k,w,k,'#111526');
- const size=Math.min(19,w/26),col=line[1]==='cold'?'#a6ecff':line[1]==='hot'?'#ffb183':line[1]==='bot'?'#ffce7f':'#97f3ce';
+ const subtitle=dialogText36(line[2]+(isEnglish33?'  “':'  「')+line[3]+(isEnglish33?'”':'」'));
+ let size=Math.min(19,Math.floor(w/26));
+ ctx.font=font(size);
+ while(size>11&&ctx.measureText(subtitle).width>w-26)ctx.font=font(--size);
+ const col=line[1]==='cold'?'#a6ecff':line[1]==='hot'?'#ffb183':line[1]==='bot'?'#ffce7f':'#97f3ce';
  if(t<1.72)T((isEnglish33?'All zones balanced    /    21–24 °C':'四区调温成功    /    21–24 °C'),w/2,k/2,size,'#9af3c5');
  else{
    T((isEnglish33?'Signal hijacked':'信号被接管'),w/2,k/2,size,'#ffcb9b');
    T((isEnglish33?'Cold  ':'冷区  ')+Math.round(22-14*p)+' °C',w*.18,k/2,size,'#88e6ff');
    T((isEnglish33?'Hot  ':'热区  ')+Math.round(22+18*p)+' °C',w*.82,k/2,size,'#ff947e')
  }
- T(line[2]+(isEnglish33?'  “':'  「')+line[3]+(isEnglish33?'”':'」'),w/2,h-k/2,size,col);
+ T(subtitle,w/2,h-k/2,size,col);
  if(t>11.15)F(0,0,w,h,'rgba(13,22,42,'+ease17((t-11.15)/.65)+')')
 }
 function demoStorm26(){
@@ -4006,7 +4022,7 @@ function message21(c){
  ctx.save();ctx.font=font(12);
  // Measure in world pixels. Reserve the left strip for the winged star.
  const lines=[],measure=s=>Math.ceil(ctx.measureText(s).width);
- for(const paragraph of c.ta20.split('\n')){
+ for(const paragraph of dialogText36(c.ta20).split('\n')){
   let line='';
   for(const word of isEnglish33?paragraph.split(' '):Array.from(paragraph)){
    const next=line+(line&&isEnglish33?' ':'')+word;
@@ -4038,7 +4054,7 @@ function world17(){const t=elapsedAnimation,v=state.v,p=state.player,c=v.cut,b=f
 
  if(c?.id==='end'){for(let j=0;j<42;j++)F(150+j*24,(c.t*96+j*173)%820,5,9,['#ffce68','#82eddf','#ffa0a3'][j%3]);F(618,411+4*osc,30,22,'#233540');F(620,413+4*osc,13,18,'#75ceff');F(633,413+4*osc,13,18,'#ff9263');F(625,418+4*osc,4,4,'#141631');F(637,418+4*osc,4,4,'#141631')}
 }
-function bars17(){if(state.v.cut.id==="false")return filmText26(state.v.cut);if(['paper','scan','peek'].includes(state.v.cut.id))return frame18();const c=state.v.cut,w=screenW,h=screenH,k=Math.max(48,Math.round(h*.088)),b=c.id==='paper';F(0,0,w,k,'#161624');F(0,h-k,w,k,'#161624');T(b?'HKU    /    17:52':c.id==='end'?'HKU    /    21–24 °C':c.t<2.4?(isEnglish33?'AC balanced    ✓':'温度调节成功    ✓'):(isEnglish33?'Signal error    /    OVERRIDE':'信号异常    /    控制权转移'),w/2,k*.5,19,'#ffe5ab');let sp=c.t<3?'bot':c.t<6?'prof':'bot';if(c.said!==sp){c.said=sp;speak26(sp,sp==='prof'?(isEnglish33?'What did we learn today?':'大家这节课学到了什么？'):c.t<3?(isEnglish33?'I checked the heat. I forgot where you sat.':'我只看了冷热，没看你们坐在哪儿。'):(isEnglish33?'Next time… I’ll ask which row first.':'下次……我先问清楚你们坐在哪一排。'),'film')}T(b?(isEnglish33?'Space  Skip':'空格  跳过'):c.id==='end'?(c.t<3?(isEnglish33?'A-Tiao  “I forgot where you sat.”':'阿调  「我只看了冷热，没看你们坐在哪儿。」'):c.t<6?(isEnglish33?'Professor  “What did we learn today?”':'教授  「大家这节课学到了什么？」'):(isEnglish33?'A-Tiao  “Next time I’ll ask which row.”':'阿调  「下次……我先问清楚你们坐在哪一排。」')):c.t<2.4?(isEnglish33?'TA  “Both tickets closed!”':'助教  「两张报修单，结案！」'):c.t<4.6?(isEnglish33?'???  “Think you fixed it?”':'？？？  「你以为温度调好了吗？」'):(isEnglish33?'A-Tiao  “Catch me if you can!”':'阿调  「有本事就来追我呀！」'),w/2,h-k*.5,Math.min(19,w/26),'#fff4de');if(c.id==='false'&&c.t>5.9)F(0,0,w,h,'rgba(161,235,255,'+ease17((c.t-5.9)/.88)+')')}
+function bars17(){if(state.v.cut.id==="false")return filmText26(state.v.cut);if(['paper','scan','peek'].includes(state.v.cut.id))return frame18();const c=state.v.cut,w=screenW,h=screenH,k=Math.max(48,Math.round(h*.088)),b=c.id==='paper';F(0,0,w,k,'#161624');F(0,h-k,w,k,'#161624');T(b?'HKU    /    17:52':c.id==='end'?'HKU    /    21–24 °C':c.t<2.4?(isEnglish33?'AC balanced    ✓':'温度调节成功    ✓'):(isEnglish33?'Signal error    /    OVERRIDE':'信号异常    /    控制权转移'),w/2,k*.5,19,'#ffe5ab');let sp=c.t<3?'bot':c.t<6?'prof':'bot';if(c.said!==sp){c.said=sp;speak26(sp,sp==='prof'?(isEnglish33?'What did we learn today?':'大家这节课学到了什么？'):c.t<3?(isEnglish33?'I checked the heat. I forgot where you sat.':'我只看了冷热，没看你们坐在哪儿。'):(isEnglish33?'Next time… I’ll ask which row first.':'下次……我先问清楚你们坐在哪一排。'),'film')}T(dialogText36(b?(isEnglish33?'Space  Skip':'空格  跳过'):c.id==='end'?(c.t<3?(isEnglish33?'A-Tiao  “I forgot where you sat.”':'阿调  「我只看了冷热，没看你们坐在哪儿。」'):c.t<6?(isEnglish33?'Professor  “What did we learn today?”':'教授  「大家这节课学到了什么？」'):(isEnglish33?'A-Tiao  “Next time I’ll ask which row.”':'阿调  「下次……我先问清楚你们坐在哪一排。」')):c.t<2.4?(isEnglish33?'TA  “Both tickets closed!”':'助教  「两张报修单，结案！」'):c.t<4.6?(isEnglish33?'???  “Think you fixed it?”':'？？？  「你以为温度调好了吗？」'):(isEnglish33?'A-Tiao  “Catch me if you can!”':'阿调  「有本事就来追我呀！」')),w/2,h-k*.5,Math.min(19,w/26),'#fff4de');if(c.id==='false'&&c.t>5.9)F(0,0,w,h,'rgba(161,235,255,'+ease17((c.t-5.9)/.88)+')')}
 
 
 // 异常办公室 · 每段单独重试。练习不会写入成就。
@@ -4108,7 +4124,7 @@ function cue22(r){ if(r.z>132.75&&r.z<138.5&&r.x>-.2&&r.wave>1.65)return [(isEng
  if(o&&o[4]==='desk'&&!r.low)return say('hot',soon?(isEnglish33?'Cold front! Hold C now!':'寒潮来了！快按住 C 蹲下！'):(isEnglish33?'Low desk! Hold C!':'这桌子矮，按住 C 蹲下！'),soon);
  if(o&&soon)return o[4]==='desk'?say('hot',(isEnglish33?'Keep holding C!':'别松开 C，再蹲一会儿！')):say('cold',(isEnglish33?'Tall enough! Stay standing.':'这儿挡得住，站着就好！'));
  if(r.gate)return say('ta',r.low?(isEnglish33?'Stay low and move!':'再低一点，往前钻！'):(isEnglish33?'Shutter! Hold C to pass!':'卷闸！按住 C 蹲着过！'),!r.low);
- if(j>=0&&ports18[j][1]-r.z<5&&(!r.burn||valve19(r)))return say('ta',valve19(r)?(isEnglish33?'That’s it! E to turn!':'就是它！按 E 开阀！'):(j?(isEnglish33?'left':'左边'):(isEnglish33?'right':'右边'))+(isEnglish33?' valve · Tap E nearby!':'的黄阀门，靠近按 E！'));
+ if(j>=0&&ports18[j][1]-r.z<5&&(!r.burn||valve19(r)))return say('ta',valve19(r)?(isEnglish33?'Press E to turn the valve!':'就是它！按 E 开阀！'):(j?(isEnglish33?'left':'左边'):(isEnglish33?'right':'右边'))+(isEnglish33?' valve · Tap E nearby!':'的黄阀门，靠近按 E！'));
  if(r.burn)return say(hot?'hot':'cold',(isEnglish33?'Switch to ':'快换到')+dir+(isEnglish33?' ':'的')+goal+(isEnglish33?'!':'！'),true);
  if(r.tl>0&&r.tip.includes((isEnglish33?'Long':'阿朗')))return say('hot',(isEnglish33?'Hot! Take blue tiles!':'好烫！快走蓝色冷砖！'));
  if(r.tl>0&&r.tip.includes((isEnglish33?'TA':'助教')))return say('ta',(isEnglish33?'Cold again! Take red tiles!':'又降温了！换红色暖砖！'));
@@ -4138,6 +4154,52 @@ function teamFace23(id,open){
  }else drawStudentPortrait(img,n,{closed:false,mouth:+open,headX:0,headY:0},'calm',1);
  commFaces23.set(key,img);return img
 }
+// Share the same silhouettes between radio calls and the three skill slots.
+const keyPixels36={
+ '1':[4,12,20,4,4,4,31],'2':[14,17,1,2,4,8,31],'3':[30,1,1,14,1,1,30],
+ C:[14,17,16,16,16,17,14], E:[31,16,16,30,16,16,31], H:[17,17,17,31,17,17,17]
+};
+const capColors36={
+ gold:['#3b2631','#c47e43','#ffe2a1','#fff4d4','#392535'],
+ mint:['#122432','#449982','#a0f1cd','#defce9','#18363b'],
+ slate:['#151728','#36475e','#405674','#7185a1','#fff4dc'],
+ dim:['#17182a','#28354a','#32435c','#485b76','#a0b0c4']
+};
+function cap36(x,y,w,h,key,tone='gold'){
+ const [rim,base,face,shine,ink]=capColors36[tone];
+ x=Math.round(x);y=Math.round(y);
+ const chip=(inset,drop,color)=>{
+   const l=x+inset,t=y+inset,a=w-2*inset,b=h-2*inset-drop;
+   F(l+2,t,a-4,b,color);F(l,t+2,a,b-4,color)
+ };
+ chip(0,0,rim);chip(2,0,base);chip(2,3,face);F(x+4,y+2,w-8,2,shine);
+ const cx=x+w/2,cy=y+h/2-1,rows=keyPixels36[key];
+ if(!rows){
+   ctx.save();ctx.font='16px FP27,monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.fillStyle=ink;ctx.fillText(key,cx,cy,w-12);ctx.restore();return
+ }
+ const s=h>30?3:2,ox=Math.round(cx-2.5*s),oy=Math.round(cy-3.5*s);
+ for(let j=0;j<7;j++)for(let i=0;i<5;i++)if(rows[j]&(16>>i))F(ox+i*s,oy+j*s,s,s,ink)
+}
+function radioLine36(msg,limit){
+ // Only standalone controls. Leave damage, cooldowns and prose alone.
+ const parts=msg.split(/(\b(?:Shift|C|E|H|[123])\b)/g);
+ let size=18,width,items;
+ do {
+   ctx.font=font(size);items=[];width=0;
+   parts.forEach((s,i)=>{
+     const cap=!!(i%2),value=s.trim();
+     if(!value)return;
+     if(items.length)width+=!cap&&/^[!?.,，。？！、…]/.test(value)?2:7;
+     const w=cap?(value==='Shift'?54:28):Math.ceil(ctx.measureText(value).width);
+     items.push({value,cap,x:width,w});width+=w;
+   });
+   if(width<=limit||size<=14)break;
+   size--;
+ }while(true);
+ return {size,width,items}
+}
+
 function radio23(r,cue,W,H){
  let [msg,color,id]=cue,urgent=color==='#ff977d';
  const peer=NPCS.find(n=>n.id===id),a=peer.accent,key=id+msg;
@@ -4146,8 +4208,8 @@ function radio23(r,cue,W,H){
  if(!r.b&&age>2.7&&!urgent&&!r.gate&&r.wave>2.35&&!valve19(r))return;
  const speaking=!quietMotion.matches&&age<1.55,beat=Math.floor(age*8);
  ctx.save();
- ctx.font=font(18,true);
- let len=Math.ceil(ctx.measureText(msg).width),w=Math.max(232,len+36),x=22,y=H-145;
+ const layout=radioLine36(dialogText36(msg),(r.b?Math.max(232,W-604-108):W-132)-36);
+ const w=Math.max(232,layout.width+36),x=22,y=H-145;
  ctx.translate(x,Math.round(y+(quietMotion.matches?0:Math.max(0,1-age*9)*6)));
  function block(x,y,w,h,c){F(x+6,y,w-12,h,c);F(x+3,y+3,w-6,h-6,c);F(x,y+6,w,h-12,c)}
  const bg='#272233fa',line=urgent?'#ff9277':a;
@@ -4157,12 +4219,10 @@ function radio23(r,cue,W,H){
  for(let i=0;i<4;i++){F(74+4*i,39-4*i,5,6+8*i,line);F(78+4*i,39-4*i,5,6+8*i,bg)}
  T(peer.name,103,23,16,a,'left');
  for(let k=0;k<5;k++){let h=speaking?4+((beat+k*3)%5)*2:3;F(86+w-40+k*5,23-h/2,3,h,line)}
- const idx=msg.search(/Shift| C | E | [123H] /);
- if(idx<0)T(msg,103,53,18,urgent?'#ffe0c0':'#fff7e9','left');
- else{
-   let start=msg.slice(0,idx),button=msg.slice(idx,idx+(msg.startsWith('Shift',idx)?5:3)),end=msg.slice(idx+button.length);
-   T(start,103,53,18,'#fff7e9','left');let bx=103+ctx.measureText(start).width,bw=ctx.measureText(button).width;
-   F(bx,40,bw,25,'#ffdb86');T(button.trim(),bx+bw/2,53,17,'#142239');T(end,bx+bw,53,18,'#fff7e9','left')
+ for(const item of layout.items){
+   const dx=104+item.x;
+   if(item.cap)cap36(dx,39,item.w,28,item.value);
+   else T(item.value,dx,52,layout.size,urgent?'#fff0dc':'#fff7e9','left')
  }
  ctx.restore()
 }
@@ -4320,7 +4380,7 @@ function hudRun17(r,w,h){const u=Math.min(1.3,w/940,h/610),W=w/u,H=h/u,X=W/2,min
  function meter(x,y,a,k,c){F(x,y,a,8,'#37485f');F(x,y,a*clamp(k,0,1),8,c)}
  const title=[(isEnglish33?'3.1   /   Frozen archives':'3.1   /   寒潮档案室'),(isEnglish33?'3.2   /   Hot corridor':'3.2   /   过热走廊'),(isEnglish33?'3.3   /   Control room':'3.3   /   总控机房')][r.segment];panel(22,20,260,94);T(title,38,43,19,paper,'left');T((isEnglish33?'Temp':'体温'),38,72,14,ice,'left');T((isEnglish33?'Sprint':'冲刺'),38,94,14,sun,'left');meter(88,68,175,r.hp/100,r.hp<34?'#ff786c':mint);meter(88,90,175,r.energy/100,sun);
  panel(W-248,20,226,94);T((isEnglish33?'Storm gap   ':'风暴距离   ')+Math.max(0,r.z-r.rear).toFixed(1)+' m',W-135,43,17,r.z-r.rear<6?'#ff746a':paper);T((isEnglish33?'Exit   ':'出口   ')+Math.ceil(152-r.z)+(isEnglish33?' m   P Pause':' m    P 暂停'),W-135,73,15,ice);meter(W-228,90,186,r.z/152,mint);
- const strip=(msg,y,col=paper,size=18)=>{let a=Math.min(W-36,Math.max(252,msg.length*size+52));panel(X-a/2,y,a,45,col);T(msg,X,y+23,size,col)};
+ const strip=(msg,y,col=paper,size=18)=>{ctx.font=font(size);let a=Math.min(W-36,Math.max(252,Math.ceil(ctx.measureText(msg).width)+52));panel(X-a/2,y,a,45,col);T(msg,X,y+23,size,col)};
  if(r.phase==='go'){if(r.z-r.rear<7){const c=1-(r.z-r.rear)/7;F(0,H-8,W,8,'#ff7364');for(let i=0;i<42;i++){const v=c*(43+27*Math.sin(i*45+r.t*11));F(i*W/42,H-v,Math.ceil(W/42),v,'#ff665a88')}}
 let hot=r.segment===1,urgent=!hot&&r.wave<2.2&&!r.cover&&r.z>3;
 let col=urgent?'#ff997d':r.cover?mint:hot?sun:ice;
@@ -4596,7 +4656,7 @@ function film31(b,W,H){
   const title=t>=6.98,txt=t<5.27?(isEnglish33?'A-Tiao  “Cold failed. Heat failed…”':'阿调   「光吹冷风不行，光吹热风也不行……」'):title?(isEnglish33?'Phase 2    /    Overload':'第二阶段    /    冷热过载'):(isEnglish33?'A-Tiao  “Then try BOTH!”':'阿调   「那就……冷热一起来！」');
   const w=title?408:t<5.27?578:454;
   panel27(mid-w/2,H*.84-29,w,58,title?'#ff975a':'#c99668');
-  T(txt,mid,H*.84,title?23:21,title?'#ffce73':'#fff4dc')
+  T(dialogText36(txt),mid,H*.84,title?23:21,title?'#ffce73':'#fff4dc')
  }else if(t<2.28){
   T((isEnglish33?'Signal lost    /    ':'信号中断    /    ')+(quietMotion.matches?'--':('0'+Math.floor(t*27)%100).slice(-2)),mid,H-24,15,'#98deef')
  }
@@ -5447,7 +5507,7 @@ function coach24(r){
  [cold,hot]=risks19(r),danger=aim&&(cold||hot),ice=b.buff[0]>0,heat=b.buff[1]>0,
  say=(who,msg,key=-1,urgent=false)=>[msg,urgent?'#ff977d':'#93ffd5',['cold','hot','ta'][who],key],
  call=(who,msg)=>say(who,msg,who,true);
- if(b.mode==='sync')return say(2,(isEnglish33?'Last step! E to calibrate!':'最后一步啦，按 E 跟我校准！'));
+ if(b.mode==='sync')return say(2,(isEnglish33?'Last step! Press E to calibrate!':'最后一步啦，按 E 跟我校准！'));
  if(b.mode==='won')return say(1,(isEnglish33?'Made it! Cool at last!':'成功了！终于能凉快一下了！'));
  if(b.mode==='intro')return [say(2,(isEnglish33?'Dodge cold, then hold E in green!':'躲过寒潮，进绿圈按住 E 反击！')),say(1,(isEnglish33?'Dodge heat, then send it back!':'躲开热浪，再把冷气送回去！')),say(0,(isEnglish33?'Both! Stay in blue away from red!':'冷热一起！躲在没变红的蓝区！'))][b.i];
  if(b.mode==='failed')return say(2,b.loss>=3?(isEnglish33?'Try H for a slower pace?':'按 H 试试慢一点的节奏？'):(isEnglish33?'Let’s try that part again!':'没关系，咱们从这段再来！'));
@@ -5459,21 +5519,21 @@ function coach24(r){
  if(danger){
   if(!stop&&ready(2)&&(cold&&hot||cold&&!ready(0)&&b.wait<.95||hot&&!ready(1)&&b.wait<.95))return call(2,(isEnglish33?'Press 3 to stop the fan!':'按 3 停住风机，抢点时间！'));
   if(cold&&hot){
-   if(ready(0))return call(0,(isEnglish33?'1 for shield! Get out of red!':'按 1 我挡风，你跑出红区！'));
-   if(ready(1))return call(1,(isEnglish33?'2 to cool! Get into blue!':'按 2 我降温，你进蓝区！'));
+   if(ready(0))return call(0,(isEnglish33?'Press 1 for a shield! Dodge red!':'按 1 我挡风，你跑出红区！'));
+   if(ready(1))return call(1,(isEnglish33?'Press 2 to cool down! Move to blue!':'按 2 我降温，你进蓝区！'));
    return say(2,(isEnglish33?'Stay in blue, clear of both reds!':'躲到蓝区，避开红圈和红带！'),-1,true)
   }
   if(cold){
-   if(ready(0))return call(0,(isEnglish33?'Cold front! Press 1 for shield!':'寒潮来了！按 1 我来挡！'));
+   if(ready(0))return call(0,(isEnglish33?'Cold front! Press 1 for a shield!':'寒潮来了！按 1 我来挡！'));
    return say(0,stop?(isEnglish33?'Wind paused! Behind blue cover!':'风停住了，快躲到蓝柜后！'):(isEnglish33?'Shield charging! Get in blue!':'护盾还没好，快进蓝区！'),-1,true)
   }
-  if(ready(1))return call(1,(isEnglish33?'Heat lock! Press 2 to cool!':'热浪锁定你了，按 2 降温！'));
+  if(ready(1))return call(1,(isEnglish33?'Heat wave! Press 2 to cool down!':'热浪锁定你了，按 2 降温！'));
   return say(1,(b.aim[0]>0?(isEnglish33?'Run left':'向左'):(isEnglish33?'Run right':'向右'))+(isEnglish33?'! Dodge the red ring and strip!':'跑！躲开红圈和红带！'),-1,true)
  }
  if(open){
    let p=pads18[node18(b)],dist=Math.hypot(p[0]-r.x,p[1]-r.z);
-   if(!stop&&ready(2)&&b.open<Math.min(2.15,dist/5.15+.86))return call(2,(isEnglish33?'Need time? 3 to pause the fan!':'来不及了？按 3 暂停倒计时！'));
-   if(stop)return say(2,(isEnglish33?'Fan stopped! Hold E, run to green!':'我拖住它了！按住 E 冲进绿圈！'));
+   if(!stop&&ready(2)&&b.open<Math.min(2.15,dist/5.15+.86))return call(2,(isEnglish33?'Need time? Press 3 to stop the fan!':'来不及了？按 3 暂停倒计时！'));
+   if(stop)return say(2,(isEnglish33?'Fan stopped! Hold E and run to green!':'我拖住它了！按住 E 冲进绿圈！'));
    return b.sprint30>0?say(1,(isEnglish33?'Speed up! Hold E in green!':'加速了！冲进绿圈按住 E！')):b.quick30?say(0,(isEnglish33?'Fast charge! Hold E in green!':'快速充能！进绿圈按住 E！')):say(2,(isEnglish33?'Charged! Hold E in green!':'卡有电了！进绿圈按住 E！'))
  }
  if(b.flash>.55)return say(2,(isEnglish33?'Connected! Next wave!':'接上了！小心下一波！'));
@@ -5521,9 +5581,9 @@ function bossHud(r,w,h){const b=r.b,u=Math.min(w/1070,h/670,1.5),W=w/u,H=h/u,m=W
     let x=W-592+j*192,y=H-85,base=[ice,red,yellow][j],live=b.buff[j]>0,ready=b.cd[j]<=0,use=cue[3]===j,tint=live?mint:ready?(use?base:'#c2d1df'):'#8ca1b9';
     pane(x,y,182,66,use?'#ffda84':live?tint:'#475b73');
     if(use||live){F(x+2,y+2,178,62,live?'#15483f':'#493842');O(x-2,y-2,186,70,use?'#ffe593':tint,quietMotion.matches?3:3+Math.sin(12*r.t))}
-    F(x+10,y+13,36,36,use?'#ffda84':live?tint:'#344960');T(String(j+1),x+28,y+31,23,use||live?ink:cream);
+    cap36(x+10,y+14,36,36,String(j+1),use?'gold':live?'mint':ready?'slate':'dim');
     T([(isEnglish33?'Qing · Ice':'晓晴 · 抗寒'),(isEnglish33?'Long · Heat':'阿朗 · 防热'),(isEnglish33?'TA · Stop':'助教 · 停机')][j],x+56,y+20,16,tint,'left');
-    T(live?(isEnglish33?'Active ':'生效 ')+sec(b.buff[j]):ready?use?(isEnglish33?'Press now ':'现在按 ')+(j+1):(isEnglish33?'Ready':'就绪'):(isEnglish33?'Cooldown ':'冷却 ')+Math.ceil(b.cd[j])+'s',x+56,y+44,15,live||use?cream:tint,'left');
+    T(live?(isEnglish33?'Active ':'生效 ')+sec(b.buff[j]):ready?use?(isEnglish33?'Press now!':'现在按！'):(isEnglish33?'Ready':'就绪'):(isEnglish33?'Cooldown ':'冷却 ')+Math.ceil(b.cd[j])+'s',x+56,y+44,15,live||use?cream:tint,'left');
     F(x+1,y+61,180*(live?b.buff[j]/[3.8,4,3][j]:1-b.cd[j]/[18,16,24][j]),3,live||use?tint:'#536778')
    }
  }
